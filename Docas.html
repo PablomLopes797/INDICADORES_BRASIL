@@ -370,8 +370,8 @@ body.tv-mode .theme-toggle{width:clamp(36px,2.4vw,54px);height:clamp(36px,2.4vw,
 body.tv-mode .tv-btn{padding:.9vh 1.1vw;font-size:clamp(10px,.85vw,16px)}
 body.tv-mode .tv-live{font-size:clamp(9px,.8vw,15px);padding:.7vh .9vw}
 
-/* Conteúdo ocupa tudo */
-body.tv-mode .content{flex:1 1 auto;min-height:0;max-width:100%;padding:1.1vh 1.2vw;display:flex;flex-direction:column;overflow:hidden}
+/* Conteúdo ocupa 100% da largura da tela */
+body.tv-mode .content{flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;padding:1.1vh 1.2vw;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
 
 /* Métricas — maiores e legíveis de longe */
 body.tv-mode .metrics{flex:0 0 auto;grid-template-columns:repeat(4,1fr);gap:.7vw;margin-bottom:.9vh}
@@ -381,42 +381,39 @@ body.tv-mode .metric small{font-size:clamp(9px,.78vw,15px);letter-spacing:.13em;
 body.tv-mode .metric span{font-size:clamp(9px,.7vw,14px);margin-top:.2vh}
 
 /* Painel do mapa — ocupa o resto da tela */
-body.tv-mode .panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;
-  padding:1.1vh 1.1vw;border-radius:clamp(11px,1vw,22px);
+body.tv-mode .panel{flex:1 1 auto;min-height:0;width:100%;min-width:0;display:flex;flex-direction:column;overflow:hidden;
+  padding:1.1vh 1.1vw;border-radius:clamp(11px,1vw,22px);box-sizing:border-box;
 }
 body.tv-mode .panel-head{flex:0 0 auto;margin-bottom:.7vh;gap:.8vw}
 body.tv-mode .panel-title{font-size:clamp(10px,.9vw,17px)}
 body.tv-mode .panel-sub{display:none}
 body.tv-mode .pill{font-size:clamp(9px,.78vw,14px);padding:.5vh .9vw}
 
-/* GRID — o JS define tamanho exato em pixels via --cell-size */
+/* GRID TV — preenche toda a largura e usa cartões horizontais */
 body.tv-mode .dock-map{
-  flex:1 1 auto;
-  min-height:0;
-  overflow:hidden;
-  /* valores serão sobrescritos pelo JS via style inline */
-  justify-content:center;
-  align-content:center;
-  place-content:center;
+  flex:1 1 auto;width:100%;min-width:0;min-height:0;height:100%;
+  display:grid;overflow:hidden;
+  grid-template-columns:repeat(var(--tv-cols, 8),minmax(0,1fr));
+  grid-template-rows:repeat(var(--tv-rows, 5),minmax(0,1fr));
+  gap:clamp(6px,.65vw,14px);
+  justify-content:stretch;align-content:stretch;place-content:stretch;
 }
 body.tv-mode .dock-square{
-  width:100%;height:100%;
+  width:100%;height:100%;min-width:0;min-height:0;
   aspect-ratio:auto;
-  border-radius:calc(var(--cell-size, 100px) * 0.14);
-  padding:calc(var(--cell-size, 100px) * 0.04);
+  border-radius:clamp(10px,1vw,20px);
+  padding:clamp(7px,.8vw,16px);
+  box-sizing:border-box;
 }
 body.tv-mode .dock-square .dock-number{
-  font-size:calc(var(--cell-size, 100px) * 0.40);
-  line-height:1;
-  gap:calc(var(--cell-size, 100px) * 0.03);
+  font-size:clamp(24px,2.65vw,58px);
+  line-height:1;gap:.12em;white-space:nowrap;
 }
 body.tv-mode .dock-square .dock-tempo{
-  font-size:calc(var(--cell-size, 100px) * 0.16);
-  margin-top:calc(var(--cell-size, 100px) * 0.035);
+  font-size:clamp(12px,1.05vw,23px);
+  line-height:1.15;margin-top:.45vh;text-align:center;
 }
-body.tv-mode .dock-square .alert-icon{
-  font-size:calc(var(--cell-size, 100px) * 0.28);
-}
+body.tv-mode .dock-square .alert-icon{font-size:clamp(17px,1.7vw,36px)}
 
 /* Legenda */
 body.tv-mode .legend{flex:0 0 auto;font-size:clamp(9px,.75vw,14px);gap:1.4vw;margin-top:.7vh}
@@ -1068,40 +1065,44 @@ function layoutTvGrid() {
   const H = map.clientHeight;
   if (W < 10 || H < 10) return;
 
-  // Gap escala com a largura (fica proporcional em qualquer TV)
-  const gap = Math.max(6, Math.round(W * 0.007));
+  // Mantém os cartões mais largos que altos, aproveitando o formato 16:9.
+  // A quantidade de colunas é escolhida pelo espaço real e pelo total de docas.
+  const targetRatio = 1.55;
+  const idealCols = Math.sqrt((N * W) / (H * targetRatio));
+  let best = { cols: 1, rows: N, score: Infinity };
+  const minCols = Math.max(1, Math.floor(idealCols) - 2);
+  const maxCols = Math.min(N, Math.ceil(idealCols) + 2);
 
-  // Testa todas as combinações de colunas e escolhe a que gera o maior quadrado
-  let best = { cols: 1, rows: N, size: 0 };
-  for (let cols = 1; cols <= N; cols++) {
+  for (let cols = minCols; cols <= maxCols; cols++) {
     const rows = Math.ceil(N / cols);
-    const cellW = (W - (cols - 1) * gap) / cols;
-    const cellH = (H - (rows - 1) * gap) / rows;
-    const size = Math.floor(Math.min(cellW, cellH));
-    if (size > best.size) best = { cols, rows, size };
+    const cellW = (W - (cols - 1) * 10) / cols;
+    const cellH = (H - (rows - 1) * 10) / rows;
+    const ratio = cellW / Math.max(1, cellH);
+    const score = Math.abs(Math.log(ratio / targetRatio));
+    if (score < best.score) best = { cols, rows, score };
   }
 
-  if (best.size < 20) best.size = 20;
+  map.style.setProperty('--tv-cols', best.cols);
+  map.style.setProperty('--tv-rows', best.rows);
+  map.style.gridTemplateColumns = `repeat(${best.cols}, minmax(0, 1fr))`;
+  map.style.gridTemplateRows = `repeat(${best.rows}, minmax(0, 1fr))`;
+  map.style.gridAutoRows = 'unset';
+  map.style.gap = 'clamp(6px, .65vw, 14px)';
+  map.style.justifyContent = 'stretch';
+  map.style.alignContent = 'stretch';
 
-  // Aplica a grade com tamanho exato em pixels
-  map.style.gridTemplateColumns = `repeat(${best.cols}, ${best.size}px)`;
-  map.style.gridAutoRows = `${best.size}px`;
-  map.style.gap = `${gap}px`;
-  map.style.justifyContent = 'center';
-  map.style.alignContent = 'center';
-  map.style.setProperty('--cell-size', best.size + 'px');
-
-  console.log(`[TV] Grid: ${best.cols}×${best.rows} · quadrado ${best.size}px · N=${N}`);
+  console.log(`[TV] Grade horizontal: ${best.cols}×${best.rows} · N=${N} · largura 100%`);
 }
-
 function resetTvGrid() {
   const map = $('dockMap');
   map.style.gridTemplateColumns = '';
+  map.style.gridTemplateRows = '';
   map.style.gridAutoRows = '';
   map.style.gap = '';
   map.style.justifyContent = '';
   map.style.alignContent = '';
-  map.style.removeProperty('--cell-size');
+  map.style.removeProperty('--tv-cols');
+  map.style.removeProperty('--tv-rows');
 }
 
 async function requestWakeLock() {
