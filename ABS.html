@@ -405,6 +405,9 @@ td.nd{color:var(--quiet)}
 .mf-opt input{width:14px;height:14px;flex:0 0 14px;padding:0;margin:0;accent-color:var(--accent,#60a5fa)}
 .mf-opt span{overflow-wrap:anywhere}
 
+
+.consulta-card,.absentista-card{width:min(1500px,97vw);max-height:92vh}.consulta-card .jm-b,.absentista-card .jm-b{max-height:76vh;overflow:auto}.consulta-controls{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.consulta-controls>.field{min-width:220px;flex:0 1 260px}.consulta-filtros{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;flex:1}.consulta-filtros .field{min-width:150px;flex:1 1 150px}.consulta-filtros input,.consulta-filtros select{width:100%}.consulta-table-wrap{max-height:58vh;overflow:auto}.consulta-table-wrap table{min-width:max-content}.consulta-table-wrap th,.consulta-table-wrap td{white-space:nowrap}.consulta-meta{font-size:11px;color:var(--muted);padding:6px 2px}.obs-tip{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -435,7 +438,7 @@ td.nd{color:var(--quiet)}
     </div>
     <form id="monthForm">
       <div class="field"><label for="monthInput">MÊS DE REFERÊNCIA</label><input id="monthInput" type="month" required></div><button class="btn" id="expBtn" type="button">⬇ OBTER DADOS</button>
-      <button class="btn btn-primary" id="reloadBtn" type="submit">↻ ATUALIZAR DADOS</button><button class="btn" id="mqBtn" type="button">👥 MEU QUADRO</button><button class="btn" id="quadroBtn" type="button">📋 QUADRO</button><button class="btn" id="orcadoBtn" type="button">📊 QUADRO ORÇADO</button><button class="btn" id="usrBtn" type="button" hidden>USER</button><button class="btn" id="setorBtn" type="button" hidden>＋ CADASTRAR SETOR</button>
+      <button class="btn btn-primary" id="reloadBtn" type="submit">↻ ATUALIZAR DADOS</button><button class="btn" id="mqBtn" type="button">👥 MEU QUADRO</button><button class="btn" id="consultaBtn" type="button">⌕ CONSULTA</button><button class="btn" id="absentistaBtn" type="button">🏆 ABSENTEÍSTA</button><button class="btn" id="quadroBtn" type="button">📋 QUADRO</button><button class="btn" id="orcadoBtn" type="button">📊 QUADRO ORÇADO</button><button class="btn" id="usrBtn" type="button" hidden>USER</button><button class="btn" id="setorBtn" type="button" hidden>＋ CADASTRAR SETOR</button>
     </form>
   </section>
 
@@ -674,6 +677,22 @@ td.nd{color:var(--quiet)}
         <div class="jm-msg" id="gmMsg" hidden></div>
       </div>
       <div class="jm-f"><button class="btn" id="gmCancel" type="button">Fechar</button><button class="btn btn-primary" id="gmSalva" type="button">Salvar</button></div>
+    </div>
+  </div>
+  <div class="jm" id="consultaModal" hidden role="dialog" aria-modal="true">
+    <div class="jm-card consulta-card">
+      <div class="jm-h"><div><h3>Consulta livre às bases ABS</h3><small>Consulta somente leitura · matrícula 5520967 excluída na origem e na exibição</small></div><button class="jm-x" id="consultaFecha" type="button">✕</button></div>
+      <div class="jm-b">
+        <div class="consulta-controls"><div class="field"><label>BASE</label><select id="consultaBase"><option value="ABS_SURICATO">ABS_SURICATO</option><option value="ABS_BEM_CARE">ABS_BEM_CARE</option><option value="ABS_FÉRIAS">ABS_FÉRIAS</option><option value="ABS_GESTOR_COLAB">ABS_GESTOR_COLAB</option><option value="ABS_JUSTIFICATIVAS">ABS_JUSTIFICATIVAS</option></select></div><div id="consultaFiltros" class="consulta-filtros"></div><button class="btn btn-primary" id="consultaExecutar" type="button">CONSULTAR</button></div>
+        <div class="jm-msg" id="consultaMsg" hidden></div><div class="consulta-meta" id="consultaMeta"></div>
+        <div class="tw consulta-table-wrap"><table class="mx" id="consultaTable"><thead id="consultaHead"></thead><tbody id="consultaBody"><tr><td class="empty">Selecione uma base e clique em CONSULTAR.</td></tr></tbody></table></div>
+      </div><div class="jm-f"><button class="btn" id="consultaFechar2" type="button">Fechar</button></div>
+    </div>
+  </div>
+  <div class="jm" id="absentistaModal" hidden role="dialog" aria-modal="true">
+    <div class="jm-card absentista-card"><div class="jm-h"><div><h3>ABSENTEÍSTA · Ranking de ausências</h3><small>Ordenado da maior para a menor quantidade de faltas no período carregado</small></div><button class="jm-x" id="absentistaFecha" type="button">✕</button></div>
+      <div class="jm-b"><div class="consulta-meta" id="absentistaMeta"></div><div class="tw"><table class="mx"><thead><tr><th>POS.</th><th>MATRÍCULA</th><th>COLABORADOR</th><th>SETOR</th><th>TURNO</th><th>QTD. DE FALTAS</th><th>DIAS APURADOS</th><th>% ABS</th></tr></thead><tbody id="absentistaRows"></tbody></table></div></div>
+      <div class="jm-f"><button class="btn" id="absentistaFechar2" type="button">Fechar</button></div>
     </div>
   </div>
 </main>
@@ -1531,8 +1550,8 @@ function renderTabelaPessoas(body,head){
       <small style="display:block;color:var(--quiet);font-size:9.5px;margin-top:2px">${esc(p.matricula)} · ${esc(p.setor)} · turno ${esc(p.turno)} · ${esc(p.cargo)}</small>
       <small style="display:block;color:var(--muted);font-size:9.5px">${nf.format(aus)} ausência(s) · ${nf.format(pre)} presença(s)</small></td>`+
       state.dias.map((d,i)=>{const m=mods[i],st=sts[i];const tj=state.just.has(kk(p.matricula,d));const cls=[st.cls,(m.domingo||m.feriado)?'off':'',d===state.dia?'hl':'',tj?'jc':''].filter(Boolean).join(' ');
-        const horas=state.present.has(kk(p.matricula,d))?presentTooltip(p.matricula,d):'';
-        return `<td class="st ${cls} mc-${st.c}" title="${esc(brData(d)+' · '+dowNome(d)+' · '+st.txt+(horas?'\n'+horas:'')+(tj?'\nDuplo clique: editar justificativa':''))}" data-dbl="just" data-jday="${d}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>'}).join('')||'<tr><td class="empty" colspan="40">Nenhum colaborador encontrado.</td></tr>';
+        const horas=state.present.has(kk(p.matricula,d))?presentTooltip(p.matricula,d):'';const obs=norm(state.justObs.get(kk(p.matricula,d)));
+        return `<td class="st ${cls} mc-${st.c}" title="${esc(brData(d)+' · '+dowNome(d)+' · '+st.txt+(obs?'\nOBS: '+obs:'')+(horas?'\n'+horas:'')+(tj?'\nDuplo clique: editar justificativa':''))}" data-dbl="just" data-jday="${d}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>'}).join('')||'<tr><td class="empty" colspan="40">Nenhum colaborador encontrado.</td></tr>';
   $('#moreInfo').textContent=`${nf.format(l.length)} de ${nf.format(todos.length)} colaborador(es)`;
   $('#moreBtn').hidden=l.length>=todos.length;
 }
@@ -1896,7 +1915,25 @@ function mqRefresh(){
   mqTabela();
 }
 preencherSetoresSelect($('#gmSetor'),'Selecione o setor…');
-$('#mqBtn').onclick=()=>{if(!mq.gestor&&state.gestorF)mq.gestor=state.gestorF;mqRefresh();$('#mq').hidden=false};
+/* Resolve o gestor pelo USER (matrícula) do ABS_USER, sem depender do nome digitado. */
+function nomeGestorDaMatricula(matricula){
+  const mat=normMat(matricula);
+  for(const [g,nome] of state.gestoresMat){if(normMat(g)===mat)return nome}
+  return '';
+}
+$('#mqBtn').onclick=async()=>{
+  if(AUTH.ok&&AUTH.user){
+    if(!AUTH.level){try{await carregaNivelUsuario()}catch(e){console.warn('Não foi possível consultar o nível do usuário:',e)}}
+    if(AUTH.level!==null&&AUTH.level!==1){
+      // Ao abrir, prioriza sempre o quadro vinculado à matrícula autenticada.
+      // O seletor continua liberado para consultar outros gestores depois.
+      mq.gestor=nomeGestorDaMatricula(AUTH.user);
+    }else if(!mq.gestor&&state.gestorF)mq.gestor=state.gestorF;
+  }else if(!mq.gestor&&state.gestorF)mq.gestor=state.gestorF;
+  mq.cargo='';
+  mqRefresh();
+  $('#mq').hidden=false;
+};
 const fechaMq=()=>{$('#mq').hidden=true};
 $('#mqFecha').onclick=fechaMq;$('#mqFechar2').onclick=fechaMq;
 
@@ -2061,13 +2098,59 @@ function acRender(){
   const dias=state.dias.map(d=>({day:d,dow:dowDe(d),domingo:dowDe(d)===0,feriado:state.feriados.has(d),futuro:d>state.hoje}));
   $('#acHead').innerHTML='<tr><th>MATRICULA</th><th>NOME</th><th>CARGO</th>'+dias.map(m=>`<th class="${m.domingo||m.feriado?'off':''}"><b>${m.day.slice(8)}</b><small>${dowNome(m.day)}</small></th>`).join('')+'</tr>';
   $('#acRows').innerHTML=l.map(p=>`<tr><td>${esc(p.matricula)}</td><td>${esc(p.nome)}</td><td>${esc(p.cargo)}</td>`+dias.map(m=>{const st=statusDe(p,m),tj=state.just.has(kk(p.matricula,m.day));
-    return `<td class="st ${st.cls} mc-${st.c}${m.domingo||m.feriado?' off':''}${tj?' jc':''}" title="${esc(brData(m.day)+' · '+dowNome(m.day)+' · '+st.txt)}" data-jday="${m.day}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>').join('')||'<tr><td colspan="40" class="empty">Nenhum colaborador para os filtros.</td></tr>';
+    const obs=norm(state.justObs.get(kk(p.matricula,m.day)));return `<td class="st ${st.cls} mc-${st.c}${m.domingo||m.feriado?' off':''}${tj?' jc':''}" title="${esc(brData(m.day)+' · '+dowNome(m.day)+' · '+st.txt+(obs?'\nOBS: '+obs:''))}" data-jday="${m.day}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>').join('')||'<tr><td colspan="40" class="empty">Nenhum colaborador para os filtros.</td></tr>';
   $('#acSub').textContent=`${nf.format(l.length)} colaborador(es) · gestor ${mq.gestor} · ${String(state.mes).padStart(2,'0')}/${state.ano}`;
 }
 $('#mqAcomp').onclick=()=>{if(!mq.gestor)return;const rows=mq.vis||[];const cargos=[...new Set(rows.map(p=>p.cargo).filter(Boolean))].sort();const setores=[...new Set(rows.map(p=>(state.gestorMap.get(p.matricula)||{}).s||p.setor).filter(Boolean))].sort();$('#acCargo').innerHTML='<option value="">Todos os cargos</option>'+cargos.map(x=>`<option>${esc(x)}</option>`).join('');$('#acSetor').innerHTML='<option value="">Todos os setores</option>'+setores.map(x=>`<option>${esc(x)}</option>`).join('');$('#acSearch').value='';acRender();$('#ac').hidden=false};
 ['acSearch','acCargo','acSetor'].forEach(id=>document.getElementById(id).addEventListener(id==='acSearch'?'input':'change',acRender));
 const fechaAc=()=>{$('#ac').hidden=true};$('#acFecha').onclick=fechaAc;$('#acFechar2').onclick=fechaAc;
 $('#acTable').addEventListener('dblclick',e=>{const t=e.target.closest('td[data-jday]');if(t)abrirJustModal(t.dataset.jday,t.dataset.jmat)});
+
+/* ---------- CONSULTA LIVRE DAS BASES ABS (somente leitura) ---------- */
+const CONSULTA_CONFIG={
+ 'ABS_SURICATO':{cols:['DTA','MATRICULA','MMYY'],mat:['MATRICULA'],filters:['dateRange','MATRICULA'],date:'DTA'},
+ 'ABS_BEM_CARE':{cols:['DTA_INICIO','DTA_FIM','MOTIVO','MATRICULA','STATUS'],mat:['MATRICULA'],filters:['MATRICULA','MOTIVO']},
+ 'ABS_FÉRIAS':{cols:['DTA','MATRICULA'],mat:['MATRICULA'],filters:['MATRICULA']},
+ 'ABS_GESTOR_COLAB':{cols:['COLABORADOR','GESTOR','NOME GESTOR','SETOR'],mat:['COLABORADOR','GESTOR'],filters:['SETOR','GESTOR','COLABORADOR']},
+ 'ABS_JUSTIFICATIVAS':{cols:['DTA','MATRICULA GESTOR','MATRICULA COLABORADOR','MOTIVO','OBS'],mat:['MATRICULA GESTOR','MATRICULA COLABORADOR'],filters:['dateRange','MATRICULA COLABORADOR','MOTIVO'],date:'DTA'}
+};
+const MAT_PRIVADA='5520967';let consultaRows=[],consultaCols=[];
+function consultaFiltrosUI(){const b=$('#consultaBase').value,c=CONSULTA_CONFIG[b],host=$('#consultaFiltros');host.innerHTML=c.filters.map(f=>{
+ if(f==='dateRange')return `<div class="field"><label>DATA INICIAL</label><input id="cfIni" type="date"></div><div class="field"><label>DATA FINAL</label><input id="cfFim" type="date"></div>`;
+ if(f==='MOTIVO')return `<div class="field"><label>MOTIVO</label><input id="cfMotivo" type="search" placeholder="Filtrar motivo…"></div>`;
+ const label=f==='MATRICULA COLABORADOR'?'MATRÍCULA DO COLABORADOR':f==='COLABORADOR'?'MATRÍCULA DO COLABORADOR':f==='MATRICULA'?'MATRÍCULA':f;
+ return `<div class="field"><label>${esc(label)}</label><input id="cf${f.replace(/[^A-Za-z]/g,'')}" type="search" placeholder="Filtrar ${esc(label.toLowerCase())}…"></div>`;
+ }).join('');}
+function consultaValorFiltro(campo){const id='cf'+campo.replace(/[^A-Za-z]/g,'');return document.getElementById(id)?.value?.trim()||''}
+function consultaDataISO(v){const d=parseDTA(v);if(!d)return '';return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`}
+function consultaNome(mat){const m=normMat(mat);if(!m||m===MAT_PRIVADA)return '';const p=todasPessoas().find(x=>normMat(x.matricula)===m);return p?.nome||''}
+function consultaNomeColuna(base,row){if(base==='ABS_SURICATO'||base==='ABS_FÉRIAS'||base==='ABS_BEM_CARE')return consultaNome(row.MATRICULA);if(base==='ABS_GESTOR_COLAB')return consultaNome(row.COLABORADOR);if(base==='ABS_JUSTIFICATIVAS')return consultaNome(row['MATRICULA COLABORADOR']);return ''}
+function consultaRender(){const b=$('#consultaBase').value,c=CONSULTA_CONFIG[b];let rows=consultaRows.slice();
+ const matField=c.filters.find(x=>x.includes('MATRICULA')||x==='COLABORADOR');if(matField){const q=normMat(consultaValorFiltro(matField));if(q)rows=rows.filter(r=>normMat(r[matField]).includes(q)&&normMat(r[matField])!==MAT_PRIVADA)}
+ if(c.filters.includes('MOTIVO')){const q=semAcento(consultaValorFiltro('MOTIVO'));if(q)rows=rows.filter(r=>semAcento(r.MOTIVO).includes(q))}
+ if(c.filters.includes('SETOR')){const q=semAcento(consultaValorFiltro('SETOR'));if(q)rows=rows.filter(r=>semAcento(r.SETOR).includes(q))}
+ if(c.filters.includes('GESTOR')){const q=normMat(consultaValorFiltro('GESTOR'));if(q)rows=rows.filter(r=>normMat(r.GESTOR).includes(q)&&normMat(r.GESTOR)!==MAT_PRIVADA)}
+ if(c.date){const ini=$('#cfIni')?.value||'',fim=$('#cfFim')?.value||'';if(ini)rows=rows.filter(r=>{const d=consultaDataISO(r[c.date]);return d&&d>=ini});if(fim)rows=rows.filter(r=>{const d=consultaDataISO(r[c.date]);return d&&d<=fim})}
+ const cols=[...c.cols,'NOME COLABORADOR'];$('#consultaHead').innerHTML='<tr>'+cols.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr>';
+ $('#consultaBody').innerHTML=rows.map(r=>'<tr>'+c.cols.map(k=>`<td>${esc(norm(r[k])||'—')}</td>`).join('')+`<td>${esc(consultaNomeColuna(b,r)||'—')}</td></tr>`).join('')||`<tr><td class="empty" colspan="${cols.length}">Nenhum registro encontrado.</td></tr>`;
+ $('#consultaMeta').textContent=`${nf.format(rows.length)} registro(s) exibido(s) · ${b} · colunas originais na ordem do Supabase + nome do colaborador`;
+}
+async function consultaExecutar(){const b=$('#consultaBase').value,c=CONSULTA_CONFIG[b],msg=$('#consultaMsg'),btn=$('#consultaExecutar');msg.hidden=true;btn.disabled=true;btn.textContent='CONSULTANDO…';$('#consultaBody').innerHTML='<tr><td class="empty">Carregando dados…</td></tr>';
+ try{const filtros={};for(const col of c.mat)filtros[col]='not.eq.'+MAT_PRIVADA;let rows=await pega(b,'*',filtros,'id.asc',1000);
+ // Segunda barreira: nunca mantém nem renderiza a matrícula protegida, inclusive em campos de vínculo.
+ rows=rows.filter(r=>!c.mat.some(k=>normMat(r[k])===MAT_PRIVADA));consultaRows=rows;consultaCols=c.cols;consultaRender();
+ }catch(e){msg.className='jm-msg err';msg.hidden=false;msg.textContent='Falha ao consultar '+b+': '+(e.message||e);$('#consultaBody').innerHTML='<tr><td class="empty">Não foi possível carregar esta base.</td></tr>'}finally{btn.disabled=false;btn.textContent='CONSULTAR'}}
+$('#consultaBtn').onclick=()=>{$('#consultaModal').hidden=false;consultaFiltrosUI();$('#consultaMsg').hidden=true;$('#consultaBody').innerHTML='<tr><td class="empty">Selecione a base e clique em CONSULTAR.</td></tr>';$('#consultaMeta').textContent='';};
+$('#consultaBase').onchange=()=>{consultaFiltrosUI();consultaRows=[];$('#consultaHead').innerHTML='';$('#consultaBody').innerHTML='<tr><td class="empty">Clique em CONSULTAR para carregar esta base.</td></tr>'};
+$('#consultaExecutar').onclick=consultaExecutar;$('#consultaFecha').onclick=$('#consultaFechar2').onclick=()=>$('#consultaModal').hidden=true;
+$('#consultaFiltros').addEventListener('input',e=>{if(e.target.matches('input')&&consultaRows.length)consultaRender()});
+/* ---------- ABSENTEÍSTA: ranking pela quantidade de faltas apurada ---------- */
+function absentistaAbrir(){const todas=mapaPessoas([...state.snapshots.values()].flatMap(x=>x.rows));const rank=todas.map(p=>({...p,...mediaAbsPessoa(p)})).sort((a,b)=>b.aus-a.aus||((b.pct||0)-(a.pct||0))||a.nome.localeCompare(b.nome,'pt-BR'));
+ $('#absentistaMeta').textContent=`${rank.length} colaborador(es) · ${String(state.mes).padStart(2,'0')}/${state.ano} · QTD. DE FALTAS = ausências contabilizadas no período carregado`;
+ $('#absentistaRows').innerHTML=rank.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.matricula)}</td><td>${esc(p.nome)}</td><td>${esc((state.gestorMap.get(p.matricula)||{}).s||p.setor||'—')}</td><td>${esc(p.turno||'—')}</td><td><b>${nf.format(p.aus)}</b></td><td>${nf.format(p.den)}</td><td>${p.den?pc.format(p.pct)+'%':'—'}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">Nenhum colaborador disponível no período.</td></tr>';
+ $('#absentistaModal').hidden=false}
+$('#absentistaBtn').onclick=absentistaAbrir;$('#absentistaFecha').onclick=$('#absentistaFechar2').onclick=()=>$('#absentistaModal').hidden=true;
+
 /* exportar dados */
 const EXP_DT={ABS_GESTOR_COLAB:false,ABS_JUSTIFICATIVAS:true,ABS_SURICATO:true};
 const exMsg=(t,c)=>{const m=$('#exMsg');m.className='jm-msg '+(c||'ok');m.textContent=t;m.hidden=false};
@@ -2430,9 +2513,29 @@ function preencherFiltros(){
   $('#motivosBtn').textContent=mf.length===MOTIVOS.length?'Todos os motivos':mf.length?mf.join(', '):'Nenhum motivo';
 }
 
-const AUTH={ok:false,user:''};
-try{AUTH.ok=sessionStorage.getItem('abs-auth')==='1';AUTH.user=sessionStorage.getItem('abs-user')||''}catch{}
+const AUTH={ok:false,user:'',level:null};
+try{
+  AUTH.ok=sessionStorage.getItem('abs-auth')==='1';
+  AUTH.user=sessionStorage.getItem('abs-user')||'';
+  const nivelSalvo=Number(sessionStorage.getItem('abs-level'));
+  AUTH.level=Number.isFinite(nivelSalvo)&&nivelSalvo>0?nivelSalvo:null;
+}catch{}
 function aplicaAuth(){$('#usrBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#setorBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#passBtn').hidden=!AUTH.ok;state.gestor=AUTH.ok?normMat(AUTH.user):'';const vd=$('#lgVideo');if(!AUTH.ok)iniciaVideoLogin();if(vd&&vd.src){AUTH.ok?vd.pause():vd.play().catch(()=>{})}$('#lg').hidden=AUTH.ok;ldToggle(state.carregando);if(!AUTH.ok)setTimeout(()=>$('#lgUser').focus(),30)}
+/* Recupera o nível diretamente do ABS_USER para decidir o comportamento do Meu quadro. */
+async function carregaNivelUsuario(){
+  if(!AUTH.ok||!AUTH.user)return null;
+  const u=new URL(`${URL_SB}/rest/v1/ABS_USER`);
+  u.searchParams.set('select','USER,LEVEL');
+  u.searchParams.set('USER','eq.'+normMat(AUTH.user));
+  u.searchParams.set('limit','1');
+  const r=await fetch(u,{headers:headers(),cache:'no-store'});
+  if(!r.ok)throw Error(await detalhe(r));
+  const rows=await r.json();
+  const nivel=Number(rows?.[0]?.LEVEL);
+  AUTH.level=Number.isFinite(nivel)&&nivel>0?nivel:null;
+  try{if(AUTH.level)sessionStorage.setItem('abs-level',String(AUTH.level));else sessionStorage.removeItem('abs-level')}catch{}
+  return AUTH.level;
+}
 async function checaLogin(mat,senha){
   for(const m of new Set([mat,normMat(mat)])){
     const u=new URL(`${URL_SB}/rest/v1/ABS_USER`);
@@ -2447,14 +2550,17 @@ $('#lgForm').onsubmit=async e=>{
   e.preventDefault();const btn=$('#lgBtn'),er=$('#lgErr');er.textContent='';btn.disabled=true;btn.textContent='VALIDANDO…';
   try{
     if(await checaLogin(norm($('#lgUser').value),$('#lgPass').value)){
-      AUTH.ok=true;AUTH.user=normMat($('#lgUser').value);try{sessionStorage.setItem('abs-auth','1');sessionStorage.setItem('abs-user',AUTH.user)}catch{}
+      AUTH.ok=true;AUTH.user=normMat($('#lgUser').value);
+      try{sessionStorage.setItem('abs-auth','1');sessionStorage.setItem('abs-user',AUTH.user)}catch{}
+      try{await carregaNivelUsuario()}catch(e){console.warn('Não foi possível carregar o nível do usuário:',e)}
       $('#lgPass').value='';aplicaAuth();
     }else er.textContent='Matrícula ou senha inválida.';
   }catch(x){er.textContent='Falha ao validar: '+(x.message||x)}
   finally{btn.disabled=false;btn.textContent='ENTRAR'}
 };
-$('#logoutBtn').onclick=()=>{AUTH.ok=false;AUTH.user='';try{sessionStorage.removeItem('abs-auth');sessionStorage.removeItem('abs-user')}catch{}aplicaAuth()};
+$('#logoutBtn').onclick=()=>{AUTH.ok=false;AUTH.user='';AUTH.level=null;try{sessionStorage.removeItem('abs-auth');sessionStorage.removeItem('abs-user');sessionStorage.removeItem('abs-level')}catch{}aplicaAuth()};
 aplicaAuth();
+if(AUTH.ok&&AUTH.user)carregaNivelUsuario().catch(e=>console.warn('Não foi possível atualizar o nível do usuário:',e));
 /* Crédito animado junto à marca, 2s após abrir a ferramenta. */
 function mostrarCreditoDesenvolvedor(){
   const box=$('#developerCredit');if(!box||box.dataset.started)return;box.dataset.started='1';
