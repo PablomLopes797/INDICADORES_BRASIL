@@ -1347,11 +1347,19 @@ async function processarAtualizacaoCargas(){
  if(!confirm(`Salvar ${total} registro(s) válidos nos conjuntos preenchidos?${errosImportacao?`\n\nHá ${errosImportacao} linha(s) incompleta(s), que serão ignoradas.`:''}\n\n${preenchidos.map(k=>`${nomes[k]}: ${previstos[k]} registro(s) previstos`).join('\n')}\n\nA barra mostrará o avanço real por registro, com processados, sucesso e erros em cada base.`))return;
  const botao=document.getElementById('processarAtualizarCargas');
  if(botao.disabled)return;
- botao.disabled=true;document.getElementById('loaderImportList').style.display='grid';for(const k of ['cargas','sobrepostos','agenda','recusa']){setImportProgress(k,'save',0,'0%');const d=document.getElementById(`loader-detail-${k}`);if(d)d.textContent='Preparando registros…';}showLoader(true,'Gravando bases no banco de dados…');
- try{
  const tabelasImportadas=[];if(dados.cargas?.registros.length)tabelasImportadas.push(TABLE_CARGAS);if(dados.agenda?.registros.length)tabelasImportadas.push(TABLE_AGENDA);if(dados.recusa?.registros.length)tabelasImportadas.push(TABLE_RECUSA);if(dados.sobrepostos?.registros.length)tabelasImportadas.push(TABLE_SOBREPOSTOS);if(userLevel()===1)tabelasImportadas.push(TABLE_RESULTADOS);
  if(!confirm(`Serão substituídos os dados dos ciclos selecionados nas bases anexadas e nos resultados:\n\n${ciclos.map(formatBR).join(', ')}\n\nConfirma?`))return;
- for(const ciclo of ciclos)await apagarCiclosEntre(ciclo,ciclo,tabelasImportadas);
+ botao.disabled=true;document.getElementById('loaderImportList').style.display='grid';for(const k of ['cargas','sobrepostos','agenda','recusa']){setImportProgress(k,'save',0,'0%');const d=document.getElementById(`loader-detail-${k}`);if(d)d.textContent='Preparando registros…';}showLoader(true,'Preparando limpeza e gravação no banco de dados…');
+ try{
+ const cicloInicial=ciclos[0],cicloFinal=ciclos[ciclos.length-1];
+ await apagarCiclosEntre(cicloInicial,cicloFinal,tabelasImportadas,(pct,label)=>{
+  const n=Math.max(0,Math.min(100,pct));
+  for(const k of ['cargas','sobrepostos','agenda','recusa']){
+   if(dados[k])setImportProgress(k,'save',n,`${label} · preparando nova gravação`);
+  }
+  const titulo=document.querySelector('#loaderImportList')?.previousElementSibling;
+  if(titulo)titulo.textContent='Limpando dados antigos antes da gravação…';
+ });
  const jobs=[];
 
  if(dados.cargas)jobs.push((async()=>{
@@ -3287,18 +3295,42 @@ function renderSelecaoCiclosImportacao(todos,preselecionados){
 function ciclosSelecionadosImportacao(){const host=hostSelecaoCiclos();if(!host)return[];const a=host.querySelector('#importCycleStart')?.value,b=host.querySelector('#importCycleEnd')?.value;if(!a||!b||b<a)return[];const n=Math.round((Date.parse(b+'T00:00:00')-Date.parse(a+'T00:00:00'))/86400000)+1;return Array.from({length:n},(_,i)=>shiftISODate(a,i));}
 function filtrarDadosPorCiclos(dados,ciclos){const allow=new Set(ciclos),fields={cargas:'termo',agenda:'agenda',recusa:'dtaRecusa',sobrepostos:'termo'};for(const [k,f] of Object.entries(fields))if(dados[k])dados[k].registros=dados[k].registros.filter(r=>allow.has(cicloISO(r[f])));}
 function cicloISO(v){const d=parseDateTimeBR(v);return d?toISODate(applyCycle(d)):null;}
-async function apagarCiclosEntre(inicio,fim,tabelasPermitidas=null){
+async function apagarCiclosEntre(inicio,fim,tabelasPermitidas=null,onProgress=null){
  if(!podeAtualizarCargas())throw new Error('Sem permissão para apagar ciclos.');
  if(userLevel()===2){const allow=new Set(ciclosPermitidosNivel2()),n=Math.round((Date.parse(fim+'T00:00:00')-Date.parse(inicio+'T00:00:00'))/86400000)+1;if(n<1||Array.from({length:n},(_,i)=>shiftISODate(inicio,i)).some(c=>!allow.has(c)))throw new Error('Nível 2 só pode substituir o ciclo vigente e, das 22:00 às 23:59, também o ciclo anterior.');}
- const configs=[{table:TABLE_AGENDA,cols:['AGENDA','DTA_BASE']},{table:TABLE_CARGAS,cols:['TERMO']},{table:TABLE_RECUSA,cols:['DTA_RECUSA']},{table:TABLE_SOBREPOSTOS,cols:['TERMO']},{table:TABLE_RESULTADOS,cols:['DATA']}].filter(c=>!tabelasPermitidas||tabelasPermitidas.includes(c.table));
- let removidos=0;
+ const configs=[
+  {key:'agenda',table:TABLE_AGENDA,cols:['AGENDA','DTA_BASE']},
+  {key:'cargas',table:TABLE_CARGAS,cols:['TERMO']},
+  {key:'recusa',table:TABLE_RECUSA,cols:['DTA_RECUSA']},
+  {key:'sobrepostos',table:TABLE_SOBREPOSTOS,cols:['TERMO']},
+  {key:'resultados',table:TABLE_RESULTADOS,cols:['DATA']}
+ ].filter(c=>!tabelasPermitidas||tabelasPermitidas.includes(c.table));
+ // Busca cada tabela uma única vez e prepara exclusões em lotes.
+ const planos=[];
  for(const cfg of configs){
   const rows=await fetchAllFromTable(cfg.table);
   for(const col of cfg.cols){
-   const dates=new Set();
-   for(const r of rows){const value=r?.[col],cycle=cfg.table===TABLE_RESULTADOS?String(value||'').slice(0,10):cicloISO(value);if(value!=null&&cycle>=inicio&&cycle<=fim)dates.add(String(value));}
-   for(const value of dates){const {error,count}=await sb.from(cfg.table).delete({count:'exact'}).eq(col,value);if(error)throw new Error(`${cfg.table}.${col}: ${error.message}`);removidos+=count||0;}
+   const values=new Set();
+   for(const r of rows){
+    const value=r?.[col];
+    const cycle=cfg.table===TABLE_RESULTADOS?String(value||'').slice(0,10):cicloISO(value);
+    if(value!=null&&cycle>=inicio&&cycle<=fim)values.add(String(value));
+   }
+   const lista=[...values];
+   for(let i=0;i<lista.length;i+=100)planos.push({key:cfg.key,table:cfg.table,col,values:lista.slice(i,i+100),label:`${cfg.table}.${col}`});
   }
+ }
+ const totalLotes=planos.length;
+ if(!totalLotes){if(onProgress)onProgress(100,'Nenhum registro antigo encontrado para excluir.');return 0;}
+ let lotesConcluidos=0,removidos=0;
+ const porBase={};
+ for(const plano of planos){
+  const {data,error,count}=await sb.from(plano.table).delete({count:'exact'}).in(plano.col,plano.values);
+  if(error)throw new Error(`${plano.label}: ${error.message}`);
+  removidos+=count??data?.length??0;
+  lotesConcluidos++;
+  porBase[plano.key]=(porBase[plano.key]||0)+1;
+  if(onProgress)onProgress(lotesConcluidos/totalLotes*100,`Limpando dados antigos: ${plano.label} · lote ${porBase[plano.key]} · ${lotesConcluidos}/${totalLotes} lotes · ${removidos} removidos`);
  }
  return removidos;
 }
