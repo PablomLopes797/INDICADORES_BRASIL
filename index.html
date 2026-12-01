@@ -906,7 +906,7 @@ table.grid td.rowlabel,table.grid td.total-cell,table.grid td.avg-cell{box-shado
  <div class="modal-body"><div class="field" style="margin-bottom:12px"><label for="cycleDeleteStart">Ciclo inicial (data do ciclo)</label><input id="cycleDeleteStart" type="date"></div><div class="field"><label for="cycleDeleteEnd">Ciclo final (inclusivo; igual ao inicial para apagar um ciclo)</label><input id="cycleDeleteEnd" type="date"></div><p style="margin-top:12px;color:var(--muted);font-size:11px;line-height:1.5">Um ciclo operacional vai das 22:00 do dia anterior até antes das 22:00 da data selecionada. A exclusão abrange AGENDA, CARGAS_RECEBIDAS, RECUSA, SOBREPOSTOS e BD_RESULTADOS.</p></div>
  <div class="modal-foot"><button class="btn" id="cancelDeleteCycles">Cancelar</button><button class="btn btn-danger" id="confirmDeleteCycles">Apagar definitivamente</button></div></div>
 </div>
-<div class="loader" id="loader"><div class="loader-card"><div class="loader-card-head"><div class="spinner"></div><p id="loaderText">Processando…</p></div><div class="loader-import-list" id="loaderImportList" style="display:none"><div class="loader-import-row" data-loader-key="cargas"><header><span>CARGAS_RECEBIDAS</span><b id="loader-pct-cargas">0%</b></header><div class="progress-track"><div class="progress-fill" id="loader-bar-cargas"></div></div></div><div class="loader-import-row" data-loader-key="sobrepostos"><header><span>SOBREPOSTOS</span><b id="loader-pct-sobrepostos">0%</b></header><div class="progress-track"><div class="progress-fill" id="loader-bar-sobrepostos"></div></div></div><div class="loader-import-row" data-loader-key="agenda"><header><span>AGENDA</span><b id="loader-pct-agenda">0%</b></header><div class="progress-track"><div class="progress-fill" id="loader-bar-agenda"></div></div></div><div class="loader-import-row" data-loader-key="recusa"><header><span>RECUSA</span><b id="loader-pct-recusa">0%</b></header><div class="progress-track"><div class="progress-fill" id="loader-bar-recusa"></div></div></div></div></div></div>
+<div class="loader" id="loader"><div class="loader-card"><div class="loader-card-head"><div class="spinner"></div><p id="loaderText">Processando…</p></div><div id="mainSaveProgress" style="display:none;margin:4px 0 12px"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;font-size:11px;color:var(--txt-2)"><span id="mainSaveProgressLabel">Gravando BD_RESULTADOS</span><b id="mainSaveProgressPct" style="font-variant-numeric:tabular-nums">0%</b></div><div class="progress-track" style="height:9px"><div class="progress-fill" id="mainSaveProgressBar" style="width:0%"></div></div><div id="mainSaveProgressDetail" style="margin-top:6px;font-size:10px;color:var(--muted)">Aguardando início da gravação…</div></div><div class="loader-import-list" id="loaderImportList" style="display:none"><div class="loader-import-row" data-loader-key="cargas"><header><span>CARGAS_RECEBIDAS</span><b id="loader-pct-cargas">0%</b></header><div class="progress-track"><div class="progress-fill" id="loader-bar-cargas"></div></div><small id="loader-detail-cargas">Aguardando gravação</small></div><div class="loader-import-row" data-loader-key="sobrepostos"><header><span>SOBREPOSTOS</span><b id="loader-pct-sobrepostos">0%</b></header><div class="progress-track"><div class="progress-fill" id="loader-bar-sobrepostos"></div></div><small id="loader-detail-sobrepostos">Aguardando gravação</small></div><div class="loader-import-row" data-loader-key="agenda"><header><span>AGENDA</span><b id="loader-pct-agenda">0%</b></header><div class="progress-track"><div class="progress-fill" id="loader-bar-agenda"></div></div><small id="loader-detail-agenda">Aguardando gravação</small></div><div class="loader-import-row" data-loader-key="recusa"><header><span>RECUSA</span><b id="loader-pct-recusa">0%</b></header><div class="progress-track"><div class="progress-fill" id="loader-bar-recusa"></div></div><small id="loader-detail-recusa">Aguardando gravação</small></div></div></div></div>
 <div class="toasts" id="toasts"></div>
 
 <script>
@@ -1265,6 +1265,7 @@ function setImportProgress(key,phase,pct,label=''){
  if(bar)bar.style.width=n+'%';if(value)value.textContent=n+'%';
  const loadBar=document.getElementById(`loader-bar-${key}`),loadPct=document.getElementById(`loader-pct-${key}`);
  if(loadBar)loadBar.style.width=n+'%';if(loadPct)loadPct.textContent=n+'%';
+ const detail=document.getElementById(`loader-detail-${key}`);if(detail&&phase==='save'&&label)detail.textContent=label;
  if(label){const card=document.querySelector(`[data-drop-input="${key==='cargas'||key==='sobrepostos'?'fileDadosRec':key==='agenda'?'fileContinuum':'fileRecusas'}"]`);if(card){const fn=card.querySelector('.file-name');if(fn&&phase==='upload'&&n<100)fn.textContent=`${label} · ${n}%`;}}
 }
 function resetImportProgress(){for(const k of ['cargas','sobrepostos','agenda','recusa'])for(const stage of ['upload','treat','save'])setImportProgress(k,stage,0);}
@@ -1306,7 +1307,7 @@ function exibirPreviewCargasImportadas(){mostrarPreviewImportacao(interpretarCar
 function exibirPreviewAgendaImportada(){mostrarPreviewImportacao(interpretarAgendaColada(document.getElementById('agendaPasteArea').value),document.getElementById('agendaPastePreview'));}
 function exibirPreviewSobrepostosImportados(){mostrarPreviewImportacao(interpretarSobrepostosColados(document.getElementById('sobrepostosPasteArea').value),document.getElementById('sobrepostosPastePreview'));}
 function exibirPreviewRecusaImportada(){mostrarPreviewImportacao(interpretarRecusaColada(document.getElementById('recusaPasteArea').value),document.getElementById('recusaPastePreview'));}
-async function salvarConjuntoImportado(nome,registros,salvarUm,onProgress){const resumo={ok:0,erros:[]};let prox=0,concluidos=0;const workers=Array.from({length:Math.min(6,registros.length)},async()=>{while(true){const i=prox++;if(i>=registros.length)return;const r=registros[i];try{await salvarUm(r);resumo.ok++;}catch(e){console.error(`Erro ao gravar ${nome}:`,r,e);resumo.erros.push(`${r.carga||r.senha||''}: ${e.message||String(e)}`);}finally{concluidos++;if(onProgress)onProgress(concluidos,registros.length,resumo);}}});await Promise.all(workers);return resumo;}
+async function salvarConjuntoImportado(nome,registros,salvarUm,onProgress){const resumo={total:registros.length,processados:0,ok:0,erros:[]};let prox=0;const workers=Array.from({length:Math.min(6,registros.length)},async()=>{while(true){const i=prox++;if(i>=registros.length)return;const r=registros[i];try{await salvarUm(r);resumo.ok++;}catch(e){console.error(`Erro ao gravar ${nome}:`,r,e);resumo.erros.push(`${r.carga||r.senha||''}: ${e.message||String(e)}`);}finally{resumo.processados++;if(onProgress)onProgress(resumo.processados,registros.length,resumo);}}});await Promise.all(workers);return resumo;}
 async function processarAtualizacaoCargas(){
  if(userLevel()===2&&!importProgressActive){toast('Acesso negado','Nível 2 só pode gravar arquivos carregados pela opção Carregar bases.','warn');return;}
  if(!podeAtualizarCargas()){toast('Acesso negado','Apenas usuários nível 1 ou 2 podem executar esta operação.','warn');return;}
@@ -1336,16 +1337,17 @@ async function processarAtualizacaoCargas(){
  filtrarDadosPorCiclos(dados,ciclos);
  for(const k of Object.keys(dados))if(dados[k]&&!dados[k].registros.length)dados[k]=null;
  const preenchidos=Object.keys(dados).filter(k=>dados[k]);
+ const previstos={cargas:new Set((dados.cargas?.registros||[]).map(r=>r.carga)).size,sobrepostos:new Set((dados.sobrepostos?.registros||[]).map(r=>r.carga)).size,agenda:(dados.agenda?.registros||[]).filter(r=>r.agenda&&r.senha).length,recusa:new Set((dados.recusa?.registros||[]).map(r=>`${normalizarSenha(r.senha)}::${r.dtaRecusa}`)).size};
  if(!preenchidos.length){toast('Nada para salvar','Preencha pelo menos um dos campos.','warn');return;}
  const semRegistros=preenchidos.filter(k=>!dados[k].registros.length);
  preenchidos.forEach(k=>mostrarPreviewImportacao(dados[k],document.getElementById(previews[k])));
  if(semRegistros.length){toast('Nenhum registro válido',semRegistros.map(k=>nomes[k]).join(' · '),'err');return;}
- const total=preenchidos.reduce((n,k)=>n+dados[k].registros.length,0);
+ const total=preenchidos.reduce((n,k)=>n+(previstos[k]||0),0);
  const errosImportacao=preenchidos.reduce((n,k)=>n+dados[k].erros.length,0);
- if(!confirm(`Salvar ${total} registro(s) válidos nos conjuntos preenchidos?${errosImportacao?`\n\nHá ${errosImportacao} linha(s) incompleta(s), que serão ignoradas.`:''}\n\n${preenchidos.map(k=>`${nomes[k]}: ${dados[k].registros.length}`).join('\n')}\n\nCada conjunto será gravado separadamente; falhas parciais serão informadas.`))return;
+ if(!confirm(`Salvar ${total} registro(s) válidos nos conjuntos preenchidos?${errosImportacao?`\n\nHá ${errosImportacao} linha(s) incompleta(s), que serão ignoradas.`:''}\n\n${preenchidos.map(k=>`${nomes[k]}: ${previstos[k]} registro(s) previstos`).join('\n')}\n\nA barra mostrará o avanço real por registro, com processados, sucesso e erros em cada base.`))return;
  const botao=document.getElementById('processarAtualizarCargas');
  if(botao.disabled)return;
- botao.disabled=true;if(importProgressActive){document.getElementById('loaderImportList').style.display='grid';for(const k of ['cargas','sobrepostos','agenda','recusa'])setImportProgress(k,'save',0,'');}showLoader(true,'Gravando bases no banco de dados…');
+ botao.disabled=true;document.getElementById('loaderImportList').style.display='grid';for(const k of ['cargas','sobrepostos','agenda','recusa']){setImportProgress(k,'save',0,'0%');const d=document.getElementById(`loader-detail-${k}`);if(d)d.textContent='Preparando registros…';}showLoader(true,'Gravando bases no banco de dados…');
  try{
  const tabelasImportadas=[];if(dados.cargas?.registros.length)tabelasImportadas.push(TABLE_CARGAS);if(dados.agenda?.registros.length)tabelasImportadas.push(TABLE_AGENDA);if(dados.recusa?.registros.length)tabelasImportadas.push(TABLE_RECUSA);if(dados.sobrepostos?.registros.length)tabelasImportadas.push(TABLE_SOBREPOSTOS);if(userLevel()===1)tabelasImportadas.push(TABLE_RESULTADOS);
  if(!confirm(`Serão substituídos os dados dos ciclos selecionados nas bases anexadas e nos resultados:\n\n${ciclos.map(formatBR).join(', ')}\n\nConfirma?`))return;
@@ -1361,7 +1363,7 @@ async function processarAtualizacaoCargas(){
    const existente=data?.[0];
    if(!existente){const x=await sb.from(TABLE_CARGAS).insert({CARGA:r.carga,TERMO:r.termo});if(x.error)throw x.error;}
    else if(normalizarTextoImportado(existente.TERMO)!==r.termo){const x=await sb.from(TABLE_CARGAS).update({TERMO:r.termo}).eq('CARGA',r.carga);if(x.error)throw x.error;}
-  },(done,total)=>setImportProgress('cargas','save',total?done/total*100:100,`Gravando ${done}/${total}`));
+  },(done,total,r)=>setImportProgress('cargas','save',total?done/total*100:100,`${done}/${total} processados · ${r.ok} sucesso · ${r.erros.length} erro(s)`));
   return ['ATUALIZAR CARGAS',resumo];
  })());
 
@@ -1378,7 +1380,7 @@ async function processarAtualizacaoCargas(){
     const q=await sb.from(TABLE_AGENDA).insert(payload);
     if(q.error)throw q.error;
    }
-  })];
+  },(done,total,r)=>setImportProgress('agenda','save',total?done/total*100:100,`${done}/${total} processados · ${r.ok} sucesso · ${r.erros.length} erro(s)`))];
  })());
 
  if(dados.recusa)jobs.push((async()=>{
@@ -1397,7 +1399,7 @@ async function processarAtualizacaoCargas(){
    if(r.detalheRecusa)payloadRecusa['DETALHE RECUSA']=r.detalheRecusa;
    const q=await sb.from(TABLE_RECUSA).insert(payloadRecusa);
    if(q.error)throw q.error;
-  },(done,total)=>setImportProgress('recusa','save',total?done/total*100:100,`Gravando ${done}/${total}`))];
+  },(done,total,r)=>setImportProgress('recusa','save',total?done/total*100:100,`${done}/${total} processados · ${r.ok} sucesso · ${r.erros.length} erro(s)`))];
  })());
 
  if(dados.sobrepostos)jobs.push((async()=>{
@@ -1409,11 +1411,11 @@ async function processarAtualizacaoCargas(){
    if(ex.error)throw ex.error;
    const q=ex.data?.length?await sb.from(TABLE_SOBREPOSTOS).update(payload).eq('CARGA',r.carga):await sb.from(TABLE_SOBREPOSTOS).insert(payload);
    if(q.error)throw q.error;
-  },(done,total)=>setImportProgress('sobrepostos','save',total?done/total*100:100,`Gravando ${done}/${total}`))];
+  },(done,total,r)=>setImportProgress('sobrepostos','save',total?done/total*100:100,`${done}/${total} processados · ${r.ok} sucesso · ${r.erros.length} erro(s)`))];
  })());
 
  const resultados=await Promise.all(jobs);
- resultados.forEach(([nome,r])=>toast(r.erros.length?`${nome}: concluído parcialmente`:`${nome}: salvo`,`${r.ok} registro(s) processado(s)${r.erros.length?` · ${r.erros.length} erro(s): ${r.erros.slice(0,3).join(' | ')}`:''}`,r.erros.length?'warn':'ok'));
+ resultados.forEach(([nome,r])=>toast(r.erros.length?`${nome}: concluído parcialmente`:`${nome}: salvo`,`${r.total} previstos · ${r.processados} processados · ${r.ok} sucesso · ${r.erros.length} erro(s)${r.erros.length?`: ${r.erros.slice(0,3).join(' | ')}`:''}`,r.erros.length?'warn':'ok'));
  const falhou=resultados.some(([,r])=>r.erros.length);
  if(!falhou){fecharModalAtualizarCargas();fecharModalCarregarBases();state.dataLoaded=false;await loadData(true,false);toast('Atualização gravada',canEdit()?'Bases recarregadas e BD_RESULTADOS atualizado.':'Bases recarregadas; BD_RESULTADOS não foi alterado pelo nível 2.','ok');}
  else toast('Gravação parcial','Os conjuntos sem erro foram processados. Corrija as linhas indicadas antes de reenviar os conjuntos que falharam.','warn');
@@ -1493,8 +1495,19 @@ function calcularResultados(){
   rows.sort((a,b)=>a.DATA.localeCompare(b.DATA)||TURNOS.indexOf(a.TURNO)-TURNOS.indexOf(b.TURNO));
   return rows;
 }
+function setMainSaveProgress(pct,label,detail=''){
+  const wrap=document.getElementById('mainSaveProgress');
+  if(!wrap)return;
+  const n=Math.max(0,Math.min(100,Math.round(Number(pct)||0)));
+  wrap.style.display='block';
+  document.getElementById('mainSaveProgressBar').style.width=n+'%';
+  document.getElementById('mainSaveProgressPct').textContent=n+'%';
+  if(label)document.getElementById('mainSaveProgressLabel').textContent=label;
+  document.getElementById('mainSaveProgressDetail').textContent=detail;
+}
 async function gravarResultados(rows){
   if(!isMaster())throw new Error('Apenas usuários nível 1 podem gravar resultados.');
+  setMainSaveProgress(0,'Preparando gravação','Validando os registros calculados…');
   const porData=new Map();
   for(const row of rows){
     if(!TURNOS.includes(row.TURNO))throw new Error(`TURNO ausente ou inválido em ${row.DATA}`);
@@ -1507,19 +1520,32 @@ async function gravarResultados(rows){
   }
   const legado=await sb.from(TABLE_RESULTADOS).update({TURNO:'TODOS'}).is('TURNO',null);
   if(legado.error)throw new Error(`Falha ao normalizar TURNO antigo: ${legado.error.message||legado.error}`);
+  setMainSaveProgress(8,'Gravação em andamento','Normalização de registros antigos concluída. Consultando registros atuais…');
   // Reconciliação completa: também remove datas que desapareceram das bases.
   const existentes=await fetchAllFromTable(TABLE_RESULTADOS);
   const datasAntigas=[...new Set(existentes.map(r=>String(r?.DATA||'').slice(0,10)).filter(Boolean))];
+  const rowsPersistiveis=[...porData.values()].flatMap(grupo=>grupo.map(payloadBancoResultado));
+  const totalDeletes=Math.ceil(datasAntigas.length/50),totalInserts=Math.ceil(rowsPersistiveis.length/200);
+  const totalOperacoes=Math.max(1,totalDeletes+totalInserts);
+  let operacoesConcluidas=0;
+  setMainSaveProgress(15,'Gravando BD_RESULTADOS',`${existentes.length} registros atuais consultados · ${totalDeletes} lote(s) para excluir · ${totalInserts} lote(s) para inserir`);
+  const atualizar=(acao,lote,total)=>{
+    operacoesConcluidas++;
+    const pct=15+(operacoesConcluidas/totalOperacoes)*85;
+    setMainSaveProgress(pct,'Gravando BD_RESULTADOS',`${acao}: lote ${lote} de ${total} concluído · ${operacoesConcluidas}/${totalOperacoes} operações`);
+  };
   for(let i=0;i<datasAntigas.length;i+=50){
     const loteDatas=datasAntigas.slice(i,i+50);
     const removidos=await sb.from(TABLE_RESULTADOS).delete().in('DATA',loteDatas);
     if(removidos.error)throw new Error(`Falha ao zerar resultados antigos: ${removidos.error.message||removidos.error}`);
+    atualizar('Exclusão',Math.floor(i/50)+1,totalDeletes);
   }
-  const rowsPersistiveis=[...porData.values()].flatMap(grupo=>grupo.map(payloadBancoResultado));
   for(let i=0;i<rowsPersistiveis.length;i+=200){
     const gravados=await sb.from(TABLE_RESULTADOS).insert(rowsPersistiveis.slice(i,i+200));
     if(gravados.error)throw new Error(`Falha ao inserir resultados recalculados: ${gravados.error.message||gravados.error}`);
+    atualizar('Inserção',Math.floor(i/200)+1,totalInserts);
   }
+  setMainSaveProgress(100,'Gravação concluída',`${rowsPersistiveis.length} registros gravados no BD_RESULTADOS.`);
 }
 async function updateResultado(date,patch){
   if(!isMaster())throw new Error('Somente usuários nível 1 podem alterar os resultados.');
@@ -2916,6 +2942,7 @@ function exportData(){
 function showLoader(on, text){
   document.getElementById('loader').classList.toggle('show', !!on);
   if (text) document.getElementById('loaderText').textContent = text;
+  if(!on){const p=document.getElementById('mainSaveProgress');if(p)p.style.display='none';}
 }
 function toast(title, msg, type='ok'){
   const el = document.createElement('div');
@@ -3249,13 +3276,15 @@ function ciclosPermitidosNivel2(agora=new Date()){
 function hostSelecaoCiclos(){return document.getElementById('modalCarregarBases')?.classList.contains('show')?document.getElementById('fileCycleSelection'):document.getElementById('pasteCycleSelection');}
 function renderSelecaoCiclosImportacao(todos,preselecionados){
  const host=hostSelecaoCiclos();if(!host)return;
- const nivel=userLevel(),permitidos=new Set(ciclosPermitidosNivel2()),validos=nivel===1?todos:todos.filter(c=>permitidos.has(c)),defaults=new Set(preselecionados);
- const regra=nivel===2?(new Date().getHours()>=22?'Nível 2: ciclo anterior e vigente, somente na janela 22:00–23:59.':'Nível 2: somente ciclo vigente.'):'Nível 1: escolha livre entre ciclos encontrados; a seleção inicial segue a regra do nível 2.';
- const items=validos.map(c=>`<label class="cycle-choice ${nivel===2?'locked':''}"><input type="checkbox" data-import-cycle="${c}" ${defaults.has(c)?'checked':''} ${nivel===2?'disabled':''}><span>Ciclo ${escapeHTML(formatBR(c))}${permitidos.has(c)?' · vigente/período permitido':''}</span></label>`).join('');
+ const nivel=userLevel(),permitidos=new Set(ciclosPermitidosNivel2()),validos=nivel===1?todos:todos.filter(c=>permitidos.has(c)),defaults=[...preselecionados].sort();
+ const regra=nivel===2?(new Date().getHours()>=22?'Nível 2: ciclo anterior e vigente, somente na janela 22:00–23:59.':'Nível 2: somente ciclo vigente.'):'Nível 1: informe o ciclo inicial e final; todos os ciclos do intervalo serão incluídos.';
+ const inicio=defaults[0]||validos[0]||'',fim=defaults[-1]||defaults[0]||validos[0]||'';
  const excluidos=todos.filter(c=>!validos.includes(c));
- host.innerHTML=`<h3>Ciclos que serão substituídos e gravados</h3><p>${regra}${excluidos.length?` Fora da janela e não importados: ${excluidos.map(c=>escapeHTML(formatBR(c))).join(', ')}.`:''}</p><div class="cycle-choice-list">${items||'<span style="font-size:11px;color:var(--amber)">Nenhum ciclo permitido foi encontrado nos dados.</span>'}</div>`;host.style.display='block';
+ host.innerHTML=`<h3>Período de ciclos que serão substituídos e gravados</h3><p>${regra}${excluidos.length?` Fora da janela permitida: ${excluidos.map(c=>escapeHTML(formatBR(c))).join(', ')}.`:''}</p><div class="cycle-range-fields" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0"><label style="display:grid;gap:5px;font-size:11px;color:var(--txt-2)">Ciclo inicial<input type="date" id="importCycleStart" value="${inicio}" min="${validos[0]||''}" max="${validos.at(-1)||''}" ${nivel===2?'disabled':''} style="padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--input-bg);color:var(--txt)"></label><label style="display:grid;gap:5px;font-size:11px;color:var(--txt-2)">Ciclo final<input type="date" id="importCycleEnd" value="${fim}" min="${validos[0]||''}" max="${validos.at(-1)||''}" ${nivel===2?'disabled':''} style="padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--input-bg);color:var(--txt)"></label></div><div id="importCycleRangeInfo" style="font-size:11px;color:var(--muted)"></div>`;
+ const update=()=>{const a=document.getElementById('importCycleStart')?.value,b=document.getElementById('importCycleEnd')?.value,n=a&&b&&b>=a?Math.round((Date.parse(b+'T00:00:00')-Date.parse(a+'T00:00:00'))/86400000)+1:0;const info=document.getElementById('importCycleRangeInfo');if(info)info.textContent=n?`${n} ciclo(s) no intervalo · ${formatBR(a)} até ${formatBR(b)}`:'Informe um período válido.';};
+ host.querySelectorAll('input[type=date]').forEach(el=>el.addEventListener('change',update));update();host.style.display='block';
 }
-function ciclosSelecionadosImportacao(){const host=hostSelecaoCiclos();return host?[...host.querySelectorAll('[data-import-cycle]:checked')].map(x=>x.dataset.importCycle).sort():[];}
+function ciclosSelecionadosImportacao(){const host=hostSelecaoCiclos();if(!host)return[];const a=host.querySelector('#importCycleStart')?.value,b=host.querySelector('#importCycleEnd')?.value;if(!a||!b||b<a)return[];const n=Math.round((Date.parse(b+'T00:00:00')-Date.parse(a+'T00:00:00'))/86400000)+1;return Array.from({length:n},(_,i)=>shiftISODate(a,i));}
 function filtrarDadosPorCiclos(dados,ciclos){const allow=new Set(ciclos),fields={cargas:'termo',agenda:'agenda',recusa:'dtaRecusa',sobrepostos:'termo'};for(const [k,f] of Object.entries(fields))if(dados[k])dados[k].registros=dados[k].registros.filter(r=>allow.has(cicloISO(r[f])));}
 function cicloISO(v){const d=parseDateTimeBR(v);return d?toISODate(applyCycle(d)):null;}
 async function apagarCiclosEntre(inicio,fim,tabelasPermitidas=null){
