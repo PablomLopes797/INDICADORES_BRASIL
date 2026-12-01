@@ -1647,9 +1647,11 @@ function buildRegistros(){
   state.rawAgenda.forEach(a => {
     const carga = String(a[COL_AG.carga] ?? '').trim();
     const dataAgenda = refDateISO(a[COL_AG.agenda]);
+    // NO SHOW pertence ao mesmo ciclo operacional da AGENDA.
+    // DTA_BASE permanece apenas como dado de origem, sem definir o ciclo do indicador.
     const dataBase = parseDateTimeBR(a[COL_AG.dtaBase]);
     const diaBase = dataBase ? toISODate(dataBase) : null;
-    const noShow = normUpper(a[COL_AG.status]) === 'NAO COMPARECEU' && !!diaBase;
+    const noShow = normUpper(a[COL_AG.status]) === 'NAO COMPARECEU';
     if (!dataAgenda && !noShow) return;
 
     const recebido = cargasSet.has(carga);
@@ -1904,7 +1906,8 @@ function colForDate(cols, ds){
 }
 
 function dateForRow(r, key){
-  if (key === 'no_show') return r.dataBase;
+  // NO SHOW usa o ciclo da AGENDA, com a mesma regra de virada às 22h.
+  if (key === 'no_show') return r.dataAgenda;
   // RECUSA NO DIA: soma de RECUSA NO PRAZO + RECUSA BACKLOG (registros da tabela RECUSA)
   if (key === 'recusado') return r.type === 'recusa' ? r.dataTermo : null;
   if (key === 'agenda' || key === 'agenda_noshow' || key === 'backlog_pendente'){
