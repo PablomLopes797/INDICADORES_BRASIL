@@ -2275,17 +2275,18 @@ function renderAgendaHourSummary(){
   const dayTotals=Array(daysInMonth).fill(0);
   let grandTotal=0;
   for(let h=0;h<24;h++)for(let d=0;d<daysInMonth;d++){dayTotals[d]+=counts[h][d];grandTotal+=counts[h][d];}
+  // Zero ou ausência de registros: célula visualmente vazia.
+  const formatarCelula=n=>n>0?nfInt.format(n):'';
   const dayHeaders=Array.from({length:daysInMonth},(_,i)=>`<th scope="col">${String(i+1).padStart(2,'0')}/${String(month).padStart(2,'0')}</th>`).join('');
   const rows=hours.map(hour=>{
     const vals=counts[hour];
     const total=vals.reduce((a,b)=>a+b,0);
-    return `<tr><td class="hour-label">${String(hour).padStart(2,'0')}:00</td>${vals.map(n=>`<td class="${n?'has-count':'no-count'}">${nfInt.format(n)}</td>`).join('')}<td class="hour-total">${nfInt.format(total)}</td></tr>`;
+    return `<tr><td class="hour-label">${String(hour).padStart(2,'0')}:00</td>${vals.map(n=>`<td class="${n>0?'has-count':'no-count'}">${formatarCelula(n)}</td>`).join('')}<td class="hour-total">${formatarCelula(total)}</td></tr>`;
   }).join('');
-  host.innerHTML=`<table class="agenda-hour-table"><thead><tr><th class="hour-sticky" scope="col">Hora / ciclo</th>${dayHeaders}<th class="hour-total" scope="col">Total hora</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th scope="row">Total do dia</th>${dayTotals.map(n=>`<td>${nfInt.format(n)}</td>`).join('')}<td>${nfInt.format(grandTotal)}</td></tr></tfoot></table>`;
+  host.innerHTML=`<table class="agenda-hour-table"><thead><tr><th class="hour-sticky" scope="col">Hora / ciclo</th>${dayHeaders}<th class="hour-total" scope="col">Total hora</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th scope="row">Total do dia</th>${dayTotals.map(n=>`<td>${formatarCelula(n)}</td>`).join('')}<td>${formatarCelula(grandTotal)}</td></tr></tfoot></table>`;
   const note=document.getElementById('agendaHourNote');
   if(note)note.textContent=`${MES_EXT[month-1]} de ${year} · ${nfInt.format(grandTotal)} agendas · data real da AGENDA · faixas HH:00–HH:59`;
 }
-
 function render(){
   const agg = aggregate();
   renderKPIs(agg);
