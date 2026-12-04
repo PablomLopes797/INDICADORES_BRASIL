@@ -35,11 +35,12 @@
     <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4 41 14v20L24 44 7 34V14L24 4Z" stroke="#f9a6a0" stroke-width="2.2"/><path d="M15 30 23 15l8 15m-13-5h11" stroke="#f5f3ff" stroke-width="2.2" stroke-linecap="round"/><path d="M34 31c3 3 8 1 8-2 0-4-7-3-7-7 0-3 4-4 7-2" stroke="#67e8f9" stroke-width="2.1" stroke-linecap="round"/></svg></span><span class="brand-copy"><strong>ASSAÍ <span>·</span> CD 910</strong><small>SISTEMA DE ABSENTEÍSMO</small></span></div>
     <div class="top-meta"><button class="btn btn-small" id="logsButton" type="button" hidden>LOGS DE ATUALIZAÇÃO</button><button class="btn btn-small" id="absLogout" type="button" hidden>Sair</button><span class="pill"><i></i> API REST · SUPABASE</span><span class="pill">ACESSO SUJEITO A RLS</span></div>
   </header>
-  <section class="hero"><div><div class="eyebrow">GESTÃO DE BASES DE DADOS</div><h1>Importação de <span>absenteísmo</span></h1><p>Atualize as bases QUADRO, SURICATO, FÉRIAS, BEM CARE e MEDIDAS com prévia e confirmação antes de gravar.</p></div><button class="btn btn-primary" id="openUpdate" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 6V2m0 4h-4M4 14v4m0-4h4M5 6a6 6 0 0 1 10-1l1 1M15 14a6 6 0 0 1-10 1l-1-1"/></svg>ATUALIZAR</button></section>
+  <section class="hero"><div><div class="eyebrow">GESTÃO DE BASES DE DADOS</div><h1>Importação de <span>absenteísmo</span></h1><p>Atualize as bases QUADRO, SURICATO, FÉRIAS, BEM CARE, MEDIDAS e TURNOVER com prévia e confirmação antes de gravar.</p></div><button class="btn btn-primary" id="openUpdate" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 6V2m0 4h-4M4 14v4m0-4h4M5 6a6 6 0 0 1 10-1l1 1M15 14a6 6 0 0 1-10 1l-1-1"/></svg>ATUALIZAR</button></section>
   <section aria-labelledby="basesTitle"><h2 class="section-title" id="basesTitle">BASES CONECTADAS AO SISTEMA</h2><div class="bases">
     <article class="base-card"><div class="base-head"><div class="base-name"><b>ABS_</b>QUADRO</div><span class="base-kind">CADASTRO</span></div><div class="base-desc">Cadastro de colaboradores, cargos, setores e dados funcionais.</div><div class="base-url">/rest/v1/ABS_QUADRO</div></article>
     <article class="base-card"><div class="base-head"><div class="base-name"><b>ABS_</b>SURICATO</div><span class="base-kind">AFASTAMENTOS</span></div><div class="base-desc">Registros de datas e matrículas provenientes do Suricato.</div><div class="base-url">/rest/v1/ABS_SURICATO</div></article>
     <article class="base-card"><div class="base-head"><div class="base-name"><b>ABS_</b>FÉRIAS</div><span class="base-kind">FÉRIAS</span></div><div class="base-desc">Períodos de férias expandidos dia a dia · colunas DTA (DD/MM/AAAA) e MATRICULA.</div><div class="base-url">/rest/v1/ABS_FÉRIAS</div></article>
+    <article class="base-card"><div class="base-head"><div class="base-name"><b>ABS_</b>TURNOVER</div><span class="base-kind">DESLIGAMENTOS</span></div><div class="base-desc">Histórico de desligamentos por matrícula, motivo e data demissional.</div><div class="base-url">/rest/v1/ABS_TURNOVER</div></article>
   </div></section>
   <section class="main-card" aria-labelledby="mainTitle"><div class="main-head"><div><h2 id="mainTitle">Central de atualização</h2><p>Selecione uma base para importar um arquivo CSV do sistema de origem.</p></div><div class="main-actions"><button class="btn btn-primary" type="button" data-open-update>ATUALIZAR</button><a class="btn-indicador" href="https://pablomlopes797.github.io/INDICADORES_BRASIL/ABS.html" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 17V9m5 8V5m5 12v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>INDICADOR PRINCIPAL</a></div></div><div class="notice"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2L10 2Zm0 5v5m0 2v.1"/></svg><span><strong>Importação sem exclusões:</strong> os dados existentes não serão apagados nem substituídos. Como a regra de unicidade do banco não foi verificada, confira a prévia para reduzir o risco de duplicidade. A gravação só começa depois da confirmação.</span></div></section>
   <footer class="footer"><span>ASSAÍ · CD 910</span><span>HTML STANDALONE · SEM COMPILAÇÃO</span></footer>
@@ -55,6 +56,7 @@
         <button class="choice" type="button" data-module="ferias"><span class="choice-icon">F</span><strong>FÉRIAS</strong><small>Importar planilha XLSX (colunas A, G e H) e gravar um registro por dia do período.</small></button>
         <button class="choice" type="button" data-module="bemcare"><span class="choice-icon">B</span><strong>BEM CARE</strong><small>Importar afastamentos validados, removendo IDs repetidos do arquivo.</small></button>
         <button class="choice" type="button" data-module="medidas"><span class="choice-icon">M</span><strong>MEDIDAS</strong><small>Importar dados da aba “ADVERTÊNCIAS - GERAL”.</small></button>
+        <button class="choice" type="button" data-module="turnover"><span class="choice-icon">T</span><strong>TURNOVER</strong><small>Importar matrícula, motivo e data de desligamento pelas colunas D, G e P.</small></button>
       </div></section>
       <section id="feriasView" hidden>
         <button class="back-link" type="button" data-back>← Voltar às bases</button>
@@ -99,7 +101,7 @@
       <div class="file-row" style="grid-template-columns:repeat(3,minmax(0,1fr)) auto">
         <div class="field"><label for="logsFrom">DATA INICIAL</label><input id="logsFrom" type="date"></div>
         <div class="field"><label for="logsTo">DATA FINAL</label><input id="logsTo" type="date"></div>
-        <div class="field"><label for="logsBase">BASE</label><select id="logsBase"><option value="">Todas as bases</option><option value="QUADRO">QUADRO</option><option value="SURICATO">SURICATO</option><option value="FÉRIAS">FÉRIAS</option><option value="BEM CARE">BEM CARE</option><option value="MEDIDAS">MEDIDAS</option></select></div>
+        <div class="field"><label for="logsBase">BASE</label><select id="logsBase"><option value="">Todas as bases</option><option value="QUADRO">QUADRO</option><option value="SURICATO">SURICATO</option><option value="FÉRIAS">FÉRIAS</option><option value="BEM CARE">BEM CARE</option><option value="MEDIDAS">MEDIDAS</option><option value="TURNOVER">TURNOVER</option></select></div>
         <button class="btn btn-primary" id="searchLogs" type="button">CONSULTAR</button>
       </div>
       <p class="helper" id="logsStatus">Selecione os filtros e consulte o histórico.</p>
@@ -115,7 +117,7 @@
   const SUPABASE_URL = 'https://bebhhbimcaptgrioxxcw.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_LUjptV9j-EiIuG2Bc7UrKg_can_vhn_';
   const SUPABASE_ANON_JWT = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJlYmhoYmltY2FwdGdyaW94eGN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyODE2MjksImV4cCI6MjA5OTg1NzYyOX0.WIhrT6A8LAh5BtV1pVz9xnONewehes155OhpgE1lXmI';
-  const TABLES = { quadro: 'ABS_QUADRO', suricato: 'ABS_SURICATO', ferias: 'ABS_FÉRIAS', bemcare: 'ABS_BEM_CARE', medidas: 'ABS_MEDIDAS' };
+  const TABLES = { quadro: 'ABS_QUADRO', suricato: 'ABS_SURICATO', ferias: 'ABS_FÉRIAS', bemcare: 'ABS_BEM_CARE', medidas: 'ABS_MEDIDAS', turnover: 'ABS_TURNOVER' };
   const BATCH_SIZE = 100;
   const PREVIEW_LIMIT = 25;
   const $ = (selector) => document.querySelector(selector);
@@ -202,12 +204,12 @@
     document.querySelectorAll('[data-module],[data-back],#closeModal').forEach((element) => { element.disabled = value; });
   }
   function chooseModule(module) {
-    if (module === 'bemcare' || module === 'medidas') {
+    if (module === 'bemcare' || module === 'medidas' || module === 'turnover') {
       selectedModule = module; pending = null; extraPending = null; ui.extraFile.value = ''; ui.extraPreview.replaceChildren(); ui.extraConfirm.disabled = true; ui.extraProgress.hidden = true;
-      $('#extraTitle').textContent = module === 'bemcare' ? 'Importação de BEM CARE' : 'Importação de MEDIDAS';
-      $('#extraSubtitle').textContent = module === 'bemcare' ? 'XLSX · colunas A, C, J, K, M e N.' : 'XLSX · aba ADVERTÊNCIAS - GERAL · colunas C, D, J, L e K.';
+      $('#extraTitle').textContent = module === 'bemcare' ? 'Importação de BEM CARE' : module === 'medidas' ? 'Importação de MEDIDAS' : 'Importação de TURNOVER';
+      $('#extraSubtitle').textContent = module === 'bemcare' ? 'XLSX · colunas A, C, J, K, M e N.' : module === 'medidas' ? 'XLSX · aba ADVERTÊNCIAS - GERAL · colunas C, D, J, L e K.' : 'XLSX · leitura exclusiva das colunas D, G e P.';
       $('#extraTablePill').textContent = `DESTINO · ${TABLES[module]}`;
-      $('#extraHint').textContent = module === 'bemcare' ? 'Lê A=ID, C=MATRICULA, J=STATUS, K=MOTIVO, M=DTA_INICIO e N=DTA_FIM. Mantém apenas STATUS “Validado” e elimina IDs repetidos no arquivo, preservando a primeira ocorrência.' : 'Lê somente a aba ADVERTÊNCIAS - GERAL: C=DTA, D=MATRICULA, J=TIPO, L=MEDIDA e K=OBS.';
+      $('#extraHint').textContent = module === 'bemcare' ? 'Lê A=ID, C=MATRICULA, J=STATUS, K=MOTIVO, M=DTA_INICIO e N=DTA_FIM. Mantém apenas STATUS “Validado” e elimina IDs repetidos no arquivo, preservando a primeira ocorrência.' : module === 'medidas' ? 'Lê somente a aba ADVERTÊNCIAS - GERAL: C=DTA, D=MATRICULA, J=TIPO, L=MEDIDA e K=OBS.' : 'Lê somente D=MATRICULA, G=MOTIVO e P=DTA_DEMISSIONAL. As demais colunas da planilha são ignoradas.';
       showView('extra'); ui.extraFile.focus(); return;
     }
     if (module === 'ferias') {
@@ -1123,7 +1125,16 @@
     for(let i=0;i<grid.length;i++) {
       const r=grid[i]||[], n=i+1;
       if(r.every(v=>v==null||String(v).trim()==='')) continue;
-      if(module==='bemcare') {
+      if(module==='turnover') {
+        const matricula=extraCellText(r[3]), motivo=extraCellText(r[6]);
+        const header=normalize(matricula)==='matricula' || normalize(matricula)==='matrícula';
+        if(header){ignored++;continue;}
+        if(!matricula){errors.push(`linha ${n}: matrícula vazia (coluna D).`);continue;}
+        if(r[15]==null || String(r[15]).trim()===''){errors.push(`linha ${n}: DTA_DEMISSIONAL vazia (coluna P).`);continue;}
+        const dataDesligamento=extraDate(r[15],n,'DTA_DEMISSIONAL (coluna P)',errors);
+        if(!dataDesligamento) continue;
+        valid.push({row:n,record:{MATRICULA:matricula,MOTIVO:motivo||null,DTA_DEMISSIONAL:dataDesligamento}});
+      } else if(module==='bemcare') {
         const id=extraCellText(r[0]), matricula=extraCellText(r[2]), status=extraCellText(r[9]), motivo=extraCellText(r[10]);
         if(normalize(status)!=='validado'){ignored++;continue;}
         if(!id){errors.push(`linha ${n}: ID vazio (coluna A).`);continue;}
@@ -1142,7 +1153,7 @@
     return {found:grid.length,valid,errors,ignored};
   }
   function renderExtraPreview(data) {
-    const cols=selectedModule==='bemcare'?['ID','MATRICULA','STATUS','MOTIVO','DTA_INICIO','DTA_FIM']:['DTA','MATRICULA','TIPO','MEDIDA','OBS'];
+    const cols=selectedModule==='bemcare'?['ID','MATRICULA','STATUS','MOTIVO','DTA_INICIO','DTA_FIM']:selectedModule==='turnover'?['MATRICULA','MOTIVO','DTA_DEMISSIONAL']:['DTA','MATRICULA','TIPO','MEDIDA','OBS'];
     const block=document.createElement('div'); block.className='preview-block';
     const head=document.createElement('div');head.className='preview-top';head.innerHTML=`<strong>Prévia dos registros</strong><span class="preview-count">${data.found} linhas · ${data.valid.length} válidas · ${data.ignored} ignoradas · ${data.errors.length} erro(s)</span>`;block.append(head);
     const scroll=document.createElement('div');scroll.className='table-scroll';const table=document.createElement('table');table.className='preview-table';
@@ -1153,7 +1164,7 @@
   }
   async function loadExtraXlsx(){const file=ui.extraFile.files?.[0];if(!file||busy)return;try{ui.extraProgress.hidden=false;$('#extraProgressLabel').textContent='Lendo e validando XLSX…';$('#extraProgressPercent').textContent='15%';$('#extraProgressBar').style.width='15%';const result=parseExtraXlsx(await file.arrayBuffer(),selectedModule);extraPending={...result,module:selectedModule,table:TABLES[selectedModule],name:file.name};$('#extraProgressLabel').textContent='Validação concluída · confira a prévia.';$('#extraProgressPercent').textContent='100%';$('#extraProgressBar').style.width='100%';renderExtraPreview(result);if(!result.valid.length)notify('Nenhuma linha válida encontrada. Confira os dados e os erros.')}catch(e){extraPending=null;ui.extraPreview.replaceChildren();notify(e.message||'Falha ao ler a planilha.')}}
   async function submitExtraXlsx(){if(!extraPending?.valid.length||busy)return;const p=extraPending;const ok=window.confirm(`Confirmar a inserção de ${p.valid.length} registro(s) em ${p.table}? ${p.ignored} linha(s) serão ignoradas e ${p.errors.length} erro(s) não serão enviados. Nenhum dado existente será alterado ou excluído.`);if(!ok)return;try{requireAuthenticatedUser()}catch(e){notify(e.message);return}setBusy(true);ui.extraProgress.hidden=false;const records=p.valid.map(x=>x.record),batches=[];for(let i=0;i<records.length;i+=BATCH_SIZE)batches.push(records.slice(i,i+BATCH_SIZE));let saved=0,failed=0,notStarted=0,stopped=false;const errors=[...p.errors];for(let i=0;i<batches.length;i++){const pct=Math.round(i/batches.length*100);$('#extraProgressLabel').textContent=`Enviando lote ${i+1} de ${batches.length}…`;$('#extraProgressPercent').textContent=`${pct}%`;$('#extraProgressBar').style.width=`${pct}%`;try{const res=await fetch(`${SUPABASE_URL}/rest/v1/${encodeURIComponent(p.table)}`,{method:'POST',headers:apiHeaders(true),body:JSON.stringify(batches[i]),mode:'cors',cache:'no-store'});if(res.ok)saved+=batches[i].length;else{failed+=batches[i].length;errors.push(`Lote ${i+1} · HTTP ${res.status}: ${await responseMessage(res)}`)}}catch(e){failed+=batches[i].length;notStarted=records.length-saved-failed;stopped=true;errors.push(`Lote ${i+1}: resposta não confirmada (${e.message||'falha de conexão'}). Verifique a tabela antes de reenviar.`);break}}
-    setBusy(false);if(saved)try{await writeAuditLog(p.module==='bemcare'?'BEM CARE':'MEDIDAS','GRAVAR DADOS')}catch(e){errors.push(e.message||String(e))}const allOk=saved===records.length&&!errors.length;showImportResult({title:allOk?'Importação confirmada':'Importação parcial ou não confirmada',subtitle:`Destino: ${p.table}`,found:p.found,valid:p.valid.length,saved,ignored:p.ignored,failed,notStarted,errors,message:allOk?`A API confirmou a inserção dos ${saved} registros. Nenhum dado existente foi alterado ou excluído.`:`${saved} registro(s) confirmados; confira os erros antes de decidir se deve reenviar.`});
+    setBusy(false);if(saved)try{const auditBase={bemcare:'BEM CARE',medidas:'MEDIDAS',turnover:'TURNOVER'}[p.module]||String(p.module).toUpperCase();await writeAuditLog(auditBase,'GRAVAR DADOS')}catch(e){errors.push(e.message||String(e))}const allOk=saved===records.length&&!errors.length;showImportResult({title:allOk?'Importação confirmada':'Importação parcial ou não confirmada',subtitle:`Destino: ${p.table}`,found:p.found,valid:p.valid.length,saved,ignored:p.ignored,failed,notStarted,errors,message:allOk?`A API confirmou a inserção dos ${saved} registros. Nenhum dado existente foi alterado ou excluído.`:`${saved} registro(s) confirmados; confira os erros antes de decidir se deve reenviar.`});
   }
 
   async function submitImport() {
@@ -1196,6 +1207,5 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
-
 
 
