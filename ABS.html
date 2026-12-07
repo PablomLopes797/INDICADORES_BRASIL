@@ -408,10 +408,42 @@ td.nd{color:var(--quiet)}
 
 .consulta-card,.absentista-card{width:min(1500px,97vw);max-height:92vh}.consulta-card .jm-b,.absentista-card .jm-b{max-height:76vh;overflow:auto}.consulta-controls{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.consulta-controls>.field{min-width:220px;flex:0 1 260px}.consulta-filtros{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;flex:1}.consulta-filtros .field{min-width:150px;flex:1 1 150px}.consulta-filtros input,.consulta-filtros select{width:100%}.consulta-table-wrap{max-height:58vh;overflow:auto}.consulta-table-wrap table{min-width:max-content}.consulta-table-wrap th,.consulta-table-wrap td{white-space:nowrap}.consulta-meta{font-size:11px;color:var(--muted);padding:6px 2px}.obs-tip{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
 
+
+/* ===== DECORAÇÃO SAZONAL · NATAL / ANO-NOVO ===== */
+#seasonFx{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;display:none}
+html.season-christmas #seasonFx,html.season-newyear #seasonFx{display:block}
+#seasonFx .season-banner{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:5px 18px 7px;border-radius:0 0 14px 14px;font-size:10px;font-weight:900;letter-spacing:2px;white-space:nowrap;text-shadow:0 1px 8px #0008;box-shadow:0 5px 20px #0003}
+html.season-christmas #seasonFx .season-banner{color:#fff;background:linear-gradient(100deg,#14532d,#b91c1c,#166534);border:1px solid #fbbf2480}
+html.season-newyear #seasonFx .season-banner{color:#fff7d6;background:linear-gradient(100deg,#312e81,#a16207,#312e81);border:1px solid #fde68a99}
+#seasonFx .season-corner{position:absolute;top:8px;font-size:clamp(25px,3vw,42px);filter:drop-shadow(0 3px 8px #0008);animation:seasonSway 3.5s ease-in-out infinite alternate}
+#seasonFx .season-corner.left{left:10px}#seasonFx .season-corner.right{right:10px;animation-delay:-1.7s}
+#seasonFx .season-garland{position:absolute;top:0;left:0;right:0;height:5px;opacity:.95}
+html.season-christmas #seasonFx .season-garland{background:repeating-linear-gradient(90deg,#15803d 0 22px,#dc2626 22px 34px,#facc15 34px 39px,#15803d 39px 61px)}
+html.season-newyear #seasonFx .season-garland{background:repeating-linear-gradient(90deg,#facc15 0 3px,transparent 3px 16px,#a78bfa 16px 20px,transparent 20px 34px)}
+#seasonFx .season-particle{position:absolute;top:-24px;left:var(--x);font-size:var(--sz);opacity:var(--op);animation:seasonFall var(--dur) linear var(--delay) infinite;filter:drop-shadow(0 0 5px #fff8)}
+html.season-christmas .panel,html.season-christmas .card{border-color:color-mix(in srgb,#22c55e 23%,var(--line))}
+html.season-newyear .panel,html.season-newyear .card{border-color:color-mix(in srgb,#fbbf24 25%,var(--line))}
+html.season-christmas .panel{box-shadow:0 0 0 1px #16a34a12,var(--shadow)}
+html.season-newyear .panel{box-shadow:0 0 0 1px #fbbf2412,var(--shadow)}
+#seasonModeWrap{display:none;align-items:center;gap:6px}
+#seasonModeWrap label{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--muted)}
+#seasonMode{max-width:130px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:inherit;font-size:10px}
+@keyframes seasonFall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:var(--op)}90%{opacity:var(--op)}100%{transform:translate3d(var(--drift),110vh,0) rotate(420deg);opacity:0}}
+@keyframes seasonSway{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(5px)}}
+@media(max-width:700px){#seasonFx .season-banner{top:45px;font-size:8px;letter-spacing:1px}#seasonFx .season-corner{top:4px;font-size:24px}#seasonModeWrap{width:100%}}
+@media(prefers-reduced-motion:reduce){#seasonFx .season-particle{animation-duration:30s!important}#seasonFx .season-corner{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="bg"></div>
+<div id="seasonFx" aria-hidden="true">
+  <div class="season-garland"></div>
+  <div class="season-banner" id="seasonBanner">✨ BOAS FESTAS ✨</div>
+  <span class="season-corner left" id="seasonLeft">🎄</span>
+  <span class="season-corner right" id="seasonRight">🎅</span>
+  <div id="seasonParticles"></div>
+</div>
 <main class="app">
   <header class="topbar">
     <div class="brand">
@@ -427,6 +459,7 @@ td.nd{color:var(--quiet)}
       <button class="btn" id="passBtn" type="button" hidden>ALTERAR SENHA</button>
       <button class="btn" id="logoutBtn" type="button">Sair</button>
       <button class="btn" id="themeBtn" type="button">☀️ Modo claro</button>
+      <div id="seasonModeWrap"><label for="seasonMode">DECORAÇÃO</label><select id="seasonMode" aria-label="Modo de decoração sazonal"><option value="auto">Automático</option><option value="christmas">Natal</option><option value="newyear">Ano Novo</option><option value="off">Desativada</option></select></div>
     </div>
   </header>
 
@@ -2521,6 +2554,77 @@ function preencherFiltros(){
   $('#motivosBtn').textContent=mf.length===MOTIVOS.length?'Todos os motivos':mf.length?mf.join(', '):'Nenhum motivo';
 }
 
+
+/* ===== MOTOR DE DECORAÇÃO SAZONAL =====
+   Automático: 01 a 25/dez = Natal; 26/dez a 01/jan = Ano Novo.
+   A seleção manual é liberada exclusivamente para usuários com LEVEL = 1. */
+const SEASON_KEY='abs-season-mode-v1';
+function dataSaoPaulo(){
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const o=Object.fromEntries(p.map(x=>[x.type,x.value]));
+  return {ano:+o.year,mes:+o.month,dia:+o.day};
+}
+function modoSazonalAutomatico(){
+  const {mes,dia}=dataSaoPaulo();
+  if(mes===12&&dia>=1&&dia<=25)return 'christmas';
+  if((mes===12&&dia>=26)||(mes===1&&dia===1))return 'newyear';
+  return 'off';
+}
+function atualizaPermissaoSazonal(){
+  const wrap=document.getElementById('seasonModeWrap');
+  const select=document.getElementById('seasonMode');
+  if(!wrap||!select)return;
+  const autorizado=!!(AUTH?.ok&&Number(AUTH.level)===1);
+  wrap.style.display=autorizado?'inline-flex':'none';
+  if(autorizado){
+    let salvo='auto';try{salvo=localStorage.getItem(SEASON_KEY)||'auto'}catch{}
+    if(!['auto','christmas','newyear','off'].includes(salvo))salvo='auto';
+    select.value=salvo;
+  }
+  aplicaDecoracaoSazonal();
+}
+function aplicaDecoracaoSazonal(){
+  const select=document.getElementById('seasonMode');
+  let modo='auto';
+  if(AUTH?.ok&&Number(AUTH.level)===1&&select)modo=select.value||'auto';
+  else {try{modo=localStorage.getItem(SEASON_KEY)||'auto'}catch{}}
+  if(!['auto','christmas','newyear','off'].includes(modo))modo='auto';
+  const ativo=modo==='auto'?modoSazonalAutomatico():modo;
+  document.documentElement.classList.toggle('season-christmas',ativo==='christmas');
+  document.documentElement.classList.toggle('season-newyear',ativo==='newyear');
+  const banner=document.getElementById('seasonBanner'),left=document.getElementById('seasonLeft'),right=document.getElementById('seasonRight');
+  if(ativo==='christmas'){
+    if(banner)banner.textContent='🎄 FELIZ NATAL · BOAS FESTAS 🎄';
+    if(left)left.textContent='🎄';if(right)right.textContent='🎅';
+  }else if(ativo==='newyear'){
+    if(banner)banner.textContent='✨ FELIZ ANO NOVO · 2027 ✨';
+    if(left)left.textContent='🎆';if(right)right.textContent='🥂';
+  }
+}
+function iniciaParticulasSazonais(){
+  const host=document.getElementById('seasonParticles');if(!host||host.dataset.ready)return;
+  host.dataset.ready='1';
+  const simbolos=['❄','✦','✧','•','❅','✺'];
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<34;i++){
+    const e=document.createElement('span');e.className='season-particle';
+    e.textContent=simbolos[i%simbolos.length];
+    e.style.setProperty('--x',`${(i*37)%100}%`);
+    e.style.setProperty('--sz',`${8+(i%5)*3}px`);
+    e.style.setProperty('--op',`${.25+(i%5)*.12}`);
+    e.style.setProperty('--dur',`${9+(i%9)*1.7}s`);
+    e.style.setProperty('--delay',`${-(i%13)*1.3}s`);
+    e.style.setProperty('--drift',`${((i*19)%100)-50}px`);
+    frag.appendChild(e);
+  }
+  host.appendChild(frag);
+}
+document.getElementById('seasonMode')?.addEventListener('change',e=>{
+  if(!(AUTH?.ok&&Number(AUTH.level)===1))return;
+  const v=['auto','christmas','newyear','off'].includes(e.target.value)?e.target.value:'auto';
+  try{localStorage.setItem(SEASON_KEY,v)}catch{}
+  aplicaDecoracaoSazonal();
+});
 const AUTH={ok:false,user:'',level:null};
 try{
   AUTH.ok=sessionStorage.getItem('abs-auth')==='1';
@@ -2528,6 +2632,9 @@ try{
   const nivelSalvo=Number(sessionStorage.getItem('abs-level'));
   AUTH.level=Number.isFinite(nivelSalvo)&&nivelSalvo>0?nivelSalvo:null;
 }catch{}
+iniciaParticulasSazonais();
+aplicaDecoracaoSazonal();
+setInterval(aplicaDecoracaoSazonal,60*60*1000);
 function detectarUsuarioPC(){
   /* O navegador não consegue ler C:\Users\<matricula> diretamente quando o HTML está hospedado.
      Primeiro tenta a identificação fornecida pelo SSO/servidor; se não existir, usa a matrícula
@@ -2540,7 +2647,7 @@ function detectarUsuarioPC(){
   const campo=$('#lgUser');
   if(campo&&!campo.value)campo.value=somenteNumeros;
 }
-function aplicaAuth(){$('#usrBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#setorBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#passBtn').hidden=!AUTH.ok;state.gestor=AUTH.ok?normMat(AUTH.user):'';const vd=$('#lgVideo');if(!AUTH.ok)iniciaVideoLogin();if(vd&&vd.src){AUTH.ok?vd.pause():vd.play().catch(()=>{})}$('#lg').hidden=AUTH.ok;ldToggle(state.carregando);if(!AUTH.ok)setTimeout(()=>$('#lgUser').focus(),30)}
+function aplicaAuth(){$('#usrBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#setorBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#passBtn').hidden=!AUTH.ok;state.gestor=AUTH.ok?normMat(AUTH.user):'';const vd=$('#lgVideo');if(!AUTH.ok)iniciaVideoLogin();if(vd&&vd.src){AUTH.ok?vd.pause():vd.play().catch(()=>{})}$('#lg').hidden=AUTH.ok;ldToggle(state.carregando);atualizaPermissaoSazonal();if(!AUTH.ok)setTimeout(()=>$('#lgUser').focus(),30)}
 /* Recupera o nível diretamente do ABS_USER para decidir o comportamento do Meu quadro. */
 async function carregaNivelUsuario(){
   if(!AUTH.ok||!AUTH.user)return null;
@@ -2554,6 +2661,7 @@ async function carregaNivelUsuario(){
   const nivel=Number(rows?.[0]?.LEVEL);
   AUTH.level=Number.isFinite(nivel)&&nivel>0?nivel:null;
   try{if(AUTH.level)sessionStorage.setItem('abs-level',String(AUTH.level));else sessionStorage.removeItem('abs-level')}catch{}
+  atualizaPermissaoSazonal();
   return AUTH.level;
 }
 async function checaLogin(mat,senha){
