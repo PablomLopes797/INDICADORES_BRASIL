@@ -21,18 +21,22 @@ html[data-theme="light"] .bg{background:radial-gradient(ellipse at 8% -6%,rgba(9
 .brand b{display:block;font-size:11.5px;letter-spacing:.9px}
 .brand b em{color:var(--red);font-style:normal}
 .brand small{display:block;color:var(--quiet);font-size:8.5px;letter-spacing:1.4px}
-.developer-credit{display:inline-flex;align-items:center;gap:0;flex-wrap:wrap;max-width:330px;margin-left:8px;padding-left:12px;border-left:1px solid rgba(125,211,252,.35);font-size:10px;font-weight:900;line-height:1.55;letter-spacing:.75px;color:#e2e8f0;opacity:0;visibility:hidden;perspective:700px;filter:drop-shadow(0 0 0 transparent);transition:opacity .35s ease,filter .35s ease,visibility .35s}
-.developer-credit.show{opacity:1;visibility:visible;filter:drop-shadow(0 0 7px rgba(34,211,238,.34))}
-.developer-credit .dev-word{display:inline-flex;white-space:nowrap;margin-right:.28em}
-.developer-credit .dev-char{display:inline-block;transform-origin:50% 60%;background:linear-gradient(180deg,#fff 0%,#cbd5e1 24%,#64748b 44%,#f8fafc 58%,#94a3b8 78%,#fff 100%);background-clip:text;-webkit-background-clip:text;color:transparent;opacity:0;text-shadow:0 0 12px rgba(56,189,248,.55);animation:transformerBuild .82s cubic-bezier(.12,.82,.18,1.18) both;animation-delay:var(--delay)}
-@keyframes transformerBuild{0%{opacity:0;transform:perspective(420px) rotateX(-105deg) rotateY(155deg) translate3d(18px,-12px,35px) scale(.25);filter:brightness(2.4) blur(3px)}45%{opacity:1;transform:perspective(420px) rotateX(28deg) rotateY(-35deg) translate3d(-3px,2px,12px) scale(1.16);filter:brightness(1.8) blur(0)}72%{transform:perspective(420px) rotateX(-8deg) rotateY(12deg) translate3d(1px,-1px,0) scale(.97)}100%{opacity:1;transform:perspective(420px) rotateX(0) rotateY(0) translate3d(0,0,0) scale(1);filter:brightness(1)}}
+.developer-credit{position:relative;display:inline-flex;align-items:center;gap:9px;flex:0 1 auto;max-width:360px;margin-left:10px;padding:7px 12px;border:1px solid rgba(148,163,184,.22);border-radius:12px;background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,41,59,.72));box-shadow:0 5px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(5px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
+.developer-credit.show{opacity:1;visibility:visible;transform:translateY(0)}
+.developer-credit::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-22deg);animation:creditShine 6s ease-in-out 1.2s infinite;pointer-events:none}
+.dev-mark{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:8px;background:linear-gradient(145deg,#0ea5e9,#6366f1 58%,#a855f7);color:white;font-size:15px;font-weight:900;box-shadow:0 0 13px rgba(99,102,241,.28)}
+.dev-copy{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.2}
+.dev-copy small{font-size:7px;font-weight:800;letter-spacing:1.7px;color:#94a3b8}
+.dev-copy strong{font-size:10px;font-weight:950;letter-spacing:.8px;white-space:nowrap;background:linear-gradient(90deg,#fff,#bfdbfe 48%,#ddd6fe);background-clip:text;-webkit-background-clip:text;color:transparent}
+.dev-spark{margin-left:auto;color:#fbbf24;font-size:15px;filter:drop-shadow(0 0 5px #fbbf2480)}
+@keyframes creditShine{0%,65%{left:-45%}82%,100%{left:125%}}
 .motive-legend{display:flex;flex-wrap:wrap;gap:10px;padding:14px 4px 4px!important;align-items:stretch!important}
 .motive-legend .motivo-legend-item{display:inline-flex;align-items:center;gap:9px;min-width:190px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:13px;line-height:1.35}
 .motive-legend .motivo-legend-item i{width:15px;height:15px;flex:0 0 15px;border-radius:4px;display:inline-block;box-shadow:0 0 9px currentColor}
 .motive-legend .motivo-legend-item b{font-size:13px;letter-spacing:.5px}.motive-legend .motivo-legend-item small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
 .motivo-data-label{font:800 9px Inter,"Segoe UI",sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:2.4px;stroke-linejoin:round;pointer-events:none}
-@media(max-width:700px){.developer-credit{max-width:260px;margin-left:0;padding-left:8px;font-size:8.5px}.motive-legend .motivo-legend-item{min-width:145px;flex:1 1 145px}}
-@media(prefers-reduced-motion:reduce){.developer-credit .dev-char{animation:none;opacity:1;transform:none}}
+@media(max-width:700px){.developer-credit{max-width:100%;margin-left:0;padding:6px 9px}.dev-copy strong{font-size:9px}.dev-copy small{font-size:6.5px}.motive-legend .motivo-legend-item{min-width:145px;flex:1 1 145px}}
+@media(prefers-reduced-motion:reduce){.developer-credit::after{animation:none}}
 .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:11px;color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--quiet)}
@@ -409,40 +413,57 @@ td.nd{color:var(--quiet)}
 .consulta-card,.absentista-card{width:min(1500px,97vw);max-height:92vh}.consulta-card .jm-b,.absentista-card .jm-b{max-height:76vh;overflow:auto}.consulta-controls{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.consulta-controls>.field{min-width:220px;flex:0 1 260px}.consulta-filtros{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;flex:1}.consulta-filtros .field{min-width:150px;flex:1 1 150px}.consulta-filtros input,.consulta-filtros select{width:100%}.consulta-table-wrap{max-height:58vh;overflow:auto}.consulta-table-wrap table{min-width:max-content}.consulta-table-wrap th,.consulta-table-wrap td{white-space:nowrap}.consulta-meta{font-size:11px;color:var(--muted);padding:6px 2px}.obs-tip{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
 
 
-/* ===== DECORAÇÃO SAZONAL · NATAL / ANO-NOVO ===== */
-#seasonFx{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;display:none}
-html.season-christmas #seasonFx,html.season-newyear #seasonFx{display:block}
-#seasonFx .season-banner{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:5px 18px 7px;border-radius:0 0 14px 14px;font-size:10px;font-weight:900;letter-spacing:2px;white-space:nowrap;text-shadow:0 1px 8px #0008;box-shadow:0 5px 20px #0003}
-html.season-christmas #seasonFx .season-banner{color:#fff;background:linear-gradient(100deg,#14532d,#b91c1c,#166534);border:1px solid #fbbf2480}
-html.season-newyear #seasonFx .season-banner{color:#fff7d6;background:linear-gradient(100deg,#312e81,#a16207,#312e81);border:1px solid #fde68a99}
-#seasonFx .season-corner{position:absolute;top:8px;font-size:clamp(25px,3vw,42px);filter:drop-shadow(0 3px 8px #0008);animation:seasonSway 3.5s ease-in-out infinite alternate}
-#seasonFx .season-corner.left{left:10px}#seasonFx .season-corner.right{right:10px;animation-delay:-1.7s}
-#seasonFx .season-garland{position:absolute;top:0;left:0;right:0;height:5px;opacity:.95}
-html.season-christmas #seasonFx .season-garland{background:repeating-linear-gradient(90deg,#15803d 0 22px,#dc2626 22px 34px,#facc15 34px 39px,#15803d 39px 61px)}
-html.season-newyear #seasonFx .season-garland{background:repeating-linear-gradient(90deg,#facc15 0 3px,transparent 3px 16px,#a78bfa 16px 20px,transparent 20px 34px)}
+/* ===== DECORAÇÃO SAZONAL · CAMADAS INDEPENDENTES ===== */
+#seasonFx{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;display:none}
+#seasonParticles{position:absolute;inset:0;overflow:hidden}
+#seasonChrome{position:fixed;inset:0;z-index:3;pointer-events:none;display:none;overflow:hidden}
+html.season-christmas #seasonFx,html.season-newyear #seasonFx,
+html.season-christmas #seasonChrome,html.season-newyear #seasonChrome{display:block}
+#seasonChrome .season-banner{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:5px 18px 7px;border-radius:0 0 14px 14px;font-size:10px;font-weight:900;letter-spacing:2px;white-space:nowrap;text-shadow:0 1px 8px #0008;box-shadow:0 5px 20px #0003}
+html.season-christmas #seasonChrome .season-banner{color:#fff;background:linear-gradient(100deg,#14532d,#b91c1c,#166534);border:1px solid #fbbf2480}
+html.season-newyear #seasonChrome .season-banner{color:#fff7d6;background:linear-gradient(100deg,#312e81,#a16207,#312e81);border:1px solid #fde68a99}
+#seasonChrome .season-corner{position:absolute;top:8px;font-size:clamp(25px,3vw,42px);filter:drop-shadow(0 3px 8px #0008);animation:seasonSway 3.5s ease-in-out infinite alternate}
+#seasonChrome .season-corner.left{left:10px}#seasonChrome .season-corner.right{right:10px;animation-delay:-1.7s}
+#seasonChrome .season-garland{position:absolute;top:0;left:0;right:0;height:5px;opacity:.95}
+html.season-christmas #seasonChrome .season-garland{background:repeating-linear-gradient(90deg,#15803d 0 22px,#dc2626 22px 34px,#facc15 34px 39px,#15803d 39px 61px)}
+html.season-newyear #seasonChrome .season-garland{background:repeating-linear-gradient(90deg,#facc15 0 3px,transparent 3px 16px,#a78bfa 16px 20px,transparent 20px 34px)}
 #seasonFx .season-particle{position:absolute;top:-24px;left:var(--x);font-size:var(--sz);opacity:var(--op);animation:seasonFall var(--dur) linear var(--delay) infinite;filter:drop-shadow(0 0 5px #fff8)}
+/* Neve exclusivamente no Natal; fogos exclusivamente no Ano Novo. */
+html:not(.season-christmas) #seasonFx .season-particle{display:none!important}
+html:not(.season-newyear) #seasonFx .season-firework{display:none!important}
+#seasonFx .season-firework{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;transform:scale(.05);mix-blend-mode:screen;filter:drop-shadow(0 0 9px hsl(var(--hue) 100% 65%));animation:fireworkBurst 4.8s cubic-bezier(.15,.7,.25,1) var(--delay) infinite}
+#seasonFx .season-firework::before{content:"";position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 -66px 0 2px hsl(var(--hue) 100% 78%),25px -61px 0 1px hsl(var(--hue) 100% 70%),47px -47px 0 2px hsl(var(--hue) 100% 75%),61px -25px 0 1px hsl(var(--hue) 100% 70%),66px 0 0 2px hsl(var(--hue) 100% 78%),61px 25px 0 1px hsl(var(--hue) 100% 70%),47px 47px 0 2px hsl(var(--hue) 100% 75%),25px 61px 0 1px hsl(var(--hue) 100% 70%),0 66px 0 2px hsl(var(--hue) 100% 78%),-25px 61px 0 1px hsl(var(--hue) 100% 70%),-47px 47px 0 2px hsl(var(--hue) 100% 75%),-61px 25px 0 1px hsl(var(--hue) 100% 70%),-66px 0 0 2px hsl(var(--hue) 100% 78%),-61px -25px 0 1px hsl(var(--hue) 100% 70%),-47px -47px 0 2px hsl(var(--hue) 100% 75%),-25px -61px 0 1px hsl(var(--hue) 100% 70%),0 -34px 0 3px #fff,34px 0 0 3px #fff,0 34px 0 3px #fff,-34px 0 0 3px #fff;filter:drop-shadow(0 0 7px hsl(var(--hue) 100% 70%));}
+#seasonFx .season-firework::after{content:"";position:absolute;left:-35px;top:-35px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#fff 0%,hsl(var(--hue) 100% 72% / .75) 5%,hsl(var(--hue) 100% 60% / .25) 27%,transparent 72%);filter:blur(2px)}
 html.season-christmas .panel,html.season-christmas .card{border-color:color-mix(in srgb,#22c55e 23%,var(--line))}
 html.season-newyear .panel,html.season-newyear .card{border-color:color-mix(in srgb,#fbbf24 25%,var(--line))}
 html.season-christmas .panel{box-shadow:0 0 0 1px #16a34a12,var(--shadow)}
 html.season-newyear .panel{box-shadow:0 0 0 1px #fbbf2412,var(--shadow)}
+.app{position:relative;z-index:2}
+.clip-copy{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:29px;height:27px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--muted);cursor:pointer;font:inherit;font-size:15px;line-height:1;vertical-align:middle;flex:0 0 auto;transition:transform .16s,border-color .16s,color .16s,background .16s}
+.clip-copy:hover{color:var(--text);border-color:var(--accent);background:var(--chip);transform:translateY(-1px)}
+.clip-copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.clip-copy.copied{color:#34d399;border-color:#34d399;background:#34d39918}
+h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tableWrap caption{position:relative;text-align:left;padding:8px 5px;color:var(--muted);font-weight:800;letter-spacing:.5px}
+#tableWrap caption .clip-copy{float:right;margin-top:-3px}
 #seasonModeWrap{display:none;align-items:center;gap:6px}
 #seasonModeWrap label{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--muted)}
 #seasonMode{max-width:130px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:inherit;font-size:10px}
 @keyframes seasonFall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:var(--op)}90%{opacity:var(--op)}100%{transform:translate3d(var(--drift),110vh,0) rotate(420deg);opacity:0}}
+@keyframes fireworkBurst{0%,4%{transform:scale(.04);opacity:0}10%{transform:scale(.28);opacity:1}24%{transform:scale(.82);opacity:.98}58%{transform:scale(1.08);opacity:.86}100%{transform:scale(1.48);opacity:0}}
 @keyframes seasonSway{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(5px)}}
-@media(max-width:700px){#seasonFx .season-banner{top:45px;font-size:8px;letter-spacing:1px}#seasonFx .season-corner{top:4px;font-size:24px}#seasonModeWrap{width:100%}}
-@media(prefers-reduced-motion:reduce){#seasonFx .season-particle{animation-duration:30s!important}#seasonFx .season-corner{animation:none}}
-
+@media(max-width:700px){#seasonChrome .season-banner{top:45px;font-size:8px;letter-spacing:1px}#seasonChrome .season-corner{top:4px;font-size:24px}#seasonModeWrap{width:100%}}
+@media(prefers-reduced-motion:reduce){#seasonFx .season-particle{animation-duration:30s!important}#seasonChrome .season-corner{animation:none}#seasonFx .season-firework{animation-duration:12s!important}}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div id="seasonFx" aria-hidden="true">
+<div id="seasonFx" aria-hidden="true"><div id="seasonParticles"></div></div>
+<div id="seasonChrome" aria-hidden="true">
   <div class="season-garland"></div>
   <div class="season-banner" id="seasonBanner">✨ BOAS FESTAS ✨</div>
   <span class="season-corner left" id="seasonLeft">🎄</span>
   <span class="season-corner right" id="seasonRight">🎅</span>
-  <div id="seasonParticles"></div>
 </div>
 <main class="app">
   <header class="topbar">
@@ -1258,6 +1279,44 @@ function renderFiltrosOn(){
 }
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+const clipboardRows=new WeakMap();
+function setClipboardRows(host,headers,rows){const card=host?.closest('.card')||host?.closest('#tableWrap');if(card)clipboardRows.set(card,{headers,rows});}
+function tabelaDoElemento(card){
+  const table=card.querySelector('table');
+  if(table)return [...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>(c.innerText||'').replace(/\s+/g,' ').trim()));
+  const bars=[...card.querySelectorAll('.ebar')];
+  if(bars.length)return [['DIA','VALOR'],...bars.map(b=>[(b.querySelector('.ebar-l')?.innerText||'').replace(/\s+/g,' ').trim(),(b.querySelector('.ebar-v')?.innerText||'').trim()])];
+  const ranks=[...card.querySelectorAll('.rank')];
+  if(ranks.length)return [['DIMENSÃO','VALOR'],...ranks.map(r=>[(r.querySelector('.rank-n')?.innerText||r.querySelector('.rank-label')?.innerText||r.innerText).replace(/\s+/g,' ').trim(),(r.querySelector('.rank-v')?.innerText||'').trim()])];
+  const heat=card.querySelector('.hg');
+  if(heat){const cells=[...heat.children],cols=Math.max(1,Number((heat.style.gridTemplateColumns.match(/repeat\((\d+)/)||[])[1])||1)+2;const rows=[];for(let i=0;i<cells.length;i+=cols)rows.push(cells.slice(i,i+cols).map(c=>(c.innerText||'').replace(/\s+/g,' ').trim()));if(rows.length)return rows;}
+  const svg=card.querySelector('svg');
+  if(svg){const vals=[...svg.querySelectorAll('text')].map(t=>(t.textContent||'').trim()).filter(Boolean);if(vals.length)return [['DADOS DO GRÁFICO'],...vals.map(v=>[v])];}
+  const lines=(card.innerText||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  return lines.length?[['DADOS'],...lines.map(x=>[x])]:[['DADOS'],['Sem dados disponíveis']];
+}
+function criarBotaoClip(host,label='Copiar dados em formato de tabela'){
+  if(!host||host.querySelector(':scope > .clip-copy'))return;
+  const b=document.createElement('button');b.type='button';b.className='clip-copy';b.title=label;b.setAttribute('aria-label',label);b.textContent='📎';host.appendChild(b);
+}
+function instalarClipes(){
+  document.querySelectorAll('#viewBody .card').forEach(card=>{const h=card.querySelector('h3');if(h)criarBotaoClip(h)});
+  const wrap=document.getElementById('tableWrap'),caption=wrap?.querySelector('caption');if(caption)criarBotaoClip(caption);
+}
+async function copiarDadosCard(btn){
+  const card=btn.closest('.card')||btn.closest('#tableWrap');if(!card)return;
+  const data=clipboardRows.get(card);const rows=data?[data.headers,...data.rows]:tabelaDoElemento(card);
+  const tsv=rows.map(r=>r.map(v=>String(v??'').replace(/[\t\r\n]+/g,' ').trim()).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(tsv)}catch{const ta=document.createElement('textarea');ta.value=tsv;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}finally{ta.remove()}}
+  btn.textContent='✓';btn.classList.add('copied');btn.title='Copiado para colar no Excel';setTimeout(()=>{btn.textContent='📎';btn.classList.remove('copied');btn.title='Copiar dados em formato de tabela'},1300);
+}
+const clipObserver=new MutationObserver(()=>instalarClipes());
+const clipView=document.getElementById('viewBody'),clipTable=document.getElementById('tableWrap');
+if(clipView)clipObserver.observe(clipView,{childList:true,subtree:true});
+if(clipTable)clipObserver.observe(clipTable,{childList:true,subtree:true});
+instalarClipes();
+document.addEventListener('click',e=>{const b=e.target.closest('.clip-copy');if(b){e.preventDefault();e.stopPropagation();copiarDadosCard(b)}});
+
 function graficoEvolucao(ds,alvo){
   const met=state.chartM;
   const max=Math.max(1,...ds.map(d=>met==='taxa'?(d.taxa||0):d.ausentes));
@@ -1276,14 +1335,25 @@ function graficoEvolucao(ds,alvo){
     else if(!d.presencaOk)motivo='Sem carga de presença no Suricato — ausência inferida pela regra solicitada';
     else motivo='';
     const tt=`${brData(d.day)} · ${dowNome(d.day)}${d.feriado?' · feriado':''}${d.domingo?' · domingo':''}${d.futuro?' · dia futuro':''}\n`+
-      (feriadoPres?`Presentes: ${d.presentes}\nFeriado — ausências não apuradas`:(util?`Ausentes: ${d.ausentes}\nPresentes: ${d.presentes}\nQuadro elegível: ${d.elegivel}\nFérias: ${d.ferias}\nTaxa: ${d.taxa===null?'—':pc.format(d.taxa)+'%'}\nDuplo clique: justificar ausência`:motivo));
-    return `<div class="ebar ${cls}" data-act="day" data-day="${d.day}" title="${esc(tt)}" style="--i:${i}">
+      (feriadoPres?`Presentes: ${d.presentes}\nFeriado — ausências não apuradas`:(util?`Ausentes: ${d.ausentes}\nPresentes: ${d.presentes}\nQuadro elegível: ${d.elegivel}\nFérias: ${d.ferias}\nTaxa: ${d.taxa===null?'—':pc.format(d.taxa)+'%'}\nDuplo clique: ver colaboradores`:motivo));
+    return `<div class="ebar chart-day ${cls}" data-day="${d.day}" title="${esc(tt)}" style="--i:${i}">
       <span class="ebar-v">${rot}</span>
       <span class="ebar-t"><i style="height:${h}%"></i></span>
       <span class="ebar-l">${d.day.slice(8)}<em>${dowNome(d.day)}</em></span></div>`}).join('');
   alvo.innerHTML=`<div class="evol"><div class="evol-bars">${bars}</div>
     <div class="lgd"><span><i></i>${met==='taxa'?'Taxa de absenteísmo do dia':'Ausentes (ABS) do dia'}</span>
     <span><i class="c"></i>Dia selecionado</span><span><i class="b"></i>Domingo / feriado — sem falta</span><span><i class="d"></i>Sem carga de presença</span></div></div>`;
+  setClipboardRows(alvo,['DATA','AUSENTES','PRESENTES','QUADRO ELEGÍVEL','FÉRIAS','TAXA'],ds.map(d=>{const apura=!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk;return [brData(d.day),apura?nf.format(d.ausentes):'—',d.futuro?'—':nf.format(d.presentes),apura?nf.format(d.elegivel):'—',apura?nf.format(d.ferias):'—',apura&&d.taxa!==null?pc.format(d.taxa)+'%':'—']}));
+  alvo.querySelectorAll('.ebar.chart-day[data-day]').forEach(bar=>{
+    let clickTimer=null;
+    bar.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(clickTimer){clearTimeout(clickTimer);clickTimer=null;return;}clickTimer=setTimeout(()=>{clickTimer=null;selecionarDiaGrafico(bar.dataset.day)},280)});
+    bar.addEventListener('dblclick',e=>{e.preventDefault();e.stopPropagation();if(clickTimer){clearTimeout(clickTimer);clickTimer=null;}const d=dia(bar.dataset.day);if(!d||!d.quadroOk)return;let people=(d.people||[]).map(p=>({...p,code:classificar(p,d).code}));if(d.feriado)people=people.filter(p=>state.present.has(kk(p.matricula,d.day)));people=people.filter(p=>p.code&&p.code!=='-');abrirDetailPeople(people,`${people.length} colaborador(es) · ${brData(d.day)}`,`${dowNome(d.day)} · colaboradores e classificação do dia`)});
+  });
+}
+function selecionarDiaGrafico(dd){
+  state.dia=state.dia===dd?'':dd;
+  if(state.dia&&state.vista==='macro'){state.vista='setores';$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.view==='setores'));$('#viewTitle').textContent='CD · setores';$('#viewSub').textContent='Indicadores do contexto, gráficos do setor e tabela detalhada com métrica explícita.';}
+  render();
 }
 function listaRank(itens,tipo,formata,max){
   if(!itens.length)return '<div class="empty">Sem ocorrências para os filtros atuais.</div>';
@@ -1421,6 +1491,7 @@ function graficoTaxa(ds,alvo){
   const usable=ds.filter(d=>!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk),max=Math.max(1,...usable.map(d=>d.taxa||0),...ds.filter(d=>d.feriado&&!d.futuro).map(d=>d.presentes||0));
   const bars=ds.map((d,i)=>{const ferPres=d.feriado&&!d.futuro;const ok=!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk&&d.taxa!==null;const value=ferPres?d.presentes:d.taxa;const h=(ok||ferPres)?Math.max(2,value/max*100):2;const val=ferPres?nf.format(d.presentes)+' P':(ok?pc.format(d.taxa)+'%':'—');const cls=[ok?'':'nd',(d.domingo||d.feriado)?'nw':'',state.dia===d.day?'on':''].filter(Boolean).join(' ');const tip=ferPres?`${brData(d.day)} · ${dowNome(d.day)} · feriado · ${d.presentes} presença(s), sem faltas`:ok?`${brData(d.day)} · ${dowNome(d.day)} · ${pc.format(d.taxa)}% (${d.ausentes} ÷ ${d.denominador})`:(!d.quadroOk?'Sem quadro válido':d.futuro?'Dia futuro':d.feriado?'Feriado':d.domingo?'Domingo':'Sem taxa apurada');return `<div class="ebar ${cls}" data-act="day" data-day="${d.day}" title="${esc(tip)}" style="--i:${i}"><span class="ebar-v">${val}</span><span class="ebar-t"><i style="height:${h}%"></i></span><span class="ebar-l">${d.day.slice(8)}<em>${dowNome(d.day)}</em></span></div>`}).join('');
   alvo.innerHTML=`<div class="evol"><div class="evol-bars" style="height:230px;width:100%">${bars}</div><div class="lgd"><span><i></i>Taxa de ABS = ausentes ÷ quadro elegível do dia</span><span><i class="c"></i>Dia selecionado</span><span><i class="b"></i>Domingos sem apuração · feriados mostram presentes (P), sem ABS</span></div></div>`;
+  setClipboardRows(alvo,['DATA','PRESENTES (%)','AUSENTES (%)'],ds.map(d=>{const den=Number(d.elegivel)||0;const pct=v=>den?(Number(v||0)/den*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'—';return [brData(d.day),pct(d.presentes),pct(d.ausentes)]}));
 }
 const MOTIVOS_ABA=['QUADRO','P','F','FA','AT','AF','FE','FO','TR'];
 const MOTIVOS_DESC={QUADRO:'QUADRO DE COLABORADORES',P:'PRESENÇA',F:'FALTA',FA:'FALTA ABONADA',AT:'ATESTADO',AF:'AFASTAMENTO',FE:'FÉRIAS',FO:'FOLGA',TR:'TREINAMENTO'};
@@ -2618,6 +2689,22 @@ function iniciaParticulasSazonais(){
     frag.appendChild(e);
   }
   host.appendChild(frag);
+  // Fogos de artifício ficam atrás do conteúdo e só aparecem no modo Ano Novo.
+  const fogos=document.createDocumentFragment();
+  const posicoes=[
+    ['8%','22%',42,'-0.2s'],['22%','48%',285,'-2.0s'],['38%','19%',48,'-1.1s'],
+    ['54%','42%',315,'-3.3s'],['69%','17%',52,'-2.6s'],['84%','37%',300,'-0.8s'],
+    ['95%','18%',44,'-3.8s'],['13%','76%',325,'-1.7s'],['31%','83%',190,'-4.1s'],
+    ['49%','73%',35,'-2.9s'],['66%','82%',275,'-0.5s'],['88%','72%',55,'-3.5s'],
+    ['4%','55%',205,'-4.5s'],['77%','52%',330,'-1.4s']
+  ];
+  posicoes.forEach(([x,y,hue,delay])=>{
+    const f=document.createElement('span');f.className='season-firework';
+    f.style.setProperty('--x',x);f.style.setProperty('--y',y);
+    f.style.setProperty('--hue',hue);f.style.setProperty('--delay',delay);
+    fogos.appendChild(f);
+  });
+  host.appendChild(fogos);
 }
 document.getElementById('seasonMode')?.addEventListener('change',e=>{
   if(!(AUTH?.ok&&Number(AUTH.level)===1))return;
@@ -2690,14 +2777,13 @@ $('#logoutBtn').onclick=()=>{AUTH.ok=false;AUTH.user='';AUTH.level=null;try{sess
 aplicaAuth();
 detectarUsuarioPC();
 if(AUTH.ok&&AUTH.user)carregaNivelUsuario().catch(e=>console.warn('Não foi possível atualizar o nível do usuário:',e));
-/* Crédito animado junto à marca, 2s após abrir a ferramenta. */
+/* Assinatura visual do desenvolvedor: selo discreto, tipografia forte e brilho sutil. */
 function mostrarCreditoDesenvolvedor(){
   const box=$('#developerCredit');if(!box||box.dataset.started)return;box.dataset.started='1';
-  const nome='DESENVOLVIDO POR PABLO MARTINS LOPES',frag=document.createDocumentFragment();let idx=0;
-  nome.split(' ').forEach((word,wi)=>{const w=document.createElement('span');w.className='dev-word';w.setAttribute('aria-hidden','true');for(const ch of word){const c=document.createElement('span');c.className='dev-char';c.style.setProperty('--delay',`${idx*24}ms`);c.textContent=ch;w.appendChild(c);idx++}frag.appendChild(w)});
-  box.replaceChildren(frag);box.classList.add('show');
+  box.innerHTML='<span class="dev-mark" aria-hidden="true">✦</span><span class="dev-copy"><small>DESENVOLVIDO POR</small><strong>PABLO MARTINS LOPES</strong></span><span class="dev-spark" aria-hidden="true">✧</span>';
+  box.classList.add('show');
 }
-setTimeout(mostrarCreditoDesenvolvedor,2000);
+setTimeout(mostrarCreditoDesenvolvedor,900);
 /* Ctrl+U abre o destino solicitado na mesma guia, substituindo o atalho padrão do navegador. */
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&!e.altKey&&String(e.key).toLowerCase()==='u'){e.preventDefault();window.location.assign('https://pablomlopes797.github.io/INDICADORES_BRASIL/palhaco.html')}});
 /* ---------- init ---------- */
