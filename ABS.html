@@ -384,7 +384,7 @@ td.nd{color:var(--quiet)}
 .motive-rowhead.mc-F{color:#DC2626!important;border-left:4px solid #DC2626}.motive-rowhead.mc-AT{color:#EA580C!important;border-left:4px solid #EA580C}
 .motive-rowhead.mc-AF{color:#B91C1C!important;border-left:4px solid #B91C1C}.motive-rowhead.mc-FA{color:#F59E0B!important;border-left:4px solid #F59E0B}
 .motive-rowhead.mc-TR{color:#3B82F6!important;border-left:4px solid #3B82F6}.motive-rowhead.mc-FE{color:#06B6D4!important;border-left:4px solid #06B6D4}
-.motive-rowhead.mc-FO{color:#94A3B8!important;border-left:4px solid #94A3B8}
+.motive-rowhead.mc-FO{color:#94A3B8!important;border-left:4px solid #94A3B8}.motive-rowhead.mc-SC{color:#64748B!important;border-left:4px solid #64748B}.st.mc-SC{background:#64748B!important;color:#fff!important;font-weight:900}
 
 
 .mq-sector{max-width:180px;background:var(--panel3);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px}
@@ -488,7 +488,7 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     <div>
       <div class="eyebrow">GESTÃO · QUADRO VIGENTE POR DATA · DADOS REAIS DO SUPABASE</div>
       <h1>Mapa de <span>absenteísmo</span></h1>
-      <p>ABS = ausência apurada (falta sem registro de presença no Suricato ou justificativa contabilizada). Presentes = registro de presença no Suricato. Domingos e feriados não geram falta. A ausência de registro de presença é contabilizada como falta, mesmo sem carga no período, exceto domingos, feriados, férias, justificativas e as regras do 3º e 4º turnos aos sábados. Toda a tela (cards, gráficos, TOTAL CD, CD SETORES e tabela) lê a mesma agregação.</p>
+      <p>ABS = ausência apurada (falta sem registro de presença no Suricato ou justificativa contabilizada). Presentes = registro de presença no Suricato. Até 13/12/2026, domingos e feriados não geram falta; a partir de 14/12/2026, domingos seguem a escala semanal A/B/C quando houver trabalho programado. Feriados continuam sem gerar falta. A ausência de registro de presença é contabilizada como falta, mesmo sem carga no período, exceto domingos, feriados, férias, justificativas e as regras do 3º e 4º turnos aos sábados. Toda a tela (cards, gráficos, TOTAL CD, CD SETORES e tabela) lê a mesma agregação.</p>
     </div>
     <form id="monthForm">
       <div class="field"><label for="monthInput">MÊS DE REFERÊNCIA</label><input id="monthInput" type="month" required></div><button class="btn" id="expBtn" type="button">⬇ OBTER DADOS</button>
@@ -660,6 +660,13 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   </div>
   <div class="jm" id="setorAdminModal" hidden role="dialog" aria-modal="true" aria-labelledby="setorAdminTitle"><div class="jm-card setor-card"><div class="jm-h"><div><h3 id="setorAdminTitle">Cadastrar setor</h3><small>Catálogo de setores · ABS_SETORES</small></div><button class="jm-x" id="setorAdminClose" type="button" aria-label="Fechar">✕</button></div><div class="jm-b"><div class="field"><label for="setorNovo">NOVO SETOR</label><input id="setorNovo" type="text" maxlength="120" placeholder="Digite o nome do setor…" autocomplete="off"></div><div class="jm-msg" id="setorAdminMsg" hidden></div><div><label>SETORES CADASTRADOS</label><div class="sector-list" id="setorAdminList"></div></div></div><div class="jm-f"><button class="btn" id="setorAdminClose2" type="button">Fechar</button><button class="btn btn-primary" id="setorAdminSave" type="button">Cadastrar setor</button></div></div></div>
   <div class="jm" id="mqBulkModal" hidden role="dialog" aria-modal="true"><div class="jm-card" style="width:min(1200px,98vw);max-height:92vh"><div class="jm-h"><div><h3>Cadastro em massa</h3><small>Gestor responsável: selecionado em Meu quadro</small></div><button class="jm-x" id="mqBulkClose" type="button">✕</button></div><div class="jm-b"><div id="mqBulkRows"></div><div class="jm-msg" id="mqBulkMsg" hidden></div></div><div class="jm-f"><button class="btn" id="mqBulkAdd" type="button">♙ Adicionar Colaborador</button><button class="btn" id="mqBulkCancel" type="button">Cancelar</button><button class="btn btn-primary" id="mqBulkSave" type="button">Salvar alterações em massa</button></div></div></div>
+  <div class="jm" id="mqSemEscalaModal" hidden role="dialog" aria-modal="true" aria-labelledby="mqSemEscalaTitle">
+    <div class="jm-card" style="width:min(1180px,98vw);max-height:92vh">
+      <div class="jm-h"><div><h3 id="mqSemEscalaTitle">Colaboradores sem escala</h3><small>Somente colaboradores vinculados ao gestor selecionado · grava em ABS_COLAB_ESCALA</small></div><button class="jm-x" id="mqSemEscalaFecha" type="button" aria-label="Fechar">✕</button></div>
+      <div class="jm-b"><div class="mq-sum" id="mqSemEscalaSum"></div><div class="tw"><table class="mx"><thead><tr><th>MATRÍCULA</th><th>NOME</th><th>ESCALA ATUAL</th><th>NOVA ESCALA</th><th>DATA DE INÍCIO (DD/MM/AAAA)</th></tr></thead><tbody id="mqSemEscalaRows"></tbody></table></div><div class="jm-msg" id="mqSemEscalaMsg" hidden></div></div>
+      <div class="jm-f"><button class="btn" id="mqSemEscalaCancel" type="button">Fechar</button><button class="btn btn-primary" id="mqSemEscalaSave" type="button">Salvar escalas</button></div>
+    </div>
+  </div>
   <div class="jm" id="mqTransfer" hidden role="dialog" aria-modal="true"><div class="jm-card" style="width:min(1200px,98vw)"><div class="jm-h"><div><h3>Redirecionar colaboradores removidos</h3><small>Informe o novo gestor e setor antes de concluir a atualização da equipe.</small></div></div><div class="jm-b"><div class="tw"><table class="mx"><thead><tr><th>MATRÍCULA</th><th>NOME</th><th>CARGO</th><th>NOVO GESTOR</th><th>SETOR</th></tr></thead><tbody id="mqTransferRows"></tbody></table></div><div class="jm-msg" id="mqTransferMsg" hidden></div></div><div class="jm-f"><button class="btn btn-primary" id="mqTransferSave">Salvar gestores e setores</button></div></div></div>
   <div class="jm" id="detailPeople" hidden role="dialog" aria-modal="true"><div class="jm-card"><div class="jm-h"><div><h3 id="detailPeopleTitle">Colaboradores</h3><small id="detailPeopleSub"></small></div><button class="jm-x" id="detailPeopleFecha" type="button">✕</button></div><div class="jm-b"><div class="sbox"><span class="ico">⌕</span><input id="detailPeopleSearch" type="search" placeholder="Buscar nome ou matrícula…"></div><div class="tw"><table class="mx"><thead><tr><th>MATRÍCULA</th><th>NOME</th><th>TURNO</th><th>CARGO</th><th>SETOR</th><th>STATUS</th></tr></thead><tbody id="detailPeopleRows"></tbody></table></div></div><div class="jm-f"><button class="btn" id="detailPeopleClose" type="button">Fechar</button></div></div></div>
   <div class="jm" id="heatPeople" hidden role="dialog" aria-modal="true" aria-labelledby="heatPeopleTitle">
@@ -703,6 +710,7 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
             <button class="btn" id="mqAcomp" type="button">📅 ACOMPANHAR</button>
             <button class="btn btn-primary" id="mqAdd" type="button">＋ ADICIONAR COLABORADOR À MINHA EQUIPE</button>
             <button class="btn" id="mqBulk" type="button">▤ CADASTRO EM MASSA</button>
+            <button class="btn" id="mqSemEscalaBtn" type="button">⚑ COLAB SEM ESCALA</button>
           </div>
           <div class="mq-sum" id="mqSum"></div>
           <div class="tw"><table class="mx" id="mqTable"><caption>Meu quadro</caption><thead id="mqHead"></thead><tbody id="mqRows"></tbody></table></div>
@@ -757,9 +765,9 @@ const KEY_SB='sb_publishable_LUjptV9j-EiIuG2Bc7UrKg_can_vhn_';
 const JWT_SB='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJlYmhoYmltY2FwdGdyaW94eGN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyODE2MjksImV4cCI6MjA5OTg1NzYyOX0.WIhrT6A8LAh5BtV1pVz9xnONewehes155OhpgE1lXmI';
 const T={quadro:'ABS_QUADRO',just:'ABS_JUSTIFICATIVAS',suricato:'ABS_SURICATO',ferias:'ABS_FÉRIAS',bemcare:'ABS_BEM_CARE',feriado:'ABS_FERIADOS',gestor:'ABS_GESTOR_COLAB',turnover:'ABS_TURNOVER'};
 const MOTIVOS=['P','FE','AT','AF','FO','TR','F','FA'];
-const MOTIVO_NOME={F:'FALTA',AT:'ATESTADO',AF:'AFASTAMENTO',FA:'FALTA ABONADA',TR:'TREINAMENTO',FE:'FÉRIAS',FO:'FOLGA',P:'PRESENÇA'};
-const MOTIVO_COR={F:'#DC2626',AT:'#EA580C',AF:'#B91C1C',FA:'#F59E0B',TR:'#3B82F6',FE:'#06B6D4',FO:'#94A3B8',P:'#16A34A',QUADRO:'#64748B'};
-const MOTIVO_COR_NOME={F:'Vermelho escuro',AT:'Laranja escuro',AF:'Vermelho intenso',FA:'Amarelo',TR:'Azul',FE:'Ciano',FO:'Cinza claro',P:'Verde',QUADRO:'Cinza azulado'};
+const MOTIVO_NOME={F:'FALTA',AT:'ATESTADO',AF:'AFASTAMENTO',FA:'FALTA ABONADA',TR:'TREINAMENTO',FE:'FÉRIAS',FO:'FOLGA',P:'PRESENÇA',SC:'SEM ESCALA'};
+const MOTIVO_COR={F:'#DC2626',AT:'#EA580C',AF:'#B91C1C',FA:'#F59E0B',TR:'#3B82F6',FE:'#06B6D4',FO:'#94A3B8',P:'#16A34A',SC:'#64748B',QUADRO:'#64748B'};
+const MOTIVO_COR_NOME={F:'Vermelho escuro',AT:'Laranja escuro',AF:'Vermelho intenso',FA:'Amarelo',TR:'Azul',FE:'Ciano',FO:'Cinza claro',P:'Verde',SC:'Cinza azulado',QUADRO:'Cinza azulado'};
 const MOTIVOS_JUST=['P','FA','AF','AT','FO','FE','TR'];
 const MOTIVO_NOME_JUST={P:'PRESENÇA',FA:'FALTA ABONADA',AF:'AFASTAMENTO',AT:'ATESTADO',FO:'FOLGA',FE:'FÉRIAS',TR:'TREINAMENTO'};
 const INICIO_TURNO={'4':8*60};
@@ -845,16 +853,57 @@ function turnoNum(t){return semAcento(t).replace(/[^0-9]/g,'')}
 function minutosEscala(v){const m=norm(v).match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);if(!m)return null;const h=+m[1],mi=+m[2];return h<24&&mi<60?h*60+mi:null}
 function configurarEscala(rows){
   const escala=new Map();
-  for(const r of rows||[]){const t=turnoNum(r.TURNO)||norm(r.TURNO),inicio=minutosEscala(r['INICIO JORNADA']),fim=minutosEscala(r['FIM JORNADA']);if(t&&inicio!==null&&fim!==null)escala.set(t,{inicio,fim,rotulo:norm(r.TURNO)})}
+  const dias=['DOM','SEG','TER','QUA','QUI','SEX','SAB'];
+  for(const r of rows||[]){
+    const t=turnoNum(r.TURNO)||norm(r.TURNO),inicio=minutosEscala(r['INICIO JORNADA']),fim=minutosEscala(r['FIM JORNADA']);
+    if(!t)continue;
+    let item=escala.get(t);
+    if(!item){item={inicio:null,fim:null,rotulo:norm(r.TURNO),modelos:new Map()};escala.set(t,item)}
+    if(inicio!==null&&fim!==null){item.inicio=inicio;item.fim=fim}
+    const modelo=norm(r.ESCALA).toUpperCase();
+    if(['A','B','C'].includes(modelo)){
+      const semana={};for(const d of dias)semana[d]=norm(r[d]).toUpperCase();
+      item.modelos.set(modelo,semana);
+    }
+  }
   state.escala=escala;return escala
 }
+const INICIO_NOVA_ESCALA='2026-12-14';
+const usaRegraEscalaNova=day=>!!day&&day>=INICIO_NOVA_ESCALA;
+const DOW_COL=['DOM','SEG','TER','QUA','QUI','SEX','SAB'];
+function escalaVigente(rows,mat,ref=hoje()){
+  const valid=(rows||[]).filter(r=>normMat(r.MATRICULA)===normMat(mat)&&diaLocal(r.DTA)&&diaLocal(r.DTA)<=ref)
+    .sort((a,b)=>diaLocal(b.DTA).localeCompare(diaLocal(a.DTA)));
+  return valid[0]||null;
+}
+function situacaoEscalaDia(p,day){
+  if(!usaRegraEscalaNova(day))return{tipo:'LEGADO'};
+  const hist=escalaVigente(state.escalaColab,p.matricula,day);
+  if(!hist)return{tipo:'SEM_ESCALA'};
+  const cod=norm(hist.ESCALA).toUpperCase();
+  if(cod==='ADM')return{tipo:'ADM',registro:hist};
+  if(!['A','B','C'].includes(cod))return{tipo:'SEM_ESCALA',registro:hist};
+  const turno=turnoNum(p.turno)||norm(p.turno),regra=state.escala.get(turno),semana=regra?.modelos?.get(cod);
+  if(!semana)return{tipo:'SEM_REGRA',registro:hist,escala:cod};
+  const status=semana[DOW_COL[dowDe(day)]];
+  if(status==='P')return{tipo:'TRABALHO',registro:hist,escala:cod};
+  if(status==='FO')return{tipo:'FOLGA',registro:hist,escala:cod};
+  return{tipo:'SEM_REGRA',registro:hist,escala:cod};
+}
+function trabalhoPrevistoEscala(p,day){
+  const esc=situacaoEscalaDia(p,day),dow=dowDe(day),turno=turnoNum(p.turno);
+  if(esc.tipo==='TRABALHO')return true;
+  if(esc.tipo==='FOLGA'||esc.tipo==='SEM_ESCALA'||esc.tipo==='SEM_REGRA')return false;
+  if(esc.tipo==='ADM')return dow!==0&&!(dow===6&&turno===TURNO_4);
+  return dow!==0&&!(dow===6&&['3',TURNO_4].includes(turno));
+}
 function validarPresenca(turno,raw){
-  const t=turnoNum(turno),regra=state.escala&&state.escala.get(t);if(!regra)return true;
+  const t=turnoNum(turno),regra=state.escala&&state.escala.get(t);if(!regra||regra.inicio==null||regra.fim==null)return true;
   const dt=parseDTA(raw);if(!dt)return false;const p=partes(FMT_DIAHORA,dt),dia=`${p.year}-${p.month}-${p.day}`,min=+p.hour*60 + +p.minute;
   return regra.inicio<=regra.fim?(min>=regra.inicio&&min<=regra.fim):(min>=regra.inicio||min<=regra.fim)
 }
 function diaPresenca(turno,raw){
-  const dt=parseDTA(raw);if(!dt)return null;const t=turnoNum(turno),regra=state.escala&&state.escala.get(t);if(!regra)return cicloOperacional(raw);
+  const dt=parseDTA(raw);if(!dt)return null;const t=turnoNum(turno),regra=state.escala&&state.escala.get(t);if(!regra||regra.inicio==null||regra.fim==null)return cicloOperacional(raw);
   const p=partes(FMT_DIAHORA,dt),dia=`${p.year}-${p.month}-${p.day}`,min=+p.hour*60 + +p.minute;
   if(!validarPresenca(turno,raw))return null;
   return regra.inicio>regra.fim&&min<=regra.fim?somaDia(dia,-1):dia
@@ -863,7 +912,7 @@ function turnoConsiderado(turno,day){
   const t=turnoNum(turno)||norm(turno);if(day!==state.hoje)return true;
   const agora=minutosAgora(),regra=state.escala&&state.escala.get(t);
   if(t===TURNO_4&&dowDe(day)===6)return true;
-  const inicio=regra?regra.inicio:INICIO_TURNO[t];return inicio!==undefined&&agora>=inicio
+  const inicio=regra?.inicio??INICIO_TURNO[t];return inicio!==undefined&&agora>=inicio
 }
 function pessoasConsideradas(people,day){return people.filter(p=>turnoConsiderado(p.turno,day))}
 /* Converte períodos da ABS_BEM_CARE em códigos por matrícula + dia operacional.
@@ -902,7 +951,12 @@ function classificar(p,d){
   const k=kk(p.matricula,d.day);
   if(state.present.has(k))return{code:'P',regra:'presença no Suricato (matrícula + dia operacional)'};
   if(state.ferias.has(k))return{code:'FE',regra:'férias (ABS_FÉRIAS)'};
-  if(d.dow===6&&['3',TURNO_4].includes(turnoNum(p.turno)))return{code:'FO',regra:`${turnoNum(p.turno)}º turno · sábado sem expediente · FO automático`};
+  const esc=situacaoEscalaDia(p,d.day);
+  if(esc.tipo==='SEM_ESCALA')return{code:'SC',regra:'sem escala vigente em ABS_COLAB_ESCALA · fora da apuração'};
+  if(esc.tipo==='SEM_REGRA')return{code:'SC',regra:`escala ${esc.escala||''} sem configuração para o turno ${turnoNum(p.turno)} em ABS_ESCALA · fora da apuração`};
+  if(esc.tipo==='FOLGA')return{code:'FO',regra:`folga programada · escala ${esc.escala} · ${DOW_COL[d.dow]}`};
+  if(esc.tipo==='ADM'&&d.dow===0)return{code:'FO',regra:'ADM · domingo sem expediente pela regra antiga'};
+  if(((esc.tipo==='LEGADO'&&['3',TURNO_4].includes(turnoNum(p.turno)))||(esc.tipo==='ADM'&&turnoNum(p.turno)===TURNO_4))&&d.dow===6)return{code:'FO',regra:`${turnoNum(p.turno)}º turno · sábado sem expediente · FO automático`};
   const bemcare=state.bemcare.get(k);if(bemcare)return{code:bemcare,regra:`BEM CARE (${bemcare}) · período de afastamento até 14 dias = AT; acima de 14 dias = AF`};
   const j=state.just.get(k);if(j)return{code:j,regra:'justificativa (ABS_JUSTIFICATIVAS)'};
   return{code:'F',regra:'falta · não passou na validação de presença, independentemente de haver registros no período'};
@@ -920,7 +974,8 @@ function modeloDia(day){
   const ativosDia=people.filter(p=>!desligadoNaData(p,day));
   base.people=people;base.total=ativosDia.length;base.quadroOk=true;base.quadroData=snap.date;base.quadroAproximado=snap.date>day;
   base.presencaOk=state.presenceDays.has(day);
-  if(base.futuro||base.domingo)return base;
+  base.domingoTrabalhado=base.domingo&&usaRegraEscalaNova(day)&&ativosDia.some(p=>situacaoEscalaDia(p,day).tipo==='TRABALHO');
+  if(base.futuro||(base.domingo&&!base.domingoTrabalhado))return base;
   /* Em feriados, registrar somente as presenças reais; nunca inferir faltas. */
   if(base.feriado){
     for(const p of ativosDia)if(state.present.has(kk(p.matricula,day))){
@@ -938,7 +993,7 @@ function modeloDia(day){
     else if(code==='FE'){ferias++}
     else if(code==='-'){sabSemExpediente++}
     else if(code==='FO'&&base.dow===6&&['3',TURNO_4].includes(turnoNum(p.turno))){sabSemExpediente++;jn++}
-    else if(code==='?'){fora++}
+    else if(code==='?'||code==='SC'){fora++}
     else if(code==='F'){isAbs=state.ativos.has('F')}
     else{isAbs=state.ativos.has(code);if(!isAbs){jn++;jnLista.push(p.matricula)}}
     porCodigo[code]=(porCodigo[code]||0)+1;
@@ -950,19 +1005,19 @@ function modeloDia(day){
   base.elegivel=ativosDia.length-ferias-fora-sabSemExpediente;
   base.porCodigo=porCodigo;base.porMotivo=porMotivo;base.porSetor=porSetor;base.porTurno=porTurno;
   base.ausentesLista=ausentesLista;base.presentesLista=presentesLista;
-  base.denominador=base.total-sabSemExpediente-(state.motivoFiltro.has('FE')?ferias:0);
+  base.denominador=base.total-sabSemExpediente-fora-(state.motivoFiltro.has('FE')?ferias:0);
   base.taxa=base.denominador>0?ausentes/base.denominador*100:null;
   return base;
 }
-function consistente(d){ if(d.futuro||d.domingo||d.feriado||!d.quadroOk)return true;
-  return (d.presentes+d.ausentes+d.jn+d.ferias)===d.total && d.fora===0 && d.elegivel===(d.presentes+d.ausentes+d.jn-(d.sab4||0)) }
+function consistente(d){ if(d.futuro||(d.domingo&&!d.domingoTrabalhado)||d.feriado||!d.quadroOk)return true;
+  return (d.presentes+d.ausentes+d.jn+d.ferias+d.fora)===d.total && d.elegivel===(d.presentes+d.ausentes+d.jn-(d.sab4||0)) }
 /* ===== MODEL_END ===== */
 
 const state={pcdF:'',sitF:'',cols:{},ano:0,mes:0,dias:[],hoje:hoje(),snapshots:new Map(),just:new Map(),present:new Set(),presenceDays:new Set(),justObs:new Map(),
 ferias:new Set(),bemcare:new Map(),feriados:new Set(),ativos:new Set(ATIVOS_PADRAO),cargo:new Map(),presentHours:new Map(),turno:'',cd:'',vista:'macro',metric:'abs',chartM:'abs',
 dia:'',setor:'',turnoF:'',cargoF:'',pessoa:'',busca:'',pagina:1,expand:new Set(),cache:new Map(),base:null,
 carregando:false,fonteFeriado:'—',fonteCargo:'ABS_QUADRO.CARGO',erro:'',aviso:'',ultimaAtualizacao:null,
-gestor:'',gestorF:'',gestorSet:null,gestorMap:new Map(),gestoresPorNome:new Map(),gestoresMat:new Map(),gestorErro:'',desligamentos:new Map(),operacao:false,_lastDayClick:'',_lastDayTime:0,motivoFiltro:new Set(MOTIVOS),diasParciais:new Set(),semRegistroMes:new Set(),cobertura:[],turnoSemDado:new Set(),turnoDiag:[],escala:new Map()};
+gestor:'',gestorF:'',gestorSet:null,gestorMap:new Map(),gestoresPorNome:new Map(),gestoresMat:new Map(),gestorErro:'',desligamentos:new Map(),operacao:false,_lastDayClick:'',_lastDayTime:0,motivoFiltro:new Set(MOTIVOS),diasParciais:new Set(),semRegistroMes:new Set(),cobertura:[],turnoSemDado:new Set(),turnoDiag:[],escala:new Map(),escalaColab:[]};
 
 /* ---------- rede ---------- */
 const headers=()=>({apikey:KEY_SB,Authorization:'Bearer '+JWT_SB,Accept:'application/json'});
@@ -1172,7 +1227,7 @@ function agregar(ds){
   for(const d of ds){
     if(d.futuro){r.futuro++;continue}
     if(d.feriado){r.feriado++;r.presentesFeriado+=d.presentes;continue}
-    if(d.domingo){r.domingo++;continue}
+    if(d.domingo&&!d.domingoTrabalhado){r.domingo++;continue}
     if(!d.quadroOk){r.semQuadro++;continue}
     if(d.dow!==6){r.diasU++;r.ausU+=d.ausentes}r.apurados++;r.denominador+=d.denominador||Math.max(0,d.total-d.ferias);r.ausentes+=d.ausentes;r.presentes+=d.presentes;r.elegivel+=d.elegivel;r.total+=d.total;r.ferias+=d.ferias;r.jn+=d.jn;r.fora+=d.fora;
     if(!consistente(d))r.inconsist++;
@@ -1200,8 +1255,10 @@ function statusDe(p,d){
       ?{c:'P',cls:'pre',txt:'PRESENÇA registrada no Suricato · feriado'}
       :{c:'',cls:'nw',txt:'feriado · sem presença registrada'};
   }
-  if(d.domingo)return{c:'-',cls:'nw',txt:'domingo · sem falta'};
+  if(d.domingo&&!usaRegraEscalaNova(d.day))return{c:'-',cls:'nw',txt:'domingo · sem falta'};
   const {code,regra}=classificar(p,d);
+  if(code==='SC')return{c:'SC',cls:'nw',txt:regra};
+  if(code==='FO')return{c:'FO',cls:'jus',txt:regra};
   if(code==='P')return{c:'P',cls:'pre',txt:'PRESENÇA registrada no Suricato'};
   if(code==='FE')return{c:'FE',cls:'fer',txt:'FÉRIAS'};
   if(code==='-')return{c:'-',cls:'nw',txt:`${turnoNum(p.turno)}º turno · sábado sem expediente · sem falta`};
@@ -1242,8 +1299,8 @@ function renderKpis0(a){
     const d=dia(state.dia);
     const st=d.futuro?'Dia futuro':(d.feriado?'Feriado · sem falta':(d.domingo?'Domingo · sem falta':(!d.quadroOk?'Sem quadro válido':(!d.presencaOk?'Sem carga de presença · fora da apuração':'Dia apurado'))));
     $('#kpis').innerHTML=
-      kpi('bad','AUSENTES (ABS) · '+brData(d.day)+' '+dowNome(d.day),!d.domingo&&!d.feriado&&!d.futuro&&d.quadroOk?nf.format(d.ausentes):'—','ocorrências de ausência apuradas no dia')+
-      kpi('ok','PRESENTES · '+brData(d.day),!d.domingo&&!d.futuro?nf.format(d.presentes):'—',d.feriado?'somente registros de presença no feriado':'com registro de presença no Suricato')+
+      kpi('bad','AUSENTES (ABS) · '+brData(d.day)+' '+dowNome(d.day),(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&!d.futuro&&d.quadroOk?nf.format(d.ausentes):'—','ocorrências de ausência apuradas no dia')+
+      kpi('ok','PRESENTES · '+brData(d.day),(!d.domingo||d.domingoTrabalhado)&&!d.futuro?nf.format(d.presentes):'—',d.feriado?'somente registros de presença no feriado':'com registro de presença no Suricato')+
       kpi('info','TAXA DE ABSENTEÍSMO',d.taxa===null?'—':pc.format(d.taxa)+'%','ausentes ÷ quadro elegível do dia')+
       kpi('','QUADRO ELEGÍVEL DO DIA',d.elegivel?nf.format(d.elegivel):'—',`total ${nf.format(d.total)} − férias ${nf.format(d.ferias)} − sem dados ${nf.format(d.fora)} = elegível`)+
       kpi('warn','JUSTIFICADOS NÃO-ABS',nf.format(d.jn),'folga/treinamento e afins: fora do ABS')+
@@ -1322,7 +1379,7 @@ function graficoEvolucao(ds,alvo){
   const max=Math.max(1,...ds.map(d=>met==='taxa'?(d.taxa||0):d.ausentes));
   const bars=ds.map((d,i)=>{
     const feriadoPres=d.feriado&&!d.futuro;
-    const util=!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk;
+    const util=!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk;
     const cls=[util||feriadoPres?'':'nd',(d.domingo||d.feriado)?'nw':'',state.dia===d.day?'on':''].filter(Boolean).join(' ');
     const val=feriadoPres?d.presentes:(met==='taxa'?(d.taxa===null?null:d.taxa):d.ausentes);
     const h=(util||feriadoPres)&&val!==null?Math.max(2,val/max*100):2;
@@ -1331,10 +1388,10 @@ function graficoEvolucao(ds,alvo){
     if(!d.quadroOk)motivo='Sem quadro válido';
     else if(d.futuro)motivo='Dia futuro';
     else if(d.feriado)motivo=`Feriado — ${d.presentes} presença(s); faltas não exibidas`;
-    else if(d.domingo)motivo='Domingo — sem falta';
+    else if(d.domingo&&!d.domingoTrabalhado)motivo='Domingo — sem falta';
     else if(!d.presencaOk)motivo='Sem carga de presença no Suricato — ausência inferida pela regra solicitada';
     else motivo='';
-    const tt=`${brData(d.day)} · ${dowNome(d.day)}${d.feriado?' · feriado':''}${d.domingo?' · domingo':''}${d.futuro?' · dia futuro':''}\n`+
+    const tt=`${brData(d.day)} · ${dowNome(d.day)}${d.feriado?' · feriado':''}${(d.domingo&&!d.domingoTrabalhado)?' · domingo':''}${d.futuro?' · dia futuro':''}\n`+
       (feriadoPres?`Presentes: ${d.presentes}\nFeriado — ausências não apuradas`:(util?`Ausentes: ${d.ausentes}\nPresentes: ${d.presentes}\nQuadro elegível: ${d.elegivel}\nFérias: ${d.ferias}\nTaxa: ${d.taxa===null?'—':pc.format(d.taxa)+'%'}\nDuplo clique: ver colaboradores`:motivo));
     return `<div class="ebar chart-day ${cls}" data-day="${d.day}" title="${esc(tt)}" style="--i:${i}">
       <span class="ebar-v">${rot}</span>
@@ -1343,7 +1400,7 @@ function graficoEvolucao(ds,alvo){
   alvo.innerHTML=`<div class="evol"><div class="evol-bars">${bars}</div>
     <div class="lgd"><span><i></i>${met==='taxa'?'Taxa de absenteísmo do dia':'Ausentes (ABS) do dia'}</span>
     <span><i class="c"></i>Dia selecionado</span><span><i class="b"></i>Domingo / feriado — sem falta</span><span><i class="d"></i>Sem carga de presença</span></div></div>`;
-  setClipboardRows(alvo,['DATA','AUSENTES','PRESENTES','QUADRO ELEGÍVEL','FÉRIAS','TAXA'],ds.map(d=>{const apura=!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk;return [brData(d.day),apura?nf.format(d.ausentes):'—',d.futuro?'—':nf.format(d.presentes),apura?nf.format(d.elegivel):'—',apura?nf.format(d.ferias):'—',apura&&d.taxa!==null?pc.format(d.taxa)+'%':'—']}));
+  setClipboardRows(alvo,['DATA','AUSENTES','PRESENTES','QUADRO ELEGÍVEL','FÉRIAS','TAXA'],ds.map(d=>{const apura=!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk;return [brData(d.day),apura?nf.format(d.ausentes):'—',d.futuro?'—':nf.format(d.presentes),apura?nf.format(d.elegivel):'—',apura?nf.format(d.ferias):'—',apura&&d.taxa!==null?pc.format(d.taxa)+'%':'—']}));
   alvo.querySelectorAll('.ebar.chart-day[data-day]').forEach(bar=>{
     let clickTimer=null;
     bar.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(clickTimer){clearTimeout(clickTimer);clickTimer=null;return;}clickTimer=setTimeout(()=>{clickTimer=null;selecionarDiaGrafico(bar.dataset.day)},280)});
@@ -1365,7 +1422,7 @@ function listaRank(itens,tipo,formata,max){
 }
 function heat(a,alvo,lg){
   const setores=[...a.setores.entries()].map(([k,v])=>({k,aus:v.aus})).sort((x,y)=>y.aus-x.aus).slice(0,14).map(x=>x.k);
-  const ds=a.ds.filter(d=>!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk);
+  const ds=a.ds.filter(d=>!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk);
   let mx=1;for(const s of setores)for(const c of(a.heat.get(s)||[]))mx=Math.max(mx,c.aus);
   const head=`<div class="hr" style="position:sticky;left:0;background:var(--panel)">SETOR</div>`+ds.map(d=>`<div class="hh">${d.day.slice(8)}<br>${dowNome(d.day)}</div>`).join('');
   const rows=setores.map(s=>{const mp=new Map((a.heat.get(s)||[]).map(c=>[c.day,c]));
@@ -1380,7 +1437,7 @@ function listaBarras(itens,alvo,fmt){
   alvo.innerHTML=itens.length?`<div class="evol-bars" style="height:165px">`+itens.map((i,ix)=>`<div class="ebar" title="${esc(i.label+' · '+(i.txt||''))}" style="--i:${ix}"><span class="ebar-v">${fmt(i)}</span><span class="ebar-t"><i style="height:${Math.max(2,i.valor/mx*100)}%"></i></span><span class="ebar-l">${esc(i.label)}</span></div>`).join('')+`</div>`:'<div class="empty">Sem dados no período.</div>';
 }
 function miniEvolucao(ds,campo,alvo){
-  const dias=ds.filter(d=>!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk);
+  const dias=ds.filter(d=>!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk);
   const vals=[...new Set(dias.flatMap(d=>d.people.map(p=>p[campo]).filter(v=>v!=null&&v!=='')))].sort((x,y)=>String(x).localeCompare(String(y),'pt-BR',{numeric:true}));
   alvo.innerHTML=vals.map(v=>{
     const serie=dias.map(d=>{const g=d.people.filter(p=>p[campo]===v);const fer=g.filter(p=>state.ferias.has(kk(p.matricula,d.day))).length;const aus=g.filter(p=>statusDe(p,d).cls==='abs').length;return{day:d.day,aus,ele:g.length-fer}});
@@ -1449,13 +1506,13 @@ function renderMacro(a){
   $('#ins').innerHTML=ins.map(x=>`<div class="${x[0]}"><span>${esc(x[1])}</span><b>${esc(x[2])}</b><small>${esc(x[3])}</small></div>`).join('');
 }
 function calorGrupo(ds,fn){
-  const dias=ds.filter(d=>!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk);
+  const dias=ds.filter(d=>!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk);
   const g=new Map();
   for(const d of dias){
     const abs=new Set(d.ausentesLista);
     for(const p of d.people){
       const code=classificar(p,d).code;
-      if(code==='FE'||code==='-'||code==='?'||(code==='FO'&&dowDe(d.day)===6&&['3',TURNO_4].includes(turnoNum(p.turno))))continue;
+      if(code==='FE'||code==='-'||code==='?'||code==='SC'||code==='FO')continue;
       const k=fn(p)||'—';
       let o=g.get(k);if(!o){o={dias:new Map(),aus:0,den:0};g.set(k,o)}
       let c=o.dias.get(d.day);if(!c){c={aus:0,den:0};o.dias.set(d.day,c)}
@@ -1488,13 +1545,13 @@ function cardCalor(rotulo,titulo,desc,ds,fn,tipoFiltro){
     <div class="hlg"><span>0</span><i style="background:hsl(145 72% 60%)"></i><i style="background:hsl(109 72% 60%)"></i><i style="background:hsl(72 72% 60%)"></i><i style="background:hsl(36 72% 60%)"></i><i style="background:hsl(0 72% 60%)"></i><span>${fmt(mx)}${pct?'%':''}</span><span style="margin-left:auto">Mais quente = maior ABS. Taxa = ausentes ÷ (quadro − férias − 3º/4º turnos no sábado).</span></div></div>`;
 }
 function graficoTaxa(ds,alvo){
-  const usable=ds.filter(d=>!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk),max=Math.max(1,...usable.map(d=>d.taxa||0),...ds.filter(d=>d.feriado&&!d.futuro).map(d=>d.presentes||0));
-  const bars=ds.map((d,i)=>{const ferPres=d.feriado&&!d.futuro;const ok=!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk&&d.taxa!==null;const value=ferPres?d.presentes:d.taxa;const h=(ok||ferPres)?Math.max(2,value/max*100):2;const val=ferPres?nf.format(d.presentes)+' P':(ok?pc.format(d.taxa)+'%':'—');const cls=[ok?'':'nd',(d.domingo||d.feriado)?'nw':'',state.dia===d.day?'on':''].filter(Boolean).join(' ');const tip=ferPres?`${brData(d.day)} · ${dowNome(d.day)} · feriado · ${d.presentes} presença(s), sem faltas`:ok?`${brData(d.day)} · ${dowNome(d.day)} · ${pc.format(d.taxa)}% (${d.ausentes} ÷ ${d.denominador})`:(!d.quadroOk?'Sem quadro válido':d.futuro?'Dia futuro':d.feriado?'Feriado':d.domingo?'Domingo':'Sem taxa apurada');return `<div class="ebar ${cls}" data-act="day" data-day="${d.day}" title="${esc(tip)}" style="--i:${i}"><span class="ebar-v">${val}</span><span class="ebar-t"><i style="height:${h}%"></i></span><span class="ebar-l">${d.day.slice(8)}<em>${dowNome(d.day)}</em></span></div>`}).join('');
+  const usable=ds.filter(d=>!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk),max=Math.max(1,...usable.map(d=>d.taxa||0),...ds.filter(d=>d.feriado&&!d.futuro).map(d=>d.presentes||0));
+  const bars=ds.map((d,i)=>{const ferPres=d.feriado&&!d.futuro;const ok=!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk&&d.taxa!==null;const value=ferPres?d.presentes:d.taxa;const h=(ok||ferPres)?Math.max(2,value/max*100):2;const val=ferPres?nf.format(d.presentes)+' P':(ok?pc.format(d.taxa)+'%':'—');const cls=[ok?'':'nd',(d.domingo||d.feriado)?'nw':'',state.dia===d.day?'on':''].filter(Boolean).join(' ');const tip=ferPres?`${brData(d.day)} · ${dowNome(d.day)} · feriado · ${d.presentes} presença(s), sem faltas`:ok?`${brData(d.day)} · ${dowNome(d.day)} · ${pc.format(d.taxa)}% (${d.ausentes} ÷ ${d.denominador})`:(!d.quadroOk?'Sem quadro válido':d.futuro?'Dia futuro':d.feriado?'Feriado':(d.domingo&&!d.domingoTrabalhado)?'Domingo':'Sem taxa apurada');return `<div class="ebar ${cls}" data-act="day" data-day="${d.day}" title="${esc(tip)}" style="--i:${i}"><span class="ebar-v">${val}</span><span class="ebar-t"><i style="height:${h}%"></i></span><span class="ebar-l">${d.day.slice(8)}<em>${dowNome(d.day)}</em></span></div>`}).join('');
   alvo.innerHTML=`<div class="evol"><div class="evol-bars" style="height:230px;width:100%">${bars}</div><div class="lgd"><span><i></i>Taxa de ABS = ausentes ÷ quadro elegível do dia</span><span><i class="c"></i>Dia selecionado</span><span><i class="b"></i>Domingos sem apuração · feriados mostram presentes (P), sem ABS</span></div></div>`;
   setClipboardRows(alvo,['DATA','PRESENTES (%)','AUSENTES (%)'],ds.map(d=>{const den=Number(d.elegivel)||0;const pct=v=>den?(Number(v||0)/den*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'—';return [brData(d.day),pct(d.presentes),pct(d.ausentes)]}));
 }
-const MOTIVOS_ABA=['QUADRO','P','F','FA','AT','AF','FE','FO','TR'];
-const MOTIVOS_DESC={QUADRO:'QUADRO DE COLABORADORES',P:'PRESENÇA',F:'FALTA',FA:'FALTA ABONADA',AT:'ATESTADO',AF:'AFASTAMENTO',FE:'FÉRIAS',FO:'FOLGA',TR:'TREINAMENTO'};
+const MOTIVOS_ABA=['QUADRO','P','F','FA','AT','AF','FE','FO','TR','SC'];
+const MOTIVOS_DESC={QUADRO:'QUADRO DE COLABORADORES',P:'PRESENÇA',F:'FALTA',FA:'FALTA ABONADA',AT:'ATESTADO',AF:'AFASTAMENTO',FE:'FÉRIAS',FO:'FOLGA',TR:'TREINAMENTO',SC:'SEM ESCALA'};
 let motivoDetalheMap=new Map();
 function motivoMetricas(ds){return MOTIVOS_ABA.map(code=>({code,values:ds.map(d=>{
   if(!d.quadroOk)return{day:d.day,value:null,people:[]};
@@ -1504,7 +1561,7 @@ function motivoMetricas(ds){return MOTIVOS_ABA.map(code=>({code,values:ds.map(d=
     return{day:d.day,value:people.length,people};
   }
   if(code==='QUADRO')return{day:d.day,value:d.total,people:d.people};
-  if(d.futuro||d.domingo)return{day:d.day,value:null,people:[]};
+  if(d.futuro||(d.domingo&&!d.domingoTrabalhado))return{day:d.day,value:null,people:[]};
   const people=d.people.filter(p=>classificar(p,d).code===code);return{day:d.day,value:people.length,people};
 })}))}
 function renderMotivos(a){
@@ -1512,18 +1569,18 @@ function renderMotivos(a){
   const days=a.ds;
   const head=`<tr><th class="motive-rowhead">MOTIVO</th>${days.map(d=>`<th><b>${d.day.slice(8)}</b><small>${dowNome(d.day)}</small></th>`).join('')}</tr>`;
   const rows=metrics.map(m=>`<tr><th class="motive-rowhead mc-${m.code}">${m.code} · ${m.code==='QUADRO'?'QUADRO DE COLABORADORES':(MOTIVO_NOME[m.code]||m.code)} · ${MOTIVO_COR_NOME[m.code]} · ${MOTIVO_COR[m.code]}</th>${m.values.map(v=>{if(v.value==null)return'<td class="off">—</td>';const k=`${m.code}|${v.day}`;motivoDetalheMap.set(k,v.people);return`<td><button class="motivo-val" data-act="motivoDetail" data-code="${m.code}" data-day="${v.day}" type="button" title="Clique para ver os colaboradores">${nf.format(v.value)}</button></td>`}).join('')}</tr>`).join('');
-  $('#viewBody').innerHTML=`<div class="grid"><div class="card c12"><h3>COMPOSIÇÃO DIÁRIA · QUADRO E MOTIVOS <em>clique em um número para ver os colaboradores</em></h3><div class="tw motive-table-wrap"><table class="mx motive-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div><div class="hint">QUADRO exibe o total de colaboradores do snapshot vigente. P, F, FA, AT, AF, FE, FO e TR refletem o código classificado para cada pessoa/dia; dias futuros e domingos ficam sem apuração; em feriados, somente a série P (presenças registradas) é exibida, sem faltas nem outros motivos.</div></div><div class="card c12"><h3>COMPORTAMENTO DOS MOTIVOS <em>quantidade diária por código</em></h3><div id="motivoChart" class="motive-chart"></div><div class="hlg" id="motivoLegend"></div></div></div>`;
+  $('#viewBody').innerHTML=`<div class="grid"><div class="card c12"><h3>COMPOSIÇÃO DIÁRIA · QUADRO E MOTIVOS <em>clique em um número para ver os colaboradores</em></h3><div class="tw motive-table-wrap"><table class="mx motive-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div><div class="hint">QUADRO exibe o total de colaboradores do snapshot vigente. P, F, FA, AT, AF, FE, FO e TR refletem o código classificado para cada pessoa/dia; dias futuros e domingos sem trabalho programado ficam sem apuração; em feriados, somente a série P (presenças registradas) é exibida, sem faltas nem outros motivos.</div></div><div class="card c12"><h3>COMPORTAMENTO DOS MOTIVOS <em>quantidade diária por código</em></h3><div id="motivoChart" class="motive-chart"></div><div class="hlg" id="motivoLegend"></div></div></div>`;
   renderMotivoChart(metrics,days);
 }
 function renderMotivoChart(metrics,days){
  const host=$('#motivoChart'),legend=$('#motivoLegend');
- const colors=[MOTIVO_COR.QUADRO,MOTIVO_COR.P,MOTIVO_COR.F,MOTIVO_COR.FA,MOTIVO_COR.AT,MOTIVO_COR.AF,MOTIVO_COR.FE,MOTIVO_COR.FO,MOTIVO_COR.TR];
- const labels={QUADRO:'QUADRO DE COLABORADORES',P:'PRESENÇA',F:'FALTA',FA:'FALTA ABONADA',AT:'ATESTADO',AF:'AFASTAMENTO',FE:'FÉRIAS',FO:'FOLGA',TR:'TREINAMENTO'};
+ const colors=[MOTIVO_COR.QUADRO,MOTIVO_COR.P,MOTIVO_COR.F,MOTIVO_COR.FA,MOTIVO_COR.AT,MOTIVO_COR.AF,MOTIVO_COR.FE,MOTIVO_COR.FO,MOTIVO_COR.TR,MOTIVO_COR.SC];
+ const labels={QUADRO:'QUADRO DE COLABORADORES',P:'PRESENÇA',F:'FALTA',FA:'FALTA ABONADA',AT:'ATESTADO',AF:'AFASTAMENTO',FE:'FÉRIAS',FO:'FOLGA',TR:'TREINAMENTO',SC:'SEM ESCALA'};
  const W=Math.max(1000,days.length*64),H=440,L=55,R=26,T=35,B=55,plotW=W-L-R,plotH=H-T-B;
  const max=Math.max(1,...metrics.flatMap(m=>m.values.map(v=>v.value||0))),logMax=Math.log1p(max),yOf=v=>T+plotH-(Math.log1p(Math.max(0,v))/logMax)*plotH;
  const ticks=4,grid=Array.from({length:ticks+1},(_,i)=>{const y=T+plotH*i/ticks,val=Math.round(Math.expm1(logMax*(ticks-i)/ticks));return`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end" class="motivo-axis">${nf.format(val)}</text>`}).join('');
  const xlabels=days.map((d,i)=>`<text x="${L+(i+.5)*plotW/days.length}" y="${H-18}" text-anchor="middle" class="motivo-axis">${d.day.slice(8)}</text>`).join('');
- const offsets=[-9,14,-20,25,-31,36,-42,47,-53];
+ const offsets=[-9,14,-20,25,-31,36,-42,47,-53,58];
  const series=metrics.map((m,mi)=>{
    const points=m.values.map((v,i)=>v.value==null?null:{x:L+(i+.5)*plotW/days.length,y:yOf(v.value),value:v.value,day:days[i].day}).filter(Boolean);
    const poly=points.map(p=>`${p.x},${p.y}`).join(' ');
@@ -1604,18 +1661,18 @@ function renderPessoas(a){$('#viewBody').innerHTML=''}
 function presentTooltip(mat,day){const horas=state.presentHours&&state.presentHours.get(kk(mat,day));return horas&&horas.length?`P · registros do Suricato em ${brData(day)}: ${horas.map(formatHora).join(', ')}`:'P · presença registrada no Suricato'}
 const formatHora=v=>{const d=parseData(v);return d?FMT_HORA.format(d):String(v)};
 function valorCelula(people,m){
-  const somenteSemExpediente=people.length>0&&people.every(p=>['3',TURNO_4].includes(turnoNum(p.turno)));
-  if(dowDe(m.day)===6&&somenteSemExpediente)return{c:'FO',s:'3º/4º turno · FO automático',cls:'jus'};
   if(m.futuro)return{c:'-',s:'futuro',cls:'fut'};
   const set=new Set(people.map(p=>p.matricula));
   const alvo=m.people.filter(p=>set.has(p.matricula)&&!desligadoNaData(p,m.day));
   const pre=alvo.filter(p=>state.present.has(kk(p.matricula,m.day))).length;
   if(m.feriado)return{c:nf.format(pre),s:'PRESENTES · feriado',cls:pre?'pre':'nw'};
-  if(m.domingo)return{c:'—',s:'DOM',cls:'nw'};
+  if(m.domingo&&!m.domingoTrabalhado)return{c:'—',s:'DOM',cls:'nw'};
   if(!m.quadroOk)return{c:'—',s:'sem quadro',cls:'cd'};
   const fer=alvo.filter(p=>state.ferias.has(kk(p.matricula,m.day))).length;
-  const tot=alvo.length;const semExpediente=dowDe(m.day)===6?alvo.filter(p=>['3',TURNO_4].includes(turnoNum(p.turno))).length:0;const den=tot-fer-semExpediente;
-  const ausF=alvo.filter(p=>{const st=statusDe(p,m);return st.cls==='abs'&&state.motivoFiltro.has(st.c)}).length;
+  const tot=alvo.length;
+  const sts=alvo.map(p=>statusDe(p,m));
+  const den=sts.filter(st=>!['FE','FO','SC','DE','-','?'].includes(st.c)).length;
+  const ausF=sts.filter(st=>st.cls==='abs'&&state.motivoFiltro.has(st.c)).length;
   if(state.metric==='pre')return{c:nf.format(pre),s:den?pc.format(pre/den*100)+'%':'—',cls:''};
   if(state.metric==='tot')return{c:nf.format(tot),s:`quadro − ${nf.format(fer)} FE`,cls:''};
   if(state.metric==='taxa')return{c:den?pc.format(ausF/den*100):'—',s:`${ausF}/${den}`,cls:den&&ausF/den>0.08?'cd':''};
@@ -1627,7 +1684,7 @@ function renderTabela(a){
   const head=$('#thead'),body=$('#tbody');
   if(state.vista==='pessoas'){renderTabelaPessoas(body,head);return}
   const rotDim=state.vista==='turnos'?'DIMENSÃO · TURNO':state.vista==='setores'?'DIMENSÃO · SETOR':`DIMENSÃO · ${ROT_METRIC[state.metric]}`;
-  head.innerHTML=`<tr><th>${rotDim}</th>`+state.dias.map(d=>{const m=dia(d);const cls=[(m.domingo||m.feriado)?'off':'',d===state.dia?'hl':''].filter(Boolean).join(' ');
+  head.innerHTML=`<tr><th>${rotDim}</th>`+state.dias.map(d=>{const m=dia(d);const cls=[((m.domingo&&!m.domingoTrabalhado)||m.feriado)?'off':'',d===state.dia?'hl':''].filter(Boolean).join(' ');
     return `<th class="${cls}" data-act="day" data-day="${d}" title="${esc(brData(d)+' · '+dowNome(d)+(m.feriado?' · feriado':m.domingo?' · domingo':m.presencaOk?'':' · sem carga de presença; ausência inferida')+' · duplo clique justifica o dia')}"><b>${d.slice(8)}</b><small>${dowNome(d)}</small></th>`}).join('')+'</tr>';
   const people=pessoasBase();
   if(!people.length){body.innerHTML='<tr><td class="empty" colspan="40">Nenhum colaborador para a combinação de filtros atual.</td></tr>';return}
@@ -1640,15 +1697,15 @@ function renderTabela(a){
   rows.push({label:'TOTAL',people,cls:'tot'});
   const mods=state.dias.map(d=>dia(d));   /* modelos do dia resolvidos uma vez, não por célula */
   body.innerHTML=rows.map(r=>`<tr class="${r.cls}"><td>${esc(r.label)}</td>`+
-    state.dias.map((d,i)=>{const m=mods[i];const v=valorCelula(r.people,m);const cls=[v.cls,(m.domingo||m.feriado)?'off':'',d===state.dia?'hl':''].filter(Boolean).join(' ');
+    state.dias.map((d,i)=>{const m=mods[i];const v=valorCelula(r.people,m);const cls=[v.cls,((m.domingo&&!m.domingoTrabalhado)||m.feriado)?'off':'',d===state.dia?'hl':''].filter(Boolean).join(' ');
       return `<td class="${cls}"><span class="cv">${v.c}</span><span class="cs">${v.s}</span></td>`}).join('')+'</tr>').join('');
 }
 function renderTabelaPessoas(body,head){
-  head.innerHTML=`<tr><th>COLABORADOR · DIA A DIA · ${ROT_METRIC_PESSOA.abs}</th>`+state.dias.map(d=>{const m=dia(d);const cls=[(m.domingo||m.feriado)?'off':'',d===state.dia?'hl':''].filter(Boolean).join(' ');
+  head.innerHTML=`<tr><th>COLABORADOR · DIA A DIA · ${ROT_METRIC_PESSOA.abs}</th>`+state.dias.map(d=>{const m=dia(d);const cls=[((m.domingo&&!m.domingoTrabalhado)||m.feriado)?'off':'',d===state.dia?'hl':''].filter(Boolean).join(' ');
     return `<th class="${cls}" data-act="day" data-day="${d}" title="${esc(brData(d)+' · '+dowNome(d)+' · clique para destacar a coluna · duplo clique justifica o dia')}"><b>${d.slice(8)}</b><small>${dowNome(d)}</small></th>`}).join('')+'</tr>';
   const todos=listaPessoas(),l=todos.slice(0,state.pagina*PAGE);
   const mods=state.dias.map(d=>dia(d));
-  const apur=mods.filter(d=>!d.futuro&&!d.domingo&&!d.feriado&&d.quadroOk);
+  const apur=mods.filter(d=>!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk);
   body.innerHTML=l.map(p=>{
     /* status calculado UMA vez por pessoa/dia (antes: 3 chamadas por célula) */
     const sts=mods.map(m=>statusDe(p,m));
@@ -1657,7 +1714,7 @@ function renderTabelaPessoas(body,head){
       <button class="pbtn" type="button" data-act="pes" data-m="${esc(p.matricula)}">${esc(p.nome)}</button>
       <small style="display:block;color:var(--quiet);font-size:9.5px;margin-top:2px">${esc(p.matricula)} · ${esc(p.setor)} · turno ${esc(p.turno)} · ${esc(p.cargo)}</small>
       <small style="display:block;color:var(--muted);font-size:9.5px">${nf.format(aus)} ausência(s) · ${nf.format(pre)} presença(s)</small></td>`+
-      state.dias.map((d,i)=>{const m=mods[i],st=sts[i];const tj=state.just.has(kk(p.matricula,d));const cls=[st.cls,(m.domingo||m.feriado)?'off':'',d===state.dia?'hl':'',tj?'jc':''].filter(Boolean).join(' ');
+      state.dias.map((d,i)=>{const m=mods[i],st=sts[i];const tj=state.just.has(kk(p.matricula,d));const cls=[st.cls,((m.domingo&&!m.domingoTrabalhado)||m.feriado)?'off':'',d===state.dia?'hl':'',tj?'jc':''].filter(Boolean).join(' ');
         const horas=state.present.has(kk(p.matricula,d))?presentTooltip(p.matricula,d):'';const obs=norm(state.justObs.get(kk(p.matricula,d)));
         return `<td class="st ${cls} mc-${st.c}" title="${esc(brData(d)+' · '+dowNome(d)+' · '+st.txt+(obs?'\nOBS: '+obs:'')+(horas?'\n'+horas:'')+(tj?'\nDuplo clique: editar justificativa':''))}" data-dbl="just" data-jday="${d}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>'}).join('')||'<tr><td class="empty" colspan="40">Nenhum colaborador encontrado.</td></tr>';
   $('#moreInfo').textContent=`${nf.format(l.length)} de ${nf.format(todos.length)} colaborador(es)`;
@@ -1968,9 +2025,9 @@ const casaTxt=m=>m==null?'—':(m>=12?Math.floor(m/12)+' a ':'')+(m%12)+' m';
 function mediaAbsPessoa(p){
   let aus=0,den=0;
   for(const day of state.dias){
-    if((p.desligamento&&day>=p.desligamento)||day>state.hoje||dowDe(day)===0||state.feriados.has(day)||!snapshotPara(day)||!turnoConsiderado(p.turno,day))continue;
+    if((p.desligamento&&day>=p.desligamento)||day>state.hoje||(dowDe(day)===0&&!usaRegraEscalaNova(day))||state.feriados.has(day)||!snapshotPara(day)||!turnoConsiderado(p.turno,day))continue;
     const{code}=classificar(p,{day,dow:dowDe(day)});
-    if(code==='FE'||code==='-'||code==='?'||(code==='FO'&&dowDe(day)===6&&['3',TURNO_4].includes(turnoNum(p.turno))))continue;
+    if(code==='FE'||code==='-'||code==='?'||code==='SC'||code==='FO')continue;
     den++;if(code==='P')continue;
     if(state.ativos.has(code)&&state.motivoFiltro.has(code))aus++;
   }
@@ -2023,6 +2080,84 @@ function mqRefresh(){
   $('#mqCargo').innerHTML='<option value="">Todos</option>'+cargos.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');$('#mqCargo').value=mq.cargo;
   mqTabela();
 }
+/* ---------- colaboradores sem escala: Meu Quadro ---------- */
+let mqSemEscalaRows=[];
+let mqSemEscalaBase=[];
+function escalaVigente(rows,mat,ref=hoje()){
+  const valid=(rows||[]).filter(r=>normMat(r.MATRICULA)===mat&&diaLocal(r.DTA)&&diaLocal(r.DTA)<=ref)
+    .sort((a,b)=>diaLocal(b.DTA).localeCompare(diaLocal(a.DTA)));
+  return valid[0]||null;
+}
+function parseDataBR(valor){
+  const m=String(valor||'').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if(!m)return null;
+  const d=+m[1],mo=+m[2],y=+m[3],dt=new Date(Date.UTC(y,mo-1,d));
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;
+  return `${String(y).padStart(4,'0')}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+function desenharColabSemEscala(){
+  const body=$('#mqSemEscalaRows');
+  body.innerHTML=mqSemEscalaRows.map(p=>`<tr data-semat="${esc(p.matricula)}"><td>${esc(p.matricula)}</td><td>${esc(p.nome)}</td><td><span class="chip">Sem escala</span></td><td><select class="mq-sem-escala-nova" aria-label="Nova escala de ${esc(p.nome)}"><option value="">Selecione…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="ADM">ADM · 4º turno</option></select></td><td><input class="mq-sem-escala-data" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" aria-label="Data de início de ${esc(p.nome)}"></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Todos os colaboradores desta equipe já possuem escala vigente.</td></tr>';
+  $('#mqSemEscalaSum').textContent=`${mqSemEscalaRows.length} colaborador(es) sem escala vigente em ${brData(hoje())}. Selecione a nova escala e informe a data de início para cada pessoa que deseja cadastrar.`;
+}
+function equipeDoGestorLogado(){
+  const gestorLogado=AUTH.ok&&AUTH.user?nomeGestorDaMatricula(AUTH.user):'';
+  if(!gestorLogado)return mqEquipe();
+  const anterior=mq.gestor;mq.gestor=gestorLogado;
+  try{return mqEquipe()}finally{mq.gestor=anterior}
+}
+async function abrirColabSemEscala(){
+  if(!mq.gestor){alert('Abra o Meu Quadro pelo usuário gestor para consultar a equipe.');return}
+  const btn=$('#mqSemEscalaBtn');btn.disabled=true;
+  try{
+    $('#mqSemEscalaMsg').hidden=true;
+    const equipe=equipeDoGestorLogado();
+    const registros=await pega('ABS_COLAB_ESCALA','DTA,MATRICULA,ESCALA',{},'',500);
+    mqSemEscalaBase=registros;
+    const ref=hoje();
+    mqSemEscalaRows=equipe.filter(p=>!registros.some(r=>normMat(r.MATRICULA)===p.matricula))
+      .sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+    desenharColabSemEscala();
+    $('#mqSemEscalaModal').hidden=false;
+  }catch(e){alert('Não foi possível consultar ABS_COLAB_ESCALA: '+(e.message||e))}
+  finally{btn.disabled=false}
+}
+$('#mqSemEscalaBtn').onclick=abrirColabSemEscala;
+const fecharColabSemEscala=()=>{$('#mqSemEscalaModal').hidden=true};
+$('#mqSemEscalaFecha').onclick=$('#mqSemEscalaCancel').onclick=fecharColabSemEscala;
+$('#mqSemEscalaSave').onclick=async()=>{
+  const btn=$('#mqSemEscalaSave'),msg=$('#mqSemEscalaMsg');
+  if(btn.disabled)return;
+  msg.hidden=true;
+  const linhas=$$('#mqSemEscalaRows tr[data-semat]'),novos=[],erros=[];
+  for(const tr of linhas){
+    const mat=normMat(tr.dataset.semat),escala=tr.querySelector('.mq-sem-escala-nova').value,dataTxt=tr.querySelector('.mq-sem-escala-data').value.trim();
+    if(!escala&&!dataTxt)continue;
+    if(!escala){erros.push(`${mat}: selecione a nova escala.`);continue}
+    const dta=parseDataBR(dataTxt);
+    if(!dta){erros.push(`${mat}: data inválida. Use DD/MM/AAAA.`);continue}
+    if(!mqSemEscalaRows.some(p=>p.matricula===mat)){erros.push(`${mat}: colaborador não pertence à equipe atual.`);continue}
+    novos.push({DTA:dta,MATRICULA:mat,ESCALA:escala});
+  }
+  if(erros.length){msg.className='jm-msg err';msg.hidden=false;msg.textContent=erros.join(' ');return}
+  if(!novos.length){msg.className='jm-msg err';msg.hidden=false;msg.textContent='Selecione uma escala e informe a data de início de pelo menos um colaborador.';return}
+  const repetidos=new Set();
+  for(const x of novos){const k=x.MATRICULA+'|'+x.DTA;if(repetidos.has(k))erros.push(`${x.MATRICULA}: data de início repetida.`);repetidos.add(k)}
+  if(erros.length){msg.className='jm-msg err';msg.hidden=false;msg.textContent=erros.join(' ');return}
+  btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    const url=`${URL_SB}/rest/v1/ABS_COLAB_ESCALA`;
+    const r=await fetch(url,{method:'POST',headers:{...headers(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(novos),cache:'no-store'});
+    if(!r.ok)throw Error(await detalhe(r));
+    mqSemEscalaBase.push(...novos);
+    const equipe=equipeDoGestorLogado(),ref=hoje();
+    mqSemEscalaRows=equipe.filter(p=>!mqSemEscalaBase.some(r=>normMat(r.MATRICULA)===p.matricula)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+    desenharColabSemEscala();
+    msg.className='jm-msg ok';msg.hidden=false;msg.textContent=`${novos.length} escala(s) cadastrada(s) com sucesso em ABS_COLAB_ESCALA.`;
+  }catch(e){msg.className='jm-msg err';msg.hidden=false;msg.textContent='Falha ao salvar as escalas: '+(e.message||e)}
+  finally{btn.disabled=false;btn.textContent='Salvar escalas'}
+};
+
 preencherSetoresSelect($('#gmSetor'),'Selecione o setor…');
 /* Resolve o gestor pelo USER (matrícula) do ABS_USER, sem depender do nome digitado. */
 function nomeGestorDaMatricula(matricula){
@@ -2205,9 +2340,9 @@ function acRender(){
   const q=semAcento($('#acSearch')?.value||''),c=$('#acCargo')?.value||'',s=$('#acSetor')?.value||'';
   const source=mq.vis||[],l=source.filter(p=>(!q||semAcento(p.nome).includes(q)||semAcento(p.matricula).includes(q))&&(!c||p.cargo===c)&&(!s||((state.gestorMap.get(p.matricula)||{}).s||p.setor)===s));
   const dias=state.dias.map(d=>({day:d,dow:dowDe(d),domingo:dowDe(d)===0,feriado:state.feriados.has(d),futuro:d>state.hoje}));
-  $('#acHead').innerHTML='<tr><th>MATRICULA</th><th>NOME</th><th>CARGO</th>'+dias.map(m=>`<th class="${m.domingo||m.feriado?'off':''}"><b>${m.day.slice(8)}</b><small>${dowNome(m.day)}</small></th>`).join('')+'</tr>';
+  $('#acHead').innerHTML='<tr><th>MATRICULA</th><th>NOME</th><th>CARGO</th>'+dias.map(m=>`<th class="${(m.domingo&&!m.domingoTrabalhado)||m.feriado?'off':''}"><b>${m.day.slice(8)}</b><small>${dowNome(m.day)}</small></th>`).join('')+'</tr>';
   $('#acRows').innerHTML=l.map(p=>`<tr><td>${esc(p.matricula)}</td><td>${esc(p.nome)}</td><td>${esc(p.cargo)}</td>`+dias.map(m=>{const st=statusDe(p,m),tj=state.just.has(kk(p.matricula,m.day));
-    const obs=norm(state.justObs.get(kk(p.matricula,m.day)));return `<td class="st ${st.cls} mc-${st.c}${m.domingo||m.feriado?' off':''}${tj?' jc':''}" title="${esc(brData(m.day)+' · '+dowNome(m.day)+' · '+st.txt+(obs?'\nOBS: '+obs:''))}" data-jday="${m.day}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>').join('')||'<tr><td colspan="40" class="empty">Nenhum colaborador para os filtros.</td></tr>';
+    const obs=norm(state.justObs.get(kk(p.matricula,m.day)));return `<td class="st ${st.cls} mc-${st.c}${(m.domingo&&!m.domingoTrabalhado)||m.feriado?' off':''}${tj?' jc':''}" title="${esc(brData(m.day)+' · '+dowNome(m.day)+' · '+st.txt+(obs?'\nOBS: '+obs:''))}" data-jday="${m.day}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>').join('')||'<tr><td colspan="40" class="empty">Nenhum colaborador para os filtros.</td></tr>';
   $('#acSub').textContent=`${nf.format(l.length)} colaborador(es) · gestor ${mq.gestor} · ${String(state.mes).padStart(2,'0')}/${state.ano}`;
 }
 $('#mqAcomp').onclick=()=>{if(!mq.gestor)return;const rows=mq.vis||[];const cargos=[...new Set(rows.map(p=>p.cargo).filter(Boolean))].sort();const setores=[...new Set(rows.map(p=>(state.gestorMap.get(p.matricula)||{}).s||p.setor).filter(Boolean))].sort();$('#acCargo').innerHTML='<option value="">Todos os cargos</option>'+cargos.map(x=>`<option>${esc(x)}</option>`).join('');$('#acSetor').innerHTML='<option value="">Todos os setores</option>'+setores.map(x=>`<option>${esc(x)}</option>`).join('');$('#acSearch').value='';acRender();$('#ac').hidden=false};
@@ -2455,8 +2590,9 @@ async function carga(){
       pegaMes(T.ferias,'DTA,MATRICULA',state.ano,state.mes,'DTA.asc').catch(()=>[]),
       pega(T.turnover,'MATRICULA,DTA_DEMISSIONAL',{},'MATRICULA.asc',1000).catch(e=>{throw Error(`Falha ao consultar ${T.turnover}; não é seguro aplicar a regra de desligamento sem essa base. ${e.message||e}`)}),
       pega(T.bemcare,'MATRICULA,DTA_INICIO,DTA_FIM',{},'').catch(e=>{throw Error(`Falha ao consultar ${T.bemcare}; não é seguro calcular ABS sem essa base. ${e.message||e}`)}),
-      pega('ABS_ESCALA','id,TURNO,"INICIO JORNADA","FIM JORNADA"',{},'id.asc').catch(e=>{throw Error(`Falha ao consultar ABS_ESCALA; a apuração exige as regras de jornada do Supabase. ${e.message||e}`)}),
+      pega('ABS_ESCALA','id,TURNO,"INICIO JORNADA","FIM JORNADA",ESCALA,DOM,SEG,TER,QUA,QUI,SEX,SAB',{},'id.asc').catch(e=>{throw Error(`Falha ao consultar ABS_ESCALA; a apuração exige as regras de jornada do Supabase. ${e.message||e}`)}),
       pegaGestorColab().then(r=>{state.gestorErro='';return r}).catch(e=>{state.gestorErro=String(e.message||e);return[]}),
+      pega('ABS_COLAB_ESCALA','DTA,MATRICULA,ESCALA',{},'DTA.asc',1000).catch(e=>{throw Error(`Falha ao consultar ABS_COLAB_ESCALA; a apuração por período exige o histórico de escalas. ${e.message||e}`)}),
       setoresP
     ]);
     suriP.catch(()=>{});mesP.catch(()=>{});outrosP.catch(()=>{});
@@ -2465,10 +2601,11 @@ async function carga(){
     const ant=(await rAnt.json())[0]?.DTA||null;
     const prev=ant?await pega(T.quadro,SEL,{DTA:'eq.'+ant},'DTA.asc,id.asc'):[];
     const mes=await mesP;
-    const[feriados,just,ferias,turnoverRows,bemcareRows,escalaRows,gestRows]=await outrosP;
+    const[feriados,just,ferias,turnoverRows,bemcareRows,escalaRows,gestRows,escalaColabRows]=await outrosP;
     state.desligamentos=new Map();
     for(const r of turnoverRows){const mat=normMat(r.MATRICULA),data=diaLocal(r.DTA_DEMISSIONAL);if(!mat||!data)continue;const anterior=state.desligamentos.get(mat);if(!anterior||data<anterior)state.desligamentos.set(mat,data)}
     configurarEscala(escalaRows);
+    state.escalaColab=escalaColabRows||[];
     aplicarGestorRows(gestRows);
     state.snapshots=snapshots([...prev,...mes]);
     state.feriados=new Set(feriados.map(r=>diaLocal(r.DTA)).filter(Boolean));
@@ -2490,7 +2627,7 @@ async function carga(){
       if(totBruto&&totAceito<totBruto*0.9)console.warn('[ABS_FÉRIAS] filtro mês aceitou',totAceito,'de',totBruto,'linha(s) — vale conferir DTA no banco');
     }catch{}
     aplicarBemCareRows(bemcareRows, state.dias);
-    const validos=state.dias.filter(d=>d<=state.hoje&&dowDe(d)!==0&&!state.feriados.has(d));
+    const validos=state.dias.filter(d=>d<=state.hoje&&(dowDe(d)!==0||usaRegraEscalaNova(d))&&!state.feriados.has(d));
     status('busy','Aguardando presenças do Suricato…');ldProg(null);
     const fmtSuri={ISO:0,BR:0,outros:0,ilegiveis:0,duplicados:0};
     state.present=new Set();state.presenceDays=new Set();state.presentHours=new Map();
@@ -2522,8 +2659,8 @@ async function carga(){
     const cobDia=[];
     for(const d of validos){
       const snap=snapshotPara(d);if(!snap)continue;
-      const pessoas=mapaPessoas(snap.rows).filter(filtroFixo);if(!pessoas.length)continue;
-      const alvoCob=dowDe(d)===6?pessoas.filter(p=>turnoNum(p.turno)!==TURNO_4):pessoas;if(!alvoCob.length)continue;
+      const pessoas=mapaPessoas(snap.rows).filter(p=>filtroFixo(p)&&trabalhoPrevistoEscala(p,d));if(!pessoas.length)continue;
+      const alvoCob=pessoas;if(!alvoCob.length)continue;
       let n=0;for(const p of alvoCob)if(state.present.has(kk(p.matricula,d)))n++;
       cobDia.push({d,total:alvoCob.length,n,cob:n/alvoCob.length});
     }
@@ -2541,8 +2678,7 @@ async function carga(){
     const cobTurno=new Map();
     for(const d of validos){
       const snap=snapshotPara(d);if(!snap)continue;
-      for(const p of mapaPessoas(snap.rows).filter(filtroFixo)){
-        if(dowDe(d)===6&&turnoNum(p.turno)===TURNO_4)continue;
+      for(const p of mapaPessoas(snap.rows).filter(p=>filtroFixo(p)&&trabalhoPrevistoEscala(p,d))){
         const key=p.turno+'|'+d;
         const o=cobTurno.get(key)||{n:0,q:0};
         o.q++;if(state.present.has(kk(p.matricula,d)))o.n++;
@@ -2598,7 +2734,7 @@ function diagMatricula(matRaw){
     return{DTA:raw,formato:formatoDTA(raw),valida:!!dt,dataLocal:dt?diaLocal(raw):null,horaLocal:dt?horaLocal(raw):null,diaOperacional:op,noMes:!!op&&state.dias.includes(op),marcadoP:!!op&&state.present.has(kk(mat,op))};
   });
   const dias=state.dias.filter(d=>d<=state.hoje).map(d=>{const m=dia(d);const p=pessoa&&m.people.find(x=>x.matricula===mat);
-    if(m.domingo||m.feriado)return{dia:d,dow:dowNome(d),resultado:'-',regra:m.feriado?'feriado':'domingo'};
+    if((m.domingo&&!m.domingoTrabalhado)||m.feriado)return{dia:d,dow:dowNome(d),resultado:'-',regra:m.feriado?'feriado':'domingo'};
     if(!p)return{dia:d,dow:dowNome(d),resultado:'(fora do quadro/filtro)',regra:''};
     const c=classificar(p,m);return{dia:d,dow:dowNome(d),turno:p.turno,resultado:c.code,regra:c.regra,temRegistro:state.present.has(kk(mat,d)),diaComCarga:m.presencaOk}});
   const sobrescritas=dias.filter(x=>x.temRegistro&&x.resultado!=='P');
