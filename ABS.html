@@ -2790,8 +2790,8 @@ async function atualizarUltimaCargaSuricato(){
     const rows=await pega('ABS_LOGS_BASES','DTA',{BASE:'eq.SURICATO'},'',1000);
     const latest=rows.reduce((best,row)=>{const data=parseDTA(row.DTA);return data&&(!best||data>best.data)?{row,data}:best},null);
     if(!latest){out.textContent='Sem registro';out.title='Nenhuma data válida para BASE=SURICATO em ABS_LOGS_BASES.';return}
-    const iso=diaLocal(latest.row.DTA),label=iso?iso.split('-').reverse().join('/'):norm(latest.row.DTA);
-    out.textContent=label;out.title=`DTA mais recente em ABS_LOGS_BASES, BASE=SURICATO: ${norm(latest.row.DTA)}`;
+    const iso=diaLocal(latest.row.DTA),hora=horaLocal(latest.row.DTA),label=iso?`${iso.split('-').reverse().join('/')} ${hora||'00:00'}`:norm(latest.row.DTA);
+    out.textContent=label;out.title=`DTA mais recente em ABS_LOGS_BASES, BASE=SURICATO: ${label}`;
   }catch(e){out.textContent='Indisponível';out.title='Não foi possível consultar ABS_LOGS_BASES: '+(e.message||e)}
 }
 
