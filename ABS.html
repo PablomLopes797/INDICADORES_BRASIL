@@ -740,10 +740,11 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   </div>
   <div class="jm" id="ex" hidden role="dialog" aria-modal="true">
     <div class="jm-card">
-      <div class="jm-h"><div><h3>Obter dados</h3><small>Exporta a base do Supabase em CSV (separador ;)</small></div><button class="jm-x" id="exFecha" type="button" aria-label="Fechar">✕</button></div>
+      <div class="jm-h"><div><h3>Obter dados</h3><small>Bases existentes em CSV · apuração calculada em XLSX</small></div><button class="jm-x" id="exFecha" type="button" aria-label="Fechar">✕</button></div>
       <div class="jm-b">
-        <div><label>BASE</label><select id="exBase"><option value="ABS_GESTOR_COLAB">ABS_GESTOR_COLAB</option><option value="ABS_JUSTIFICATIVAS">ABS_JUSTIFICATIVAS</option><option value="ABS_SURICATO">ABS_SURICATO</option></select></div>
+        <div><label>BASE / TIPO DE DADO</label><select id="exBase"><option value="ABS_GESTOR_COLAB">ABS_GESTOR_COLAB</option><option value="ABS_JUSTIFICATIVAS">ABS_JUSTIFICATIVAS</option><option value="ABS_SURICATO">ABS_SURICATO</option><option value="ABS_APURACAO_CALCULADA">APURAÇÃO DIÁRIA CALCULADA (XLSX · SEM BASE PRÓPRIA)</option></select></div>
         <div id="exDatas" class="jm-row"><div><label>DATA INICIAL</label><input id="exIni" type="date"></div><div><label>DATA FINAL</label><input id="exFim" type="date"></div></div>
+        <div class="scale-note">A apuração calculada gera uma linha por colaborador e dia, com status, idade, setor e gestor conforme os dados e regras do painel. O resultado é baixado em XLSX; nenhuma tabela nova é criada ou alterada.</div>
         <div class="jm-msg" id="exMsg" hidden></div>
       </div>
       <div class="jm-f"><button class="btn" id="exCancel" type="button">Fechar</button><button class="btn btn-primary" id="exGo" type="button">OBTER DADOS</button></div>
@@ -815,6 +816,7 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     </div>
   </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>'use strict';(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const URL_SB='https://bebhhbimcaptgrioxxcw.supabase.co';
@@ -2609,7 +2611,8 @@ function absentistaAbrir(){const todas=mapaPessoas([...state.snapshots.values()]
 $('#absentistaBtn').onclick=absentistaAbrir;$('#absentistaFecha').onclick=$('#absentistaFechar2').onclick=()=>$('#absentistaModal').hidden=true;
 
 /* exportar dados */
-const EXP_DT={ABS_GESTOR_COLAB:false,ABS_JUSTIFICATIVAS:true,ABS_SURICATO:true};
+const EX_CALCULADO='ABS_APURACAO_CALCULADA';
+const EXP_DT={ABS_GESTOR_COLAB:false,ABS_JUSTIFICATIVAS:true,ABS_SURICATO:true,[EX_CALCULADO]:true};
 const exMsg=(t,c)=>{const m=$('#exMsg');m.className='jm-msg '+(c||'ok');m.textContent=t;m.hidden=false};
 function exAtualiza(){$('#exDatas').hidden=!EXP_DT[$('#exBase').value]}
 $('#exBase').onchange=exAtualiza;
@@ -2638,6 +2641,47 @@ async function exportaPorDias(tabela,dias,prog){
   for(const rs of res)for(const r of rs){const k=r.id!=null?'i'+r.id:JSON.stringify(r);if(!vistos.has(k)){vistos.add(k);out.push(r)}}
   return out;
 }
+async function exportaApuracaoCalculada(ini,fim){
+  if(!window.XLSX)throw Error('A biblioteca de XLSX não carregou. Verifique a conexão e tente novamente.');
+  if(state.carregando)throw Error('Aguarde o carregamento atual do painel terminar antes de exportar.');
+  const mesOriginal=$('#monthInput').value;
+  const dias=diasEntre(ini,fim),meses=[...new Set(dias.map(d=>d.slice(0,7)))],linhas=[];
+  try{
+    for(let i=0;i<meses.length;i++){
+      const mes=meses[i];$('#monthInput').value=mes;state.erro='';
+      exMsg(`Carregando fontes e calculando ${mes} · ${i+1}/${meses.length}…`);
+      await carga();
+      if(state.erro)throw Error(`Falha ao carregar ${mes}: ${state.erro}`);
+      for(const dta of dias.filter(d=>d.startsWith(mes))){
+        const snap=snapshotPara(dta);if(!snap)continue;
+        const pessoas=mapaPessoas(snap.rows).filter(p=>normMat(p.matricula)!==MAT_PRIVADA);
+        const contexto={day:dta,dow:dowDe(dta),domingo:dowDe(dta)===0,feriado:state.feriados.has(dta),futuro:dta>state.hoje};
+        for(const p of pessoas){
+          const st=statusDe(p,contexto),gm=state.gestorMap.get(p.matricula)||{},nasc=diaLocal(p.nasc);
+          const idade=nasc?Math.floor(mesesEntre(nasc,dta)/12):'—';
+          linhas.push([`${dta.slice(8,10)}/${dta.slice(5,7)}/${dta.slice(0,4)}`,p.matricula,p.nome||'—',st.c||'—',p.cargo||'—',p.turno||'—',gm.s||p.setor||'—',idade,gm.n||'Sem gestor']);
+          if(linhas.length>=1048575)throw Error('O período ultrapassa o limite máximo de linhas de uma planilha XLSX. Reduza o período e tente novamente.');
+        }
+      }
+      exMsg(`Período ${mes} calculado · ${nf.format(linhas.length)} linha(s) até agora.`);
+    }
+  }finally{
+    if(mesOriginal){
+      $('#monthInput').value=mesOriginal;state.erro='';
+      try{await carga();if(state.erro)console.warn('[EXPORTAÇÃO XLSX] Não foi possível restaurar os dados do painel:',state.erro)}
+      catch(e){console.warn('[EXPORTAÇÃO XLSX] Não foi possível restaurar os dados do painel:',e)}
+    }
+  }
+  if(!linhas.length)throw Error('Nenhum colaborador encontrado nos snapshots disponíveis para o período escolhido.');
+  const cabecalho=['DTA','MATRICULA','NOME','STATUS','CARGO','TURNO','SETOR','IDADE','GESTOR'];
+  const ws=XLSX.utils.aoa_to_sheet([cabecalho,...linhas]);
+  ws['!cols']=[{wch:12},{wch:16},{wch:34},{wch:12},{wch:34},{wch:14},{wch:36},{wch:10},{wch:34}];
+  ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:linhas.length,c:cabecalho.length-1}})};
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Apuracao diaria');
+  const nome=`APURACAO_DIARIA_${ini}_a_${fim}.xlsx`;
+  XLSX.writeFile(wb,nome,{compression:true});
+  return{linhas:linhas.length,nome};
+}
 $('#exGo').onclick=async()=>{
   const btn=$('#exGo'),b=$('#exBase').value;if(btn.disabled)return;
   btn.disabled=true;
@@ -2649,6 +2693,10 @@ $('#exGo').onclick=async()=>{
       if(!/^\d{4}-\d{2}-\d{2}$/.test(ini)||!/^\d{4}-\d{2}-\d{2}$/.test(fim)||fim<ini)throw Error('informe um período válido (data final igual ou posterior à inicial).');
       const dias=diasEntre(ini,fim);
       if(b==='ABS_SURICATO'&&dias.length>93)throw Error('para o Suricato, exporte no máximo 93 dias por vez.');
+      if(b===EX_CALCULADO){
+        exMsg('Preparando exportação XLSX…');const result=await exportaApuracaoCalculada(ini,fim);
+        exMsg(`✔ ${nf.format(result.linhas)} linha(s) exportada(s) em ${result.nome}.`);return;
+      }
       exMsg('Consultando '+b+'…');
       rows=await exportaPorDias(b,dias,k=>exMsg(`Lendo ${b} · ${nf.format(k)} registros…`));
       nome=`${b}_${ini}_a_${fim}.csv`;
