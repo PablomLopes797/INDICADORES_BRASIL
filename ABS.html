@@ -487,6 +487,31 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 @keyframes seasonSway{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(5px)}}
 @media(max-width:700px){#seasonChrome .season-banner{top:45px;font-size:8px;letter-spacing:1px}#seasonChrome .season-corner{top:4px;font-size:24px}#seasonModeWrap{width:100%}}
 @media(prefers-reduced-motion:reduce){#seasonFx .season-particle{animation-duration:30s!important}#seasonChrome .season-corner{animation:none}#seasonFx .season-firework{animation-duration:12s!important}}
+
+/* ===== VISÃO BETA · construtor de análises somente leitura ===== */
+.beta-shell{display:grid;gap:12px;padding:12px 0 6px}
+.beta-banner{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;border:1px solid rgba(34,211,238,.28);border-radius:14px;background:linear-gradient(120deg,rgba(34,211,238,.09),rgba(99,102,241,.08),var(--panel2))}
+.beta-banner h3{margin:0 0 4px;font-size:14px;letter-spacing:.2px}.beta-banner p{margin:0;max-width:900px;color:var(--muted);font-size:11px;line-height:1.5}
+.beta-tag{padding:5px 9px;border:1px solid rgba(34,211,238,.36);border-radius:999px;color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.beta-panel{border:1px solid var(--line);border-radius:13px;background:var(--panel2);padding:12px;min-width:0}
+.beta-panel h3{margin:0 0 10px;font-size:10px;letter-spacing:1.1px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.beta-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+.beta-source{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:10px;min-width:0;display:grid;gap:8px}
+.beta-source-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.beta-source-head b{font-size:11px}.beta-source .field{min-width:0}.beta-source select,.beta-control select,.beta-source input{max-width:100%;background:var(--panel3);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:inherit;font-size:11px}
+.beta-join{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;padding:8px;border:1px dashed var(--line);border-radius:9px;background:var(--panel2)}
+.beta-join .field label,.beta-control label{font-size:8px;letter-spacing:.8px;color:var(--quiet);font-weight:800}.beta-join select{width:100%;min-width:0}
+.beta-col-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px;max-height:190px;overflow:auto;padding:6px;border:1px solid var(--line2);border-radius:8px;background:var(--panel3)}
+.beta-col{display:flex;align-items:center;gap:6px;padding:4px 5px;border-radius:5px;color:var(--text);font-size:10px;overflow-wrap:anywhere;cursor:pointer}.beta-col:hover{background:var(--panel2)}.beta-col input{accent-color:var(--cyan);margin:0}
+.beta-toolbar{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.beta-control{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1 1 150px}.beta-control select{width:100%}
+.beta-hint{color:var(--quiet);font-size:10px;line-height:1.5}.beta-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.beta-status{padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);background:var(--panel);font-size:10.5px}.beta-status.err{color:var(--red);border-color:rgba(248,113,113,.35)}.beta-status.ok{color:var(--green);border-color:rgba(52,211,153,.3)}
+.beta-slicers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}.beta-slicer{display:grid;gap:5px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.beta-slicer label{font-size:9px;font-weight:800;color:var(--muted);overflow-wrap:anywhere}.beta-slicer select{width:100%;min-height:92px;background:var(--panel3);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px;font:inherit;font-size:10px}
+.beta-timeline{display:grid;gap:8px;padding:10px;border:1px solid rgba(34,211,238,.24);border-radius:10px;background:linear-gradient(110deg,rgba(34,211,238,.045),var(--panel))}.beta-timeline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.beta-timeline-head b{font-size:10px;letter-spacing:1px;color:var(--cyan)}.beta-timeline-head select{background:var(--panel3);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:6px;font:inherit;font-size:10px}.beta-range{display:grid;grid-template-columns:1fr 1fr;gap:10px}.beta-range label{display:grid;gap:4px;color:var(--muted);font-size:9px}.beta-range input{width:100%;accent-color:var(--cyan)}.beta-range output{font-size:10px;color:var(--text);font-weight:800;font-variant-numeric:tabular-nums}.beta-time-empty{font-size:10px;color:var(--quiet)}
+.beta-pivot-wrap{overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:9px}.beta-pivot{border-collapse:separate;border-spacing:0;min-width:100%;font-size:10px}.beta-pivot th,.beta-pivot td{padding:7px 9px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}.beta-pivot th{position:sticky;top:0;z-index:2;background:var(--panel);color:var(--muted);font-size:9px}.beta-pivot th:first-child,.beta-pivot td:first-child{position:sticky;left:0;text-align:left;background:var(--panel);z-index:1}.beta-pivot th:first-child{z-index:3}.beta-pivot tr:hover td{background:var(--panel3)}.beta-pivot tr.beta-total td{font-weight:900;background:var(--chip)}
+.beta-results-tabs{display:flex;gap:7px;flex-wrap:wrap}.beta-results-tabs .on{border-color:var(--cyan);color:var(--text);background:var(--chip)}.beta-flat-wrap{overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:9px}.beta-flat{border-collapse:separate;border-spacing:0;width:100%;font-size:10px}.beta-flat th,.beta-flat td{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}.beta-flat th{position:sticky;top:0;background:var(--panel);z-index:1;color:var(--muted)}
+body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body.beta-mode #kpis,body.beta-mode .defs{display:none!important}
+@media(max-width:700px){.beta-sources{grid-template-columns:1fr}.beta-range{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -577,6 +602,7 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
       <button class="tab" data-view="pessoas" type="button">👤 PESSOAS</button>
       <button class="tab" data-view="gestores" type="button">👔 GESTORES</button>
       <button class="tab" data-view="motivos" type="button">📊 MOTIVOS</button>
+      <button class="tab" data-view="beta" type="button">🧪 BETA · PIVÔ</button>
     </nav>
 
     <div class="view" id="viewBody"></div>
@@ -674,7 +700,7 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
       <div class="jm-h"><div><h3 id="umTitle">USER · usuários</h3><small>Pesquisar, cadastrar, alterar ou excluir acessos em ABS_USER</small></div><button class="jm-x" id="umFecha" type="button" aria-label="Fechar">✕</button></div>
       <div class="jm-b">
         <div class="sbox"><span class="ico">⌕</span><input id="umBusca" type="search" placeholder="Pesquisar por matrícula ou nome…" autocomplete="off"></div>
-        <div class="tw" style="max-height:30vh"><table class="mx" id="umTable"><thead><tr><th>MATRÍCULA</th><th>NOME</th><th>NÍVEL</th><th>AÇÕES</th></tr></thead><tbody id="umRows"><tr><td colspan="4">Carregando usuários…</td></tr></tbody></table></div>
+        <div class="tw" style="max-height:30vh"><table class="mx" id="umTable"><thead><tr><th>MATRÍCULA</th><th>NOME</th><th>NÍVEL</th><th>ÚLTIMO ACESSO</th><th>AÇÕES</th></tr></thead><tbody id="umRows"><tr><td colspan="5">Carregando usuários…</td></tr></tbody></table></div>
         <div class="jm-row"><div><label>MATRÍCULA</label><input id="umMat" type="text" inputmode="numeric" autocomplete="off" placeholder="Somente números"></div><div><label>NOME</label><input id="umName" type="text" autocomplete="off"></div></div>
         <div class="jm-row"><div><label>NÍVEL</label><select id="umLevel"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div><label>SENHA <span id="umPassHint">(obrigatória ao cadastrar)</span></label><input id="umPass" type="password" autocomplete="new-password" placeholder="Deixe em branco para manter ao editar"></div></div>
         <div class="jm-msg" id="umMsg" hidden></div>
@@ -744,7 +770,8 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
       <div class="jm-b">
         <div><label>BASE / TIPO DE DADO</label><select id="exBase"><option value="ABS_GESTOR_COLAB">ABS_GESTOR_COLAB</option><option value="ABS_JUSTIFICATIVAS">ABS_JUSTIFICATIVAS</option><option value="ABS_SURICATO">ABS_SURICATO</option><option value="ABS_APURACAO_CALCULADA">APURAÇÃO DIÁRIA CALCULADA (XLSX · SEM BASE PRÓPRIA)</option></select></div>
         <div id="exDatas" class="jm-row"><div><label>DATA INICIAL</label><input id="exIni" type="date"></div><div><label>DATA FINAL</label><input id="exFim" type="date"></div></div>
-        <div class="scale-note">A apuração calculada gera uma linha por colaborador e dia, com status, idade, setor e gestor conforme os dados e regras do painel. O resultado é baixado em XLSX; nenhuma tabela nova é criada ou alterada.</div>
+        <div id="exApuracaoFiltros" hidden style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"><div class="field"><label for="exCargo">FILTRAR CARGO</label><input id="exCargo" type="search" list="exCargoOptions" placeholder="Todos os cargos"><datalist id="exCargoOptions"></datalist></div><div class="field"><label for="exGestor">FILTRAR GESTOR</label><input id="exGestor" type="search" list="exGestorOptions" placeholder="Todos os gestores"><datalist id="exGestorOptions"></datalist></div><div class="field"><label for="exTurno">FILTRAR TURNO</label><input id="exTurno" type="search" list="exTurnoOptions" placeholder="Todos os turnos"><datalist id="exTurnoOptions"></datalist></div></div>
+        <div class="scale-note">A apuração calculada gera uma linha por colaborador e dia. O XLSX inclui DDD, mês (MMM/AAAA), status e a explicação da APURAÇÃO aplicada pelas regras do painel. Cargo, gestor e turno são filtros opcionais; nenhuma tabela nova é criada ou alterada.</div>
         <div class="jm-msg" id="exMsg" hidden></div>
       </div>
       <div class="jm-f"><button class="btn" id="exCancel" type="button">Fechar</button><button class="btn btn-primary" id="exGo" type="button">OBTER DADOS</button></div>
@@ -824,11 +851,11 @@ const KEY_SB='sb_publishable_LUjptV9j-EiIuG2Bc7UrKg_can_vhn_';
 const JWT_SB='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJlYmhoYmltY2FwdGdyaW94eGN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyODE2MjksImV4cCI6MjA5OTg1NzYyOX0.WIhrT6A8LAh5BtV1pVz9xnONewehes155OhpgE1lXmI';
 const T={quadro:'ABS_QUADRO',just:'ABS_JUSTIFICATIVAS',suricato:'ABS_SURICATO',ferias:'ABS_FÉRIAS',bemcare:'ABS_BEM_CARE',feriado:'ABS_FERIADOS',gestor:'ABS_GESTOR_COLAB',turnover:'ABS_TURNOVER',escalaDias:'ABS_ESCALA_DIAS'};
 const MOTIVOS=['P','FE','AT','AF','FO','TR','F','FA'];
-const MOTIVO_NOME={F:'FALTA',AT:'ATESTADO',AF:'AFASTAMENTO',FA:'FALTA ABONADA',TR:'TREINAMENTO',FE:'FÉRIAS',FO:'FOLGA',P:'PRESENÇA',SC:'SEM ESCALA'};
+const MOTIVO_NOME={F:'FALTA',AT:'ATESTADO',AF:'AFASTAMENTO',FA:'FALTA ABONADA',TR:'TREINAMENTO',FE:'FÉRIAS',FO:'FOLGA',P:'PRESENÇA',SC:'SEM ESCALA',SU:'SUSPENSÃO'};
 const MOTIVO_COR={F:'#DC2626',AT:'#EA580C',AF:'#B91C1C',FA:'#F59E0B',TR:'#3B82F6',FE:'#06B6D4',FO:'#94A3B8',P:'#16A34A',SC:'#64748B',QUADRO:'#64748B'};
 const MOTIVO_COR_NOME={F:'Vermelho escuro',AT:'Laranja escuro',AF:'Vermelho intenso',FA:'Amarelo',TR:'Azul',FE:'Ciano',FO:'Cinza claro',P:'Verde',SC:'Cinza azulado',QUADRO:'Cinza azulado'};
-const MOTIVOS_JUST=['P','FA','AF','AT','FO','FE','TR'];
-const MOTIVO_NOME_JUST={P:'PRESENÇA',FA:'FALTA ABONADA',AF:'AFASTAMENTO',AT:'ATESTADO',FO:'FOLGA',FE:'FÉRIAS',TR:'TREINAMENTO'};
+const MOTIVOS_JUST=['P','FA','AF','AT','FO','FE','TR','SU'];
+const MOTIVO_NOME_JUST={P:'PRESENÇA',FA:'FALTA ABONADA',AF:'AFASTAMENTO',AT:'ATESTADO',FO:'FOLGA',FE:'FÉRIAS',TR:'TREINAMENTO',SU:'SUSPENSÃO'};
 const INICIO_TURNO={'4':8*60};
 const TURNO_4='4';
 const ATIVOS_PADRAO=new Set(['F','AT','AF']);
@@ -1373,8 +1400,221 @@ function statusDe(p,d){
   return{c:code,cls:state.ativos.has(code)?'abs':'jus',txt:(MOTIVO_NOME[code]||code)+(state.ativos.has(code)?' · contabilizado como ABS':' · não contabilizado como ABS')};
 }
 
+/* ---------- BETA · construtor de consultas, junções e tabela dinâmica ---------- */
+const BETA_TABLES=['ABS_QUADRO','ABS_SURICATO','ABS_BEM_CARE','ABS_FÉRIAS','ABS_GESTOR_COLAB','ABS_JUSTIFICATIVAS','ABS_TURNOVER','ABS_COLAB_ESCALA','ABS_ESCALA','ABS_ESCALA_DIAS','ABS_FERIADOS','ABS_QUADRO_ORC','ABS_SETORES','ABS_LOGS_BASES'];
+const BETA_SEED={
+ 'ABS_QUADRO':['id','CD','DTA','MATRICULA','NOME','CARGO','SETOR','TURNO','NASCIMENTO','DATA DE ADMISSÃO','PCD','SITUAÇÃO'],
+ 'ABS_SURICATO':['id','DTA','MATRICULA','MMYY'],
+ 'ABS_BEM_CARE':['MATRICULA','DTA_INICIO','DTA_FIM','MOTIVO','STATUS'],
+ 'ABS_FÉRIAS':['DTA','MATRICULA'],
+ 'ABS_GESTOR_COLAB':['COLABORADOR','GESTOR','NOME GESTOR','SETOR'],
+ 'ABS_JUSTIFICATIVAS':['id','DTA','MATRICULA GESTOR','MATRICULA COLABORADOR','MOTIVO','OBS'],
+ 'ABS_TURNOVER':['MATRICULA','DTA_DEMISSIONAL'],
+ 'ABS_COLAB_ESCALA':['DTA','MATRICULA','ESCALA'],
+ 'ABS_ESCALA':['id','TURNO','INICIO JORNADA','FIM JORNADA','ESCALA','DOM','SEG','TER','QUA','QUI','SEX','SAB'],
+ 'ABS_ESCALA_DIAS':['DTA','ESCALA','ESTADO','TURNO'],
+ 'ABS_FERIADOS':['id','DTA','FERIADO'],
+ 'ABS_QUADRO_ORC':['DTA_EXTRAIDA','CD','SETOR','CARGO','ORÇADO','ATIVOS','AFASTADOS','TOTAL','VAGAS LIVRES','STATUS'],
+ 'ABS_SETORES':['SETOR'],
+ 'ABS_LOGS_BASES':['DTA','BASE']
+};
+const BETA_DEFAULT_COLS={ABS_QUADRO:['DTA','MATRICULA','NOME','CARGO','TURNO','SETOR'],ABS_SURICATO:['DTA','MATRICULA'],ABS_BEM_CARE:['MATRICULA','DTA_INICIO','DTA_FIM','STATUS'],ABS_FÉRIAS:['DTA','MATRICULA'],ABS_GESTOR_COLAB:['COLABORADOR','GESTOR','NOME GESTOR','SETOR'],ABS_JUSTIFICATIVAS:['DTA','MATRICULA COLABORADOR','MOTIVO'],ABS_TURNOVER:['MATRICULA','DTA_DEMISSIONAL'],ABS_COLAB_ESCALA:['DTA','MATRICULA','ESCALA'],ABS_ESCALA:['TURNO','ESCALA'],ABS_ESCALA_DIAS:['DTA','TURNO','ESCALA','ESTADO'],ABS_FERIADOS:['DTA','FERIADO'],ABS_QUADRO_ORC:['DTA_EXTRAIDA','CD','SETOR','CARGO','TOTAL'],ABS_SETORES:['SETOR'],ABS_LOGS_BASES:['DTA','BASE']};
+const BETA_PROTECTED='5520967',BETA_PAGE=500,BETA_MAX_SOURCE=10000,BETA_MAX_JOINED=100000;
+const betaState={started:false,seq:0,sources:[],rows:[],allFields:[],slicerFields:[],slicerValues:Object.create(null),rowField:'',columnField:'',measureField:'',aggregation:'count',dateField:'',granularity:'day',timeFrom:'',timeTo:'',mode:'pivot',loading:false,status:'Escolha uma ou mais tabelas, selecione campos e execute a consulta.',error:false};
+function betaNewSource(table='ABS_QUADRO'){
+  const id='b'+(++betaState.seq),fields=(BETA_SEED[table]||[]).slice();
+  return{id,table,fields,columns:(BETA_DEFAULT_COLS[table]||fields.filter(x=>!['id'].includes(x)).slice(0,5)).filter(x=>fields.includes(x)),schemaLoading:false,schemaRequest:0,schemaError:'',joinFrom:'',leftKey:'',rightKey:'',joinType:'left'};
+}
+function betaResetData(message='A configuração mudou. Execute a consulta novamente para atualizar os resultados.'){
+  betaState.rows=[];betaState.allFields=[];betaState.slicerFields=[];betaState.slicerValues=Object.create(null);betaState.rowField='';betaState.columnField='';betaState.measureField='';betaState.dateField='';betaState.timeFrom='';betaState.timeTo='';betaState.status=message;betaState.error=false;
+}
+function betaEscSelect(field){return /^[A-Za-z_][A-Za-z0-9_]*$/.test(field)?field:'"'+String(field).replace(/"/g,'""')+'"'}
+function betaKey(srcId,field){return srcId+'::'+field}
+function betaParts(key){const i=String(key||'').indexOf('::');return i<0?['',String(key||'')]:[String(key).slice(0,i),String(key).slice(i+2)]}
+function betaSource(id){return betaState.sources.find(x=>x.id===id)}
+function betaLabel(key){const [id,field]=betaParts(key),src=betaSource(id);return `${src?.table||id} · ${field}`}
+function betaFieldOptions(){return betaState.sources.flatMap(src=>src.columns.map(f=>({key:betaKey(src.id,f),label:betaLabel(betaKey(src.id,f)),field:f,source:src})))}
+function betaLikelyDate(field){return /(^DTA|DATA|DATE|PERIODO|MES|MMYY)/i.test(String(field))}
+function betaLikelyKey(field){return /MATRICULA|COLABORADOR|GESTOR|(^ID$)/i.test(semAcento(field))}
+function betaLikelyJoin(left,right){const l=left.map(x=>[x,semAcento(x)]),r=right.map(x=>[x,semAcento(x)]),common=l.find(([x,n])=>r.some(([,m])=>m===n&&betaLikelyKey(x)));if(common)return[common[0],r.find(([,m])=>m===common[1])[0]];for(const [a,b] of [['MATRICULA','COLABORADOR'],['MATRICULA','MATRICULA COLABORADOR'],['COLABORADOR','MATRICULA COLABORADOR']]){const x=l.find(([,n])=>n===a),y=r.find(([,n])=>n===b);if(x&&y)return[x[0],y[0]]}return['','']}
+function betaInit(){if(betaState.started)return;betaState.started=true;betaState.sources=[betaNewSource()];for(const src of betaState.sources)betaLoadSchema(src.id)}
+async function betaLoadSchema(id){
+  const src=betaSource(id);if(!src)return;const request=++src.schemaRequest,table=src.table;src.schemaLoading=true;src.schemaError='';
+  if(state.vista==='beta')betaRender();
+  try{
+    if(!AUTH.ok)throw Error('Entre no painel para consultar as tabelas.');
+    const u=new URL(`${URL_SB}/rest/v1/${encodeURIComponent(table)}`);u.searchParams.set('select','*');
+    const pg=await pegaPagina(u,0,0,false,table);if(request!==src.schemaRequest||src.table!==table)return;const sample=pg.rows[0]||null,fields=sample?Object.keys(sample):[];
+    if(fields.length){
+      const old=src.columns.slice();src.fields=fields;
+      src.columns=old.filter(f=>fields.includes(f));
+      if(!src.columns.length)src.columns=(BETA_DEFAULT_COLS[src.table]||fields.filter(f=>f!=='id').slice(0,6)).filter(f=>fields.includes(f)).slice(0,8);
+    }else if(!src.fields.length)src.fields=(BETA_SEED[src.table]||[]).slice();
+    if(src.fields.length){
+      if(src!==betaState.sources[0]){const parent=betaSource(src.joinFrom);if(parent&&(!parent.fields.includes(src.leftKey)||!src.fields.includes(src.rightKey))){const pair=betaLikelyJoin(parent.fields,src.fields);src.leftKey=pair[0];src.rightKey=pair[1]}}
+      for(const child of betaState.sources.slice(1).filter(x=>x.joinFrom===src.id))if(!src.fields.includes(child.leftKey)||!child.fields.includes(child.rightKey)){const pair=betaLikelyJoin(src.fields,child.fields);child.leftKey=pair[0];child.rightKey=pair[1]}
+    }
+  }catch(e){if(request===src.schemaRequest&&src.table===table){src.schemaError=String(e.message||e);if(!src.fields.length)src.fields=(BETA_SEED[table]||[]).slice()}}
+  finally{if(request===src.schemaRequest&&src.table===table){src.schemaLoading=false;if(state.vista==='beta')betaRender()}}
+}
+function betaSourceCard(src,index){
+  const isBase=index===0,parents=betaState.sources.slice(0,index),parentOptions=parents.map(p=>`<option value="${esc(p.id)}" ${src.joinFrom===p.id?'selected':''}>${esc(p.table)}</option>`).join('');
+  const parent=betaSource(src.joinFrom)||parents[0],leftFields=parent?.fields||[],rightFields=src.fields||[];
+  const joinUI=isBase?'':`<div class="beta-join"><div class="field"><label>JUNTAR COM</label><select data-beta-join-from="${esc(src.id)}">${parentOptions}</select></div><div class="field"><label>CAMPO DA TABELA PAI</label><select data-beta-left="${esc(src.id)}"><option value="">Selecione…</option>${leftFields.map(f=>`<option value="${esc(f)}" ${src.leftKey===f?'selected':''}>${esc(f)}</option>`).join('')}</select></div><div class="field"><label>CAMPO DESTA TABELA</label><select data-beta-right="${esc(src.id)}"><option value="">Selecione…</option>${rightFields.map(f=>`<option value="${esc(f)}" ${src.rightKey===f?'selected':''}>${esc(f)}</option>`).join('')}</select></div><div class="field"><label>TIPO DE JUNÇÃO</label><select data-beta-jointype="${esc(src.id)}"><option value="left" ${src.joinType==='left'?'selected':''}>LEFT · mantém todos da base</option><option value="inner" ${src.joinType==='inner'?'selected':''}>INNER · somente correspondências</option></select></div></div>`;
+  const fieldList=src.fields.length?src.fields.map(f=>`<label class="beta-col"><input type="checkbox" data-beta-column="${esc(src.id)}" value="${esc(f)}" ${src.columns.includes(f)?'checked':''}><span>${esc(f)}</span></label>`).join(''):'<span class="beta-hint">Selecione uma tabela para descobrir os campos.</span>';
+  const remove=index?`<button class="btn sm" type="button" data-beta-action="remove" data-beta-source="${esc(src.id)}">Remover tabela</button>`:'<span class="beta-tag">TABELA BASE</span>';
+  return `<article class="beta-source"><div class="beta-source-head"><b>${isBase?'Fonte principal':'Fonte relacionada '+index}</b>${remove}</div><div class="field"><label>TABELA</label><select data-beta-table="${esc(src.id)}">${BETA_TABLES.map(t=>`<option value="${esc(t)}" ${src.table===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>${joinUI}<div class="beta-hint">Colunas disponíveis ${src.schemaLoading?'<span class="jm-loading"></span>':'·'} ${src.schemaError?'· esquema indisponível; exibindo campos conhecidos: '+esc(src.schemaError):''}</div><div class="beta-col-list">${fieldList}</div></article>`
+}
+function betaRender(){
+  if(state.vista!=='beta')return;betaInit();
+  $('#viewTitle').textContent='BETA · Análise dinâmica';$('#viewSub').textContent='Monte consultas somente leitura no Supabase: selecione tabelas, colunas, junções, segmentações e uma linha do tempo.';
+  const opts=betaFieldOptions(),fieldOptions=opts.map(x=>`<option value="${esc(x.key)}">${esc(x.label)}</option>`).join('');
+  const rowOptions=`<option value="" ${!betaState.rowField?'selected':''}>(sem agrupamento)</option>`+opts.map(x=>`<option value="${esc(x.key)}" ${betaState.rowField===x.key?'selected':''}>${esc(x.label)}</option>`).join('');
+  const columnOptions=`<option value="" ${!betaState.columnField?'selected':''}>(sem colunas)</option>`+opts.map(x=>`<option value="${esc(x.key)}" ${betaState.columnField===x.key?'selected':''}>${esc(x.label)}</option>`).join('');
+  const measureOptions=`<option value="" ${!betaState.measureField?'selected':''}>Contagem de registros</option>`+opts.map(x=>`<option value="${esc(x.key)}" ${betaState.measureField===x.key?'selected':''}>${esc(x.label)}</option>`).join('');
+  const dateOptions=opts.filter(x=>betaLikelyDate(x.field)).map(x=>`<option value="${esc(x.key)}" ${betaState.dateField===x.key?'selected':''}>${esc(x.label)}</option>`).join('');
+  const slicerPick=opts.map(x=>`<label class="beta-col"><input type="checkbox" data-beta-slicer-field="${esc(x.key)}" ${betaState.slicerFields.includes(x.key)?'checked':''}><span>${esc(x.label)}</span></label>`).join('');
+  const slicers=betaState.slicerFields.map(key=>{
+    const values=[...new Set(betaState.rows.map(r=>String(r[key]??'')).filter(v=>v!==''))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+    const shown=values.slice(0,400),selected=betaState.slicerValues[key]||new Set();
+    return `<div class="beta-slicer"><label>${esc(betaLabel(key))} · ${nf.format(values.length)} valor(es)${values.length>400?' · exibindo 400':''}</label><select multiple size="5" data-beta-slicer="${esc(key)}">${shown.map(v=>`<option value="${esc(v)}" ${selected.size===0||selected.has(v)?'selected':''}>${esc(v||'(em branco)')}</option>`).join('')}</select><small class="beta-hint">Ctrl/Cmd + clique para selecionar vários; limpar a seleção remove o filtro.</small></div>`
+  }).join('');
+  const sourceCards=betaState.sources.map(betaSourceCard).join('');
+  const timeline=betaTimelineUI();
+  $('#viewBody').innerHTML=`<div class="beta-shell">
+   <div class="beta-banner"><div><h3>Construtor visual · Tabela Dinâmica BETA</h3><p>Escolha tabelas e campos do banco, defina como relacionar as fontes e monte uma matriz com filtros. Os dados são lidos do Supabase; a junção e as agregações são feitas nesta sessão, sem gravar ou alterar tabelas.</p></div><span class="beta-tag">READ-ONLY · ATÉ 10.000 LINHAS/FONTE</span></div>
+   <section class="beta-panel"><h3>1 · FONTES E JUNÇÕES <span class="beta-hint">Até 3 tabelas · selecione a chave de cada relacionamento</span></h3><div class="beta-sources">${sourceCards}</div><div class="beta-actions" style="padding-top:9px"><button class="btn" type="button" data-beta-action="add" ${betaState.sources.length>=3?'disabled':''}>＋ Adicionar tabela relacionada</button><button class="btn btn-primary" type="button" data-beta-action="run" ${betaState.loading?'disabled':''}>${betaState.loading?'<span class="jm-loading"></span>Consultando…':'▶ Consultar e montar junção'}</button><span class="beta-hint">Somente colunas marcadas e chaves de junção são solicitadas ao banco.</span></div></section>
+   <section class="beta-panel"><h3>2 · CAMPOS DA MATRIZ E SEGMENTAÇÕES</h3><div class="beta-toolbar"><div class="beta-control"><label>LINHAS</label><select data-beta-setting="row">${rowOptions}</select></div><div class="beta-control"><label>COLUNAS</label><select data-beta-setting="column">${columnOptions}</select></div><div class="beta-control"><label>VALORES</label><select data-beta-setting="measure">${measureOptions}</select></div><div class="beta-control"><label>AGREGAÇÃO</label><select data-beta-setting="aggregation"><option value="count" ${betaState.aggregation==='count'?'selected':''}>Contagem</option><option value="sum" ${betaState.aggregation==='sum'?'selected':''}>Soma</option><option value="avg" ${betaState.aggregation==='avg'?'selected':''}>Média</option><option value="min" ${betaState.aggregation==='min'?'selected':''}>Mínimo</option><option value="max" ${betaState.aggregation==='max'?'selected':''}>Máximo</option></select></div></div><div class="beta-hint" style="padding:8px 0 5px">Marque campos para transformá-los em segmentações interativas:</div><div class="beta-col-list">${slicerPick||'<span class="beta-hint">Marque colunas nas fontes e execute a consulta.</span>'}</div></section>
+   <section class="beta-panel"><h3>3 · LINHA DO TEMPO</h3><div class="beta-toolbar"><div class="beta-control"><label>CAMPO DE DATA</label><select data-beta-setting="date"><option value="">Sem linha do tempo</option>${dateOptions}</select></div>${timeline}</div></section>
+   <section class="beta-panel"><h3>4 · SEGMENTAÇÕES DE DADOS</h3><div class="beta-slicers">${slicers||'<span class="beta-hint">Escolha campos de segmentação na etapa 2 e consulte os dados.</span>'}</div></section>
+   <div id="betaStatus" class="beta-status ${betaState.error?'err':betaState.rows.length?'ok':''}">${esc(betaState.status)}</div>
+   <section class="beta-panel"><h3>5 · RESULTADO <div class="beta-results-tabs"><button type="button" class="btn sm ${betaState.mode==='pivot'?'on':''}" data-beta-action="mode" data-mode="pivot">Matriz dinâmica</button><button type="button" class="btn sm ${betaState.mode==='rows'?'on':''}" data-beta-action="mode" data-mode="rows">Registros</button><button type="button" class="btn sm" data-beta-action="xlsx" ${!betaState.rows.length?'disabled':''}>Baixar XLSX filtrado</button></div></h3><div id="betaResult"></div></section>
+  </div>`;
+  betaRenderResults();
+}
+function betaDateIso(value){const s=String(value??'').trim();const ym=s.match(/^(\d{4})-(\d{1,2})$/);if(ym&&+ym[2]>=1&&+ym[2]<=12)return `${ym[1]}-${pad2(+ym[2])}-01`;const d=diaLocal(s);return d||''}
+function betaTimeKey(iso,gran=betaState.granularity){return gran==='year'?iso.slice(0,4):gran==='month'?iso.slice(0,7):iso}
+function betaTimelineKeys(){if(!betaState.dateField)return[];return[...new Set(betaState.rows.map(r=>betaDateIso(r[betaState.dateField])).filter(Boolean).map(d=>betaTimeKey(d)))].sort()}
+function betaTimelineUI(){
+  if(!betaState.dateField||!betaState.rows.length)return '<div class="beta-time-empty">Escolha uma coluna de data e execute a consulta para ativar a faixa temporal.</div>';
+  const keys=betaTimelineKeys();if(!keys.length)return '<div class="beta-time-empty">Não há datas interpretáveis neste campo; selecione outro campo.</div>';
+  let a=betaState.timeFrom?keys.indexOf(betaState.timeFrom):0,b=betaState.timeTo?keys.indexOf(betaState.timeTo):keys.length-1;if(a<0)a=0;if(b<0)b=keys.length-1;if(a>b)a=b;
+  const max=Math.max(0,keys.length-1),disable=keys.length<2?'disabled':'';
+  return `<div class="beta-timeline"><div class="beta-timeline-head"><b>LINHA DO TEMPO · ${nf.format(keys.length)} ${betaState.granularity==='day'?'dias':betaState.granularity==='month'?'meses':'anos'}</b><select data-beta-setting="granularity"><option value="day" ${betaState.granularity==='day'?'selected':''}>Dias</option><option value="month" ${betaState.granularity==='month'?'selected':''}>Meses</option><option value="year" ${betaState.granularity==='year'?'selected':''}>Anos</option></select></div><div class="beta-range"><label>DE <output id="betaTimeFromLabel">${esc(keys[a])}</output><input type="range" min="0" max="${max}" value="${a}" data-beta-time="from" ${disable}></label><label>ATÉ <output id="betaTimeToLabel">${esc(keys[b])}</output><input type="range" min="0" max="${max}" value="${b}" data-beta-time="to" ${disable}></label></div></div>`
+}
+function betaPrivateRow(row){return Object.entries(row||{}).some(([k,v])=>/MATRICULA|COLABORADOR|GESTOR/i.test(semAcento(k))&&normMat(v)===BETA_PROTECTED)}
+function betaJoinValue(v,field){if(v==null||String(v).trim()==='')return'';if(betaLikelyKey(field))return normMat(v);return semAcento(v)}
+async function betaFetchSource(src){
+  const required=[...src.columns];
+  if(src!==betaState.sources[0]){const p=betaSource(src.joinFrom);if(!p||!src.leftKey||!src.rightKey)throw Error(`Defina as duas chaves da junção para ${src.table}.`);required.push(src.rightKey)}
+  for(const child of betaState.sources.slice(1).filter(x=>x.joinFrom===src.id))if(child.leftKey)required.push(child.leftKey);
+  const fields=[...new Set(required)].filter(f=>src.fields.includes(f));if(!fields.length)throw Error(`Marque ao menos uma coluna em ${src.table}.`);
+  const u=new URL(`${URL_SB}/rest/v1/${encodeURIComponent(src.table)}`);u.searchParams.set('select',fields.map(betaEscSelect).join(','));
+  const order=src.fields.includes('id')?'id':fields[0];if(order)u.searchParams.set('order',betaEscSelect(order)+'.asc');
+  const rows=[];let total=null,offset=0;
+  while(offset<BETA_MAX_SOURCE){
+    const pg=await pegaPagina(u,offset,offset+BETA_PAGE-1,offset===0,src.table);if(offset===0)total=pg.total;
+    if(!pg.rows.length)break;rows.push(...pg.rows.filter(r=>!betaPrivateRow(r)));offset+=pg.rows.length;
+    if(total!=null&&offset>=total)break;
+  }
+  Object.defineProperty(rows,'_total',{value:total});Object.defineProperty(rows,'_truncated',{value:total!=null&&total>BETA_MAX_SOURCE});return rows;
+}
+function betaExecuteJoin(data){
+  const base=betaState.sources[0];let joined=data.get(base.id).map(r=>({[base.id]:r}));
+  for(const src of betaState.sources.slice(1)){
+    const from=betaSource(src.joinFrom);if(!from||!src.leftKey||!src.rightKey)throw Error(`Configure a junção para ${src.table}.`);
+    const index=new Map();for(const r of data.get(src.id)){const k=betaJoinValue(r[src.rightKey],src.rightKey);if(!k)continue;if(!index.has(k))index.set(k,[]);index.get(k).push(r)}
+    const next=[];for(const current of joined){const parent=current[from.id],k=parent?betaJoinValue(parent[src.leftKey],src.leftKey):'',matches=k?(index.get(k)||[]):[];
+      if(matches.length){for(const match of matches){next.push({...current,[src.id]:match});if(next.length>BETA_MAX_JOINED)throw Error('A junção gerou mais de 100.000 linhas. Restrinja as fontes/chaves antes de executar.')}}
+      else if(src.joinType==='left')next.push({...current,[src.id]:null});
+    }joined=next;
+  }
+  const fields=betaFieldOptions();return joined.filter(r=>!Object.values(r).some(betaPrivateRow)).map(j=>Object.fromEntries(fields.map(f=>[f.key,j[f.source.id]?.[f.field]??null])));
+}
+async function betaRun(){
+  if(betaState.loading)return;if(!AUTH.ok)throw Error('Entre no painel antes de consultar.');
+  if(!betaState.sources[0]?.columns.length)throw Error('Marque pelo menos uma coluna na tabela base.');
+  betaState.loading=true;betaState.status='Lendo as fontes permitidas do Supabase…';betaState.error=false;betaRender();
+  try{
+    const data=new Map();for(const src of betaState.sources)if(src.schemaLoading)throw Error(`Aguarde a descoberta dos campos em ${src.table}.`);
+    const batches=await Promise.all(betaState.sources.map(async src=>[src.id,await betaFetchSource(src)]));for(const [id,rows]of batches)data.set(id,rows);
+    const joined=betaExecuteJoin(data);betaState.rows=joined;betaState.allFields=betaFieldOptions().map(x=>x.key);
+    if(!betaState.allFields.includes(betaState.rowField))betaState.rowField=betaState.allFields.find(k=>/SETOR|NOME|MATRICULA/i.test(betaParts(k)[1]))||betaState.allFields[0]||'';
+    betaState.status=`Consulta concluída · ${nf.format(joined.length)} linha(s) após junção · fonte(s): ${betaState.sources.map(x=>x.table).join(' + ')}${batches.some(([,r])=>r._truncated)?' · atenção: uma fonte atingiu o limite de 10.000 linhas':''}.`;
+    betaState.error=false;betaState.timeFrom='';betaState.timeTo='';betaState.slicerValues=Object.create(null);
+  }catch(e){betaState.rows=[];betaState.status=String(e.message||e);betaState.error=true}
+  finally{betaState.loading=false;betaRender()}
+}
+function betaFilteredRows(){
+  let rows=betaState.rows;
+  for(const key of betaState.slicerFields){const set=betaState.slicerValues[key];if(set&&set.size)rows=rows.filter(r=>set.has(String(r[key]??'')))}
+  if(betaState.dateField&&(betaState.timeFrom||betaState.timeTo))rows=rows.filter(r=>{const iso=betaDateIso(r[betaState.dateField]);if(!iso)return false;const k=betaTimeKey(iso);return(!betaState.timeFrom||k>=betaState.timeFrom)&&(!betaState.timeTo||k<=betaState.timeTo)});
+  return rows;
+}
+function betaNumber(v){if(typeof v==='number'&&Number.isFinite(v))return v;const s=String(v??'').trim().replace(/\s/g,'');if(!s)return null;let n;if(/^[-+]?\d{1,3}(\.\d{3})*(,\d+)?$/.test(s))n=Number(s.replace(/\./g,'').replace(',','.'));else n=Number(s.replace(',','.'));return Number.isFinite(n)?n:null}
+function betaAggregateCell(items){const vals=items.map(x=>betaState.measureField?betaNumber(x[betaState.measureField]):1).filter(x=>x!=null);if(betaState.aggregation==='count')return betaState.measureField?items.filter(x=>x[betaState.measureField]!=null&&String(x[betaState.measureField]).trim()!=='').length:items.length;if(!vals.length)return 0;if(betaState.aggregation==='sum')return vals.reduce((a,b)=>a+b,0);if(betaState.aggregation==='avg')return vals.reduce((a,b)=>a+b,0)/vals.length;if(betaState.aggregation==='min')return vals.reduce((a,b)=>Math.min(a,b),Infinity);if(betaState.aggregation==='max')return vals.reduce((a,b)=>Math.max(a,b),-Infinity);return items.length}
+function betaFormatNum(v){return new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(v)}
+function betaPivotHtml(rows){
+  if(!rows.length)return '<div class="empty">Nenhum registro corresponde às segmentações e à linha do tempo.</div>';
+  const rk=betaState.rowField,ck=betaState.columnField;
+  const groups=new Map();for(const r of rows){const a=rk?String(r[rk]??'(em branco)'):'Total geral',b=ck?String(r[ck]??'(em branco)'):'Total';const k=JSON.stringify([a,b]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+  const rkeys=[...new Set([...groups.keys()].map(k=>JSON.parse(k)[0]))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));const ckeys=ck?[...new Set([...groups.keys()].map(k=>JSON.parse(k)[1]))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})):['Total'];
+  const byKey=new Map([...groups].map(([k,v])=>[k,v]));const totalVal=betaAggregateCell(rows);
+  const head=`<tr><th>${esc(rk?betaLabel(rk):'')}</th>${ckeys.map(c=>`<th>${esc(c)}</th>`).join('')}<th>Total geral</th></tr>`;
+  const body=rkeys.map(r=>{const cells=ckeys.map(c=>{const a=byKey.get(JSON.stringify([r,c]));return`<td>${a?betaFormatNum(betaAggregateCell(a)):'—'}</td>`}).join('');const all=rows.filter(x=>(rk?String(x[rk]??'(em branco)'):'Total geral')===r);return`<tr><td>${esc(r)}</td>${cells}<td><b>${betaFormatNum(betaAggregateCell(all))}</b></td></tr>`}).join('');
+  const foot=`<tr class="beta-total"><td>Total geral</td>${ckeys.map(c=>{const a=rows.filter(x=>String(x[ck]??'(em branco)')===c);return`<td>${betaFormatNum(betaAggregateCell(a))}</td>`}).join('')}<td>${betaFormatNum(totalVal)}</td></tr>`;
+  return `<div class="beta-pivot-wrap"><table class="beta-pivot"><thead>${head}</thead><tbody>${body}${foot}</tbody></table></div>`
+}
+function betaRowsHtml(rows){
+  if(!rows.length)return '<div class="empty">Nenhum registro corresponde às segmentações e à linha do tempo.</div>';
+  const fields=betaFieldOptions(),shown=rows.slice(0,1000);
+  return `<div class="beta-hint" style="padding:5px 2px">Exibindo ${nf.format(shown.length)} de ${nf.format(rows.length)} registros filtrados.</div><div class="beta-flat-wrap"><table class="beta-flat"><thead><tr>${fields.map(f=>`<th>${esc(f.label)}</th>`).join('')}</tr></thead><tbody>${shown.map(r=>`<tr>${fields.map(f=>`<td>${esc(r[f.key]==null?'':String(r[f.key]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+}
+function betaRenderResults(){
+  const host=$('#betaResult');if(!host)return;const rows=betaFilteredRows();
+  if(!betaState.rows.length){host.innerHTML=`<div class="empty">${esc(betaState.status||'Configure as fontes e clique em Consultar.')}</div>`;return}
+  host.innerHTML=`<div class="beta-hint" style="padding:0 0 8px">${nf.format(rows.length)} registro(s) filtrado(s) · ${betaState.aggregation==='count'?'contagem de registros':betaState.aggregation+' · '+(betaState.measureField?betaLabel(betaState.measureField):'valores')}</div>${betaState.mode==='pivot'?betaPivotHtml(rows):betaRowsHtml(rows)}`;
+}
+function betaExportXlsx(){
+  if(!window.XLSX)throw Error('A biblioteca XLSX não está disponível.');const rows=betaFilteredRows(),fields=betaFieldOptions();if(!rows.length)throw Error('Não há registros filtrados para exportar.');
+  const grid=[fields.map(f=>f.label),...rows.map(r=>fields.map(f=>r[f.key]??''))],ws=XLSX.utils.aoa_to_sheet(grid);ws['!cols']=fields.map(f=>({wch:Math.min(36,Math.max(12,f.label.length+2))}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Registros');
+  if(betaState.mode==='pivot'){const pivot=betaPivotHtml(rows);const doc=new DOMParser().parseFromString(pivot,'text/html'),table=doc.querySelector('table');if(table){const grid2=[...table.rows].map(tr=>[...tr.cells].map(td=>td.textContent.trim()));XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(grid2),'Matriz')}}
+  XLSX.writeFile(wb,`BETA_${new Date().toISOString().slice(0,10)}.xlsx`,{compression:true});
+}
+function betaRangeInput(which,index){const keys=betaTimelineKeys();if(!keys.length)return;let a=betaState.timeFrom?keys.indexOf(betaState.timeFrom):0,b=betaState.timeTo?keys.indexOf(betaState.timeTo):keys.length-1;if(a<0)a=0;if(b<0)b=keys.length-1;let n=Math.max(0,Math.min(keys.length-1,index));if(which==='from'){n=Math.min(n,b);betaState.timeFrom=keys[n]}else{n=Math.max(n,a);betaState.timeTo=keys[n]}
+  const al=$('#betaTimeFromLabel'),bl=$('#betaTimeToLabel'),ins=$$('#viewBody input[data-beta-time]');if(al)al.textContent=betaState.timeFrom||keys[0];if(bl)bl.textContent=betaState.timeTo||keys[keys.length-1];if(ins[0])ins[0].value=String(betaState.timeFrom?keys.indexOf(betaState.timeFrom):0);if(ins[1])ins[1].value=String(betaState.timeTo?keys.indexOf(betaState.timeTo):keys.length-1);betaRenderResults();
+}
+function betaBindEvents(){
+  const host=$('#viewBody');if(host.dataset.betaBound)return;host.dataset.betaBound='1';
+  host.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-beta-action]');if(!b)return;const action=b.dataset.betaAction;
+    try{
+      if(action==='add'){if(betaState.sources.length>=3)return;const src=betaNewSource('ABS_GESTOR_COLAB');src.joinFrom=betaState.sources[0].id;betaState.sources.push(src);const pair=betaLikelyJoin(betaState.sources[0].fields,src.fields);src.leftKey=pair[0];src.rightKey=pair[1];betaResetData();betaRender();betaLoadSchema(src.id);return}
+      if(action==='remove'){if(betaState.sources.length<=1)return;const id=b.dataset.betaSource,removed=betaSource(id);if(removed)removed.schemaRequest++;betaState.sources=betaState.sources.filter(x=>x.id!==id);for(const src of betaState.sources.slice(1)){if(!betaSource(src.joinFrom)){src.joinFrom=betaState.sources[0].id;const pair=betaLikelyJoin(betaState.sources[0].fields,src.fields);src.leftKey=pair[0];src.rightKey=pair[1]}}betaResetData();betaRender();return}
+      if(action==='run'){await betaRun();return}
+      if(action==='mode'){betaState.mode=b.dataset.mode;betaRender();return}
+      if(action==='xlsx'){betaExportXlsx();return}
+    }catch(err){betaState.status=String(err.message||err);betaState.error=true;betaRender()}
+  });
+  host.addEventListener('change',async e=>{
+    const el=e.target;
+    if(el.matches('[data-beta-table]')){const src=betaSource(el.dataset.betaTable);if(!src)return;src.table=el.value;src.fields=(BETA_SEED[src.table]||[]).slice();src.columns=(BETA_DEFAULT_COLS[src.table]||src.fields.filter(x=>x!=='id').slice(0,5)).filter(x=>src.fields.includes(x));src.schemaError='';if(src!==betaState.sources[0]){const parent=betaSource(src.joinFrom)||betaState.sources[0];src.leftKey='';src.rightKey='';const pair=betaLikelyJoin(parent.fields,src.fields);src.leftKey=pair[0];src.rightKey=pair[1]}betaResetData();betaRender();betaLoadSchema(src.id);return}
+    if(el.matches('[data-beta-column]')){const src=betaSource(el.dataset.betaColumn);if(!src)return;src.columns=Array.from(host.querySelectorAll(`[data-beta-column="${CSS.escape(src.id)}"]:checked`)).map(x=>x.value);betaResetData();betaRender();return}
+    if(el.matches('[data-beta-join-from]')){const src=betaSource(el.dataset.betaJoinFrom);if(!src)return;src.joinFrom=el.value;src.leftKey='';src.rightKey='';const pair=betaLikelyJoin(betaSource(src.joinFrom)?.fields||[],src.fields);src.leftKey=pair[0];src.rightKey=pair[1];betaResetData();betaRender();return}
+    if(el.matches('[data-beta-left],[data-beta-right],[data-beta-jointype]')){const id=el.dataset.betaLeft||el.dataset.betaRight||el.dataset.betaJointype,src=betaSource(id);if(!src)return;if(el.hasAttribute('data-beta-left'))src.leftKey=el.value;else if(el.hasAttribute('data-beta-right'))src.rightKey=el.value;else src.joinType=el.value;betaResetData();betaRender();return}
+    if(el.matches('[data-beta-slicer-field]')){const key=el.value;if(el.checked){if(!betaState.slicerFields.includes(key))betaState.slicerFields.push(key)}else{betaState.slicerFields=betaState.slicerFields.filter(x=>x!==key);delete betaState.slicerValues[key]}betaRender();return}
+    if(el.matches('[data-beta-slicer]')){const key=el.dataset.betaSlicer,selected=new Set([...el.selectedOptions].map(o=>o.value));betaState.slicerValues[key]=selected;betaRenderResults();return}
+    if(el.matches('[data-beta-setting]')){const setting=el.dataset.betaSetting;if(setting==='row')betaState.rowField=el.value;else if(setting==='column')betaState.columnField=el.value;else if(setting==='measure')betaState.measureField=el.value;else if(setting==='aggregation')betaState.aggregation=el.value;else if(setting==='date'){betaState.dateField=el.value;betaState.timeFrom='';betaState.timeTo=''}else if(setting==='granularity'){betaState.granularity=el.value;betaState.timeFrom='';betaState.timeTo=''}betaRender();return}
+  });
+  host.addEventListener('input',e=>{const el=e.target.closest('[data-beta-time]');if(el)betaRangeInput(el.dataset.betaTime,+el.value)});
+}
+
 /* ---------- render base ---------- */
 function render(){
+  const isBeta=state.vista==='beta';document.body.classList.toggle('beta-mode',isBeta);
+  $('#monthForm').hidden=isBeta;document.querySelector('.toolbar').hidden=isBeta;$('#filtersOn').hidden=isBeta;$('#kpis').hidden=isBeta;document.querySelector('.defs').hidden=isBeta;
+  if(isBeta){$('#peopleTools').hidden=true;$('#tableWrap').hidden=true;$('#moreWrap').hidden=true;$('#thead').innerHTML='';$('#tbody').innerHTML='';$('#kpis').innerHTML='';$('#filtersOn').innerHTML='';$('#monthLabel').textContent='SUPABASE · SOMENTE LEITURA';betaBindEvents();betaRender();return}
   const ds=todosDias(),a=agregar(ds);
   $('#monthLabel').textContent=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(new Date(Date.UTC(state.ano,state.mes-1,1,12))).toUpperCase();
   renderKpis(a);renderFiltrosOn();
@@ -2514,15 +2754,22 @@ async function iniciaVideoLogin(){
   catch(e){v.addEventListener('canplaythrough',mostrar,{once:true});v.src=VIDEO_LOGIN;v.load()}
 }
 /* gestão de usuários (somente 5520967) */
-let usuariosAbs=[],usuarioEditando='';
+let usuariosAbs=[],usuarioEditando='',acessosUsuarios=new Map(),erroLogsUsuarios='';
 const umMsg=(t,c)=>{const m=$('#umMsg');m.className='jm-msg '+c;m.textContent=t;m.hidden=false};
 function resetUserForm(){usuarioEditando='';$('#umMat').disabled=false;$('#umMat').value='';$('#umName').value='';$('#umLevel').value='2';$('#umPass').value='';$('#umPassHint').textContent='(obrigatória ao cadastrar)';$('#umSalva').textContent='Cadastrar usuário';$('#umMsg').hidden=true}
+function normalizaAcessoUsuario(valor){const dia=diaLocal(valor);if(!dia)return null;const texto=norm(valor),temHora=/(?:^|[T ])\d{1,2}:\d{2}/.test(texto),hora=temHora?(horaLocal(valor)||'00:00'):'';return{chave:`${dia} ${hora||'00:00'}`,label:`${dia.split('-').reverse().join('/')}${hora?' '+hora:' (sem horário)'}`}}
 async function carregaUsuarios(){
-  const body=$('#umRows');body.innerHTML='<tr><td colspan="4">Carregando usuários…</td></tr>';
-  try{const u=new URL(`${URL_SB}/rest/v1/ABS_USER`);u.searchParams.set('select','USER,NAME,LEVEL');u.searchParams.set('order','USER.asc');u.searchParams.set('limit','1000');const r=await fetch(u,{headers:headers(),cache:'no-store'});if(!r.ok)throw Error(await detalhe(r));usuariosAbs=await r.json();renderUsuarios()}
-  catch(e){usuariosAbs=[];body.innerHTML=`<tr><td colspan="4">Falha ao consultar usuários: ${esc(e.message||e)}</td></tr>`}
+  const body=$('#umRows');body.innerHTML='<tr><td colspan="5">Carregando usuários…</td></tr>';erroLogsUsuarios='';acessosUsuarios=new Map();
+  try{
+    const u=new URL(`${URL_SB}/rest/v1/ABS_USER`);u.searchParams.set('select','USER,NAME,LEVEL');u.searchParams.set('order','USER.asc');u.searchParams.set('limit','1000');
+    const[r,logs]=await Promise.all([fetch(u,{headers:headers(),cache:'no-store'}),pega('ABS_LOGS_USER','USER,DTA',{},'USER.asc,DTA.asc',1000).catch(e=>{erroLogsUsuarios=String(e.message||e);return[]})]);
+    if(!r.ok)throw Error(await detalhe(r));usuariosAbs=await r.json();
+    for(const row of logs){const mat=normMat(row.USER),acesso=normalizaAcessoUsuario(row.DTA);if(!mat||!acesso)continue;const atual=acessosUsuarios.get(mat);if(!atual||acesso.chave>atual.chave)acessosUsuarios.set(mat,acesso)}
+    renderUsuarios();if(erroLogsUsuarios)umMsg('Falha ao consultar ABS_LOGS_USER; confira a permissão de leitura: '+erroLogsUsuarios,'err');
+  }
+  catch(e){usuariosAbs=[];body.innerHTML=`<tr><td colspan="5">Falha ao consultar usuários: ${esc(e.message||e)}</td></tr>`}
 }
-function renderUsuarios(){const q=semAcento($('#umBusca').value),l=usuariosAbs.filter(u=>!q||semAcento(u.USER).includes(q)||semAcento(u.NAME).includes(q));$('#umRows').innerHTML=l.map(u=>`<tr><td>${esc(u.USER)}</td><td>${esc(u.NAME||'—')}</td><td>${esc(u.LEVEL??'—')}</td><td><button class="btn sm" type="button" data-user-edit="${esc(u.USER)}">Alterar</button> <button class="btn sm" type="button" data-user-del="${esc(u.USER)}">Apagar</button></td></tr>`).join('')||'<tr><td colspan="4">Nenhum usuário encontrado.</td></tr>'}
+function renderUsuarios(){const q=semAcento($('#umBusca').value),l=usuariosAbs.filter(u=>!q||semAcento(u.USER).includes(q)||semAcento(u.NAME).includes(q));$('#umRows').innerHTML=l.map(u=>{const acesso=acessosUsuarios.get(normMat(u.USER));return`<tr><td>${esc(u.USER)}</td><td>${esc(u.NAME||'—')}</td><td>${esc(u.LEVEL??'—')}</td><td>${acesso?esc(acesso.label):erroLogsUsuarios?'Indisponível':'—'}</td><td><button class="btn sm" type="button" data-user-edit="${esc(u.USER)}">Alterar</button> <button class="btn sm" type="button" data-user-del="${esc(u.USER)}">Apagar</button></td></tr>`}).join('')||'<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>'}
 async function abreUserManager(){if(AUTH.user!==ADMIN_USER)return;resetUserForm();$('#umBusca').value='';$('#um').hidden=false;await carregaUsuarios()}
 $('#usrBtn').onclick=abreUserManager;const fechaUm=()=>{$('#um').hidden=true};$('#umFecha').onclick=fechaUm;$('#umCancel').onclick=fechaUm;$('#umNovo').onclick=resetUserForm;$('#umBusca').oninput=renderUsuarios;
 $('#umRows').addEventListener('click',async e=>{
@@ -2614,7 +2861,15 @@ $('#absentistaBtn').onclick=absentistaAbrir;$('#absentistaFecha').onclick=$('#ab
 const EX_CALCULADO='ABS_APURACAO_CALCULADA';
 const EXP_DT={ABS_GESTOR_COLAB:false,ABS_JUSTIFICATIVAS:true,ABS_SURICATO:true,[EX_CALCULADO]:true};
 const exMsg=(t,c)=>{const m=$('#exMsg');m.className='jm-msg '+(c||'ok');m.textContent=t;m.hidden=false};
-function exAtualiza(){$('#exDatas').hidden=!EXP_DT[$('#exBase').value]}
+function exPreencheSugestoes(){
+  const people=todasPessoas(),opcoes=[
+    ['#exCargoOptions',[...new Set(people.map(p=>p.cargo).filter(v=>v&&v!=='—'))]],
+    ['#exGestorOptions',[...new Set(people.map(p=>(state.gestorMap.get(p.matricula)||{}).n||'Sem gestor'))]],
+    ['#exTurnoOptions',[...new Set(people.map(p=>p.turno).filter(v=>v&&v!=='—'))]]
+  ];
+  for(const[selector,values]of opcoes)$(selector).innerHTML=values.sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})).map(v=>`<option value="${esc(v)}"></option>`).join('');
+}
+function exAtualiza(){const base=$('#exBase').value;$('#exDatas').hidden=!EXP_DT[base];$('#exApuracaoFiltros').hidden=base!==EX_CALCULADO;if(base===EX_CALCULADO)exPreencheSugestoes()}
 $('#exBase').onchange=exAtualiza;
 $('#expBtn').onclick=()=>{
   const ult=diasDoMes(state.ano,state.mes).slice(-1)[0],ini=state.ano+'-'+pad2(state.mes)+'-01';
@@ -2627,6 +2882,9 @@ function csvDe(rows){
   return '\ufeff'+[cols.map(q).join(';'),...rows.map(r=>cols.map(c=>q(r[c])).join(';'))].join('\r\n');
 }
 function baixarCsv(nome,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=nome;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const EX_MESES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+function exMesAno(iso){const mes=Number(String(iso).slice(5,7));return mes>=1&&mes<=12?`${EX_MESES[mes-1]}/${String(iso).slice(0,4)}`:''}
+function exFiltroBate(valor,filtro){return!filtro||semAcento(String(valor??'')).includes(semAcento(filtro))}
 async function exportaPorDias(tabela,dias,prog){
   let n=0;
   const consulta=async ds=>{
@@ -2641,9 +2899,10 @@ async function exportaPorDias(tabela,dias,prog){
   for(const rs of res)for(const r of rs){const k=r.id!=null?'i'+r.id:JSON.stringify(r);if(!vistos.has(k)){vistos.add(k);out.push(r)}}
   return out;
 }
-async function exportaApuracaoCalculada(ini,fim){
+async function exportaApuracaoCalculada(ini,fim,filtros={}){
   if(!window.XLSX)throw Error('A biblioteca de XLSX não carregou. Verifique a conexão e tente novamente.');
   if(state.carregando)throw Error('Aguarde o carregamento atual do painel terminar antes de exportar.');
+  filtros={cargo:norm(filtros.cargo),gestor:norm(filtros.gestor),turno:norm(filtros.turno)};
   const mesOriginal=$('#monthInput').value;
   const dias=diasEntre(ini,fim),meses=[...new Set(dias.map(d=>d.slice(0,7)))],linhas=[];
   try{
@@ -2654,12 +2913,16 @@ async function exportaApuracaoCalculada(ini,fim){
       if(state.erro)throw Error(`Falha ao carregar ${mes}: ${state.erro}`);
       for(const dta of dias.filter(d=>d.startsWith(mes))){
         const snap=snapshotPara(dta);if(!snap)continue;
-        const pessoas=mapaPessoas(snap.rows).filter(p=>normMat(p.matricula)!==MAT_PRIVADA);
+        const pessoas=mapaPessoas(snap.rows).filter(p=>{
+          if(normMat(p.matricula)===MAT_PRIVADA)return false;
+          const gm=state.gestorMap.get(p.matricula)||{};
+          return exFiltroBate(p.cargo,filtros.cargo)&&exFiltroBate(gm.n||'Sem gestor',filtros.gestor)&&exFiltroBate(p.turno,filtros.turno);
+        });
         const contexto={day:dta,dow:dowDe(dta),domingo:dowDe(dta)===0,feriado:state.feriados.has(dta),futuro:dta>state.hoje};
         for(const p of pessoas){
           const st=statusDe(p,contexto),gm=state.gestorMap.get(p.matricula)||{},nasc=diaLocal(p.nasc);
           const idade=nasc?Math.floor(mesesEntre(nasc,dta)/12):'—';
-          linhas.push([`${dta.slice(8,10)}/${dta.slice(5,7)}/${dta.slice(0,4)}`,p.matricula,p.nome||'—',st.c||'—',p.cargo||'—',p.turno||'—',gm.s||p.setor||'—',idade,gm.n||'Sem gestor']);
+          linhas.push([`${dta.slice(8,10)}/${dta.slice(5,7)}/${dta.slice(0,4)}`,dowNome(dta),exMesAno(dta),p.matricula,p.nome||'—',st.c||'—',st.txt||st.regra||'—',p.cargo||'—',p.turno||'—',gm.s||p.setor||'—',idade,gm.n||'Sem gestor']);
           if(linhas.length>=1048575)throw Error('O período ultrapassa o limite máximo de linhas de uma planilha XLSX. Reduza o período e tente novamente.');
         }
       }
@@ -2672,10 +2935,10 @@ async function exportaApuracaoCalculada(ini,fim){
       catch(e){console.warn('[EXPORTAÇÃO XLSX] Não foi possível restaurar os dados do painel:',e)}
     }
   }
-  if(!linhas.length)throw Error('Nenhum colaborador encontrado nos snapshots disponíveis para o período escolhido.');
-  const cabecalho=['DTA','MATRICULA','NOME','STATUS','CARGO','TURNO','SETOR','IDADE','GESTOR'];
+  if(!linhas.length)throw Error(Object.values(filtros).some(Boolean)?'Nenhum colaborador corresponde aos filtros de cargo, gestor e turno no período escolhido.':'Nenhum colaborador encontrado nos snapshots disponíveis para o período escolhido.');
+  const cabecalho=['DTA','DDD','MÊS','MATRICULA','NOME','STATUS','APURAÇÃO','CARGO','TURNO','SETOR','IDADE','GESTOR'];
   const ws=XLSX.utils.aoa_to_sheet([cabecalho,...linhas]);
-  ws['!cols']=[{wch:12},{wch:16},{wch:34},{wch:12},{wch:34},{wch:14},{wch:36},{wch:10},{wch:34}];
+  ws['!cols']=[{wch:12},{wch:8},{wch:12},{wch:16},{wch:34},{wch:12},{wch:58},{wch:34},{wch:14},{wch:36},{wch:10},{wch:34}];
   ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:linhas.length,c:cabecalho.length-1}})};
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Apuracao diaria');
   const nome=`APURACAO_DIARIA_${ini}_a_${fim}.xlsx`;
@@ -2694,7 +2957,7 @@ $('#exGo').onclick=async()=>{
       const dias=diasEntre(ini,fim);
       if(b==='ABS_SURICATO'&&dias.length>93)throw Error('para o Suricato, exporte no máximo 93 dias por vez.');
       if(b===EX_CALCULADO){
-        exMsg('Preparando exportação XLSX…');const result=await exportaApuracaoCalculada(ini,fim);
+        exMsg('Preparando exportação XLSX…');const result=await exportaApuracaoCalculada(ini,fim,{cargo:$('#exCargo').value,gestor:$('#exGestor').value,turno:$('#exTurno').value});
         exMsg(`✔ ${nf.format(result.linhas)} linha(s) exportada(s) em ${result.nome}.`);return;
       }
       exMsg('Consultando '+b+'…');
@@ -2776,7 +3039,8 @@ function ligar(){
       turnos:['Turnos · setores · cargos','TOTAL CD aparece antes do primeiro turno; expanda turno, setor e cargo para investigar.'],
       gestores:['Gestores · mapa de calor','Absenteísmo por gestor e por cargo, dia a dia, em quantidade ou % do quadro.'],
       motivos:['Motivos · composição diária','QUADRO e contagem diária de P, F, FA, AT, AF, FE, FO e TR, com detalhe de colaboradores.'],
-      pessoas:['Pessoas','Busca por nome ou matrícula, calendário individual e matriz por dia com destaque de linha e coluna.']}[b.dataset.view];
+      pessoas:['Pessoas','Busca por nome ou matrícula, calendário individual e matriz por dia com destaque de linha e coluna.'],
+      beta:['BETA · Análise dinâmica','Consulta somente leitura no Supabase com escolha de fontes, campos, junções, segmentações e linha do tempo.']}[b.dataset.view];
     $('#viewTitle').textContent=t[0];$('#viewSub').textContent=t[1];render()};
   const aoClicar=e=>{
     const md=e.target.closest('[data-act="motivoDetail"]');if(md){abrirMotivoPeople(md.dataset.code,md.dataset.day);return}
@@ -3175,14 +3439,20 @@ async function checaLogin(mat,senha){
   }
   return false;
 }
+async function gravaLogUsuario(mat){
+  const agora=partes(FMT_DIAHORA,new Date()),payload=[{DTA:`${agora.day}/${agora.month}/${agora.year} ${agora.hour}:${agora.minute}`,USER:normMat(mat)}];
+  const r=await fetch(`${URL_SB}/rest/v1/ABS_LOGS_USER`,{method:'POST',headers:{...headers(),Prefer:'return=minimal','Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
+  if(!r.ok)throw Error(await detalhe(r));
+}
 $('#lgForm').onsubmit=async e=>{
   e.preventDefault();const btn=$('#lgBtn'),er=$('#lgErr');er.textContent='';btn.disabled=true;btn.textContent='VALIDANDO…';
   try{
     if(await checaLogin(norm($('#lgUser').value),$('#lgPass').value)){
       AUTH.ok=true;AUTH.user=normMat($('#lgUser').value);
       try{sessionStorage.setItem('abs-auth','1');sessionStorage.setItem('abs-user',AUTH.user)}catch{}
+      let falhaLog=null;try{await gravaLogUsuario(AUTH.user)}catch(x){falhaLog=x;console.warn('Não foi possível gravar o acesso em ABS_LOGS_USER:',x)}
       try{await carregaNivelUsuario()}catch(e){console.warn('Não foi possível carregar o nível do usuário:',e)}
-      $('#lgPass').value='';aplicaAuth();
+      $('#lgPass').value='';aplicaAuth();if(falhaLog)status('error','Login válido, mas não foi possível registrar o acesso em ABS_LOGS_USER.');
     }else er.textContent='Matrícula ou senha inválida.';
   }catch(x){er.textContent='Falha ao validar: '+(x.message||x)}
   finally{btn.disabled=false;btn.textContent='ENTRAR'}
@@ -3206,7 +3476,7 @@ $('#monthInput').value=mesInicial;
 const mvIni=mesInicial.match(/^(\d{4})-(\d{2})$/);
 if(mvIni){state.ano=+mvIni[1];state.mes=+mvIni[2];state.dias=diasDoMes(state.ano,state.mes)}
 const qv=QS.get('view');
-if(qv&&['macro','setores','turnos','pessoas','gestores','motivos'].includes(qv)){state.vista=qv;$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.view===qv))}
+if(qv&&['macro','setores','turnos','pessoas','gestores','motivos','beta'].includes(qv)){state.vista=qv;$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.view===qv))}
 if(window.__ABS_TEST__){window.__ABS_TEST__({parseDTA,cicloOperacional,diaPresenca,validarPresenca,configurarEscala,configurarEscalaDias,estadoEscalaTerceiroTurno,diaLocal,horaLocal,normMat,classificar,aplicarBemCareRows,padroesSuricatoDia,diasCivisSuricato,turnoConsiderado,pega,pegaKeyset,PAG,pegaSuricatoMes,modeloDia,statusDe,state,aplicarGestorRows,recalcGestor,filtroFixo});}
 else{ligar();carga();
   /* Atualização automática a cada 60 min, sem sobrepor uma carga em andamento. */
