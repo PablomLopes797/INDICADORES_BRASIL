@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0f19">
+<meta name="theme-color" content="#f2f5fa">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='13' y='34' width='8' height='16' rx='3' fill='%23fff' opacity='.55'/%3E%3Crect x='25' y='26' width='8' height='24' rx='3' fill='%23fff' opacity='.75'/%3E%3Crect x='37' y='18' width='8' height='32' rx='3' fill='%23fff'/%3E%3Ccircle cx='51' cy='15' r='5' fill='%23f472b6'/%3E%3C/svg%3E">
 <title>ABS · Assaí · Painel de absenteísmo</title>
 <style>
@@ -3006,11 +3006,19 @@ $('#orcadoBtn').onclick=abreOrcado;$('#orcadoClose').onclick=$('#orcadoClose2').
 $('#clearBtn').addEventListener('click',()=>{tableFilters.quadro=Object.create(null);tableFilters.orcado=Object.create(null);if(!$('#quadroModal').hidden)renderQuadro();if(!$('#orcadoModal').hidden)renderOrcado()});
 
 /* ---------- eventos ---------- */
+let aplicarTemaUsuario=null;
 function ligar(){
-  let claro=QS.get('theme')==='light';try{const s=localStorage.getItem('abs-theme');if(s)claro=s==='light'}catch{}
-  const tema=()=>{document.documentElement.dataset.theme=claro?'light':'dark';$('#themeBtn').textContent=claro?'☀️ Modo claro':'🌙 Modo escuro';
-    try{localStorage.setItem('abs-theme',claro?'light':'dark')}catch{};render()};
-  tema();$('#themeBtn').onclick=()=>{claro=!claro;tema()};
+  /* Claro (MODO=1) é o padrão; a preferência persistida por usuário prevalece após login. */
+  let claro=QS.get('theme')==='dark'?false:true;
+  aplicarTemaUsuario=(modo,{salvar=false}={})=>{
+    claro=Number(modo)!==2;
+    document.documentElement.dataset.theme=claro?'light':'dark';
+    $('#themeBtn').textContent=claro?'☀️ Modo claro':'🌙 Modo escuro';
+    try{localStorage.setItem('abs-theme',claro?'light':'dark')}catch{}
+    render();
+    if(salvar&&AUTH.ok&&AUTH.user)salvaModoUsuario(claro?1:2).catch(e=>console.warn('Não foi possível salvar MODO em ABS_USER:',e));
+  };
+  aplicarTemaUsuario(claro?1:2);$('#themeBtn').onclick=()=>aplicarTemaUsuario(claro?2:1,{salvar:true});
   /* Trocar a referência dispara o mesmo fluxo do botão Atualizar, limpando filtros/cache. */
   $('#monthInput').addEventListener('change',()=>{if(/^\d{4}-\d{2}$/.test($('#monthInput').value))$('#monthForm').requestSubmit()});
   $('#monthForm').onsubmit=e=>{e.preventDefault();PAR_LIMPA();state.gestorF='';state.gestorSet=null;state.operacao=false;state.turno='';state.cd='';state.dia='';state.setor='';state.turnoF='';state.cargoF='';state.pessoa='';state.busca='';state.expand=new Set();state.pagina=1;
@@ -3416,7 +3424,7 @@ function aplicaAuth(){$('#usrBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#
 async function carregaNivelUsuario(){
   if(!AUTH.ok||!AUTH.user)return null;
   const u=new URL(`${URL_SB}/rest/v1/ABS_USER`);
-  u.searchParams.set('select','USER,LEVEL');
+  u.searchParams.set('select','USER,LEVEL,MODO');
   u.searchParams.set('USER','eq.'+normMat(AUTH.user));
   u.searchParams.set('limit','1');
   const r=await fetch(u,{headers:headers(),cache:'no-store'});
@@ -3424,10 +3432,22 @@ async function carregaNivelUsuario(){
   const rows=await r.json();
   const nivel=Number(rows?.[0]?.LEVEL);
   AUTH.level=Number.isFinite(nivel)&&nivel>0?nivel:null;
+  const modo=Number(rows?.[0]?.MODO);
+  const modoVal=modo===2?2:1;
+  if(aplicarTemaUsuario)aplicarTemaUsuario(modoVal);
+  if(rows?.length&&rows[0]?.MODO==null)salvaModoUsuario(1).catch(e=>console.warn('Não foi possível definir MODO padrão:',e));
   try{if(AUTH.level)sessionStorage.setItem('abs-level',String(AUTH.level));else sessionStorage.removeItem('abs-level')}catch{}
   atualizaPermissaoSazonal();
   atualizaPermissaoEscala();
   return AUTH.level;
+}
+async function salvaModoUsuario(modo){
+  if(!AUTH.ok||!AUTH.user)return;
+  const valor=Number(modo)===2?2:1;
+  const u=new URL(`${URL_SB}/rest/v1/ABS_USER`);
+  u.searchParams.set('USER','eq.'+normMat(AUTH.user));
+  const r=await fetch(u,{method:'PATCH',headers:{...headers(),Prefer:'return=minimal','Content-Type':'application/json'},body:JSON.stringify({MODO:valor}),cache:'no-store'});
+  if(!r.ok)throw Error(await detalhe(r));
 }
 async function checaLogin(mat,senha){
   for(const m of new Set([mat,normMat(mat)])){
