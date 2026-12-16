@@ -38,6 +38,7 @@ html[data-theme="light"] .bg{background:radial-gradient(ellipse at 8% -6%,rgba(9
 @media(max-width:700px){.developer-credit{max-width:100%;margin-left:0;padding:6px 9px}.dev-copy strong{font-size:9px}.dev-copy small{font-size:6.5px}.motive-legend .motivo-legend-item{min-width:145px;flex:1 1 145px}}
 @media(prefers-reduced-motion:reduce){.developer-credit::after{animation:none}}
 .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-session-pill{border-color:var(--chip-line);color:var(--text);font-weight:700}.user-session-pill b{color:var(--accent)}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:11px;color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--quiet)}
 .dot.busy{background:var(--amber);animation:blink 1.1s infinite}
@@ -531,6 +532,8 @@ body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body
       <span class="developer-credit" id="developerCredit" aria-label="Desenvolvido por Pablo Martins Lopes"></span>
     </div>
     <div class="top-actions">
+      <span class="pill user-session-pill" id="loggedUserPill" hidden>USUÁRIO: <b id="loggedUserName">—</b></span>
+      <span class="pill" id="sessionTimerPill" hidden>SESSÃO: <b id="sessionTimer">05:00</b></span>
       <span class="pill" id="conn"><i class="dot busy" id="connDot"></i><span id="connText">Preparando consulta…</span></span>
       <span class="pill" id="consist"><i class="dot" id="consistDot"></i><span id="consistText">Consistência não verificada</span></span>
       <span class="pill last-update" id="lastUpdate">Última atualização: —</span>
@@ -657,7 +660,7 @@ body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body
   <video class="lg-video" id="lgVideo" muted loop playsinline preload="auto"></video>
   <form class="lg-card" id="lgForm">
     <div class="brand"><div class="mark">A</div><div><b><em>ABS</em> · ASSAÍ</b><small>PAINEL DE ABSENTEÍSMO</small></div></div>
-    <h1>Acesso restrito</h1><p>Entre com sua matrícula e senha.</p>
+    <h1>Acesso restrito</h1><p>Entre com sua matrícula e senha corporativa.</p>
     <div class="field"><label for="lgUser">MATRÍCULA</label><input id="lgUser" inputmode="numeric" autocomplete="username" pattern="[0-9]+" required></div>
     <div class="field"><label for="lgPass">SENHA</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
     <div class="lg-err" id="lgErr" role="alert"></div>
@@ -697,12 +700,12 @@ body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body
   </div>
   <div class="jm" id="um" hidden role="dialog" aria-modal="true" aria-labelledby="umTitle">
     <div class="jm-card" id="umCard">
-      <div class="jm-h"><div><h3 id="umTitle">USER · usuários</h3><small>Pesquisar, cadastrar, alterar ou excluir acessos em ABS_USER</small></div><button class="jm-x" id="umFecha" type="button" aria-label="Fechar">✕</button></div>
+      <div class="jm-h"><div><h3 id="umTitle">USER · usuários</h3><small>Gerenciar perfil e nível em ABS_USER · credenciais ficam no Supabase Auth</small></div><button class="jm-x" id="umFecha" type="button" aria-label="Fechar">✕</button></div>
       <div class="jm-b">
         <div class="sbox"><span class="ico">⌕</span><input id="umBusca" type="search" placeholder="Pesquisar por matrícula ou nome…" autocomplete="off"></div>
         <div class="tw" style="max-height:30vh"><table class="mx" id="umTable"><thead><tr><th>MATRÍCULA</th><th>NOME</th><th>NÍVEL</th><th>ÚLTIMO ACESSO</th><th>AÇÕES</th></tr></thead><tbody id="umRows"><tr><td colspan="5">Carregando usuários…</td></tr></tbody></table></div>
         <div class="jm-row"><div><label>MATRÍCULA</label><input id="umMat" type="text" inputmode="numeric" autocomplete="off" placeholder="Somente números"></div><div><label>NOME</label><input id="umName" type="text" autocomplete="off"></div></div>
-        <div class="jm-row"><div><label>NÍVEL</label><select id="umLevel"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div><label>SENHA <span id="umPassHint">(obrigatória ao cadastrar)</span></label><input id="umPass" type="password" autocomplete="new-password" placeholder="Deixe em branco para manter ao editar"></div></div>
+        <div class="jm-row"><div><label>NÍVEL</label><select id="umLevel"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div class="scale-note">A senha é gerenciada exclusivamente em Supabase Auth. Crie a conta com o e-mail matrícula@abs-login.local e confirme o usuário no painel Supabase.</div></div>
         <div class="jm-msg" id="umMsg" hidden></div>
       </div>
       <div class="jm-f"><button class="btn" id="umNovo" type="button">Novo usuário</button><button class="btn" id="umCancel" type="button">Fechar</button><button class="btn btn-primary" id="umSalva" type="button">Cadastrar usuário</button></div>
@@ -844,6 +847,7 @@ body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body
   </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>'use strict';(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const URL_SB='https://bebhhbimcaptgrioxxcw.supabase.co';
@@ -1153,7 +1157,8 @@ carregando:false,fonteFeriado:'—',fonteCargo:'ABS_QUADRO.CARGO',erro:'',aviso:
 gestor:'',gestorF:'',gestorSet:null,gestorMap:new Map(),gestoresPorNome:new Map(),gestoresMat:new Map(),gestorErro:'',desligamentos:new Map(),operacao:false,_lastDayClick:'',_lastDayTime:0,motivoFiltro:new Set(MOTIVOS),diasParciais:new Set(),semRegistroMes:new Set(),cobertura:[],turnoSemDado:new Set(),turnoDiag:[],escala:new Map(),escalaColab:[],escalaDias:new Map(),escalaDiasRows:[]};
 
 /* ---------- rede ---------- */
-const headers=()=>({apikey:KEY_SB,Authorization:'Bearer '+JWT_SB,Accept:'application/json'});
+let sbAccessToken='';
+const headers=()=>({apikey:KEY_SB,Authorization:'Bearer '+(sbAccessToken||JWT_SB),Accept:'application/json'});
 async function detalhe(r){const t=await r.text();try{const j=JSON.parse(t);return[j.message,j.details,j.hint].filter(Boolean).join(' · ')||t.slice(0,200)}catch{return t.slice(0,200)}}
 const PAG={tentativas:3,maxPaginas:20000,fetch:(...a)=>fetch(...a)};
 /* Semáforo global: no máximo 4 requisições simultâneas ao banco (evita saturar e causar timeout). */
@@ -2756,7 +2761,7 @@ async function iniciaVideoLogin(){
 /* gestão de usuários (somente 5520967) */
 let usuariosAbs=[],usuarioEditando='',acessosUsuarios=new Map(),erroLogsUsuarios='';
 const umMsg=(t,c)=>{const m=$('#umMsg');m.className='jm-msg '+c;m.textContent=t;m.hidden=false};
-function resetUserForm(){usuarioEditando='';$('#umMat').disabled=false;$('#umMat').value='';$('#umName').value='';$('#umLevel').value='2';$('#umPass').value='';$('#umPassHint').textContent='(obrigatória ao cadastrar)';$('#umSalva').textContent='Cadastrar usuário';$('#umMsg').hidden=true}
+function resetUserForm(){usuarioEditando='';$('#umMat').disabled=false;$('#umMat').value='';$('#umName').value='';$('#umLevel').value='2';$('#umSalva').textContent='Salvar perfil';$('#umMsg').hidden=true}
 function normalizaAcessoUsuario(valor){const dia=diaLocal(valor);if(!dia)return null;const texto=norm(valor),temHora=/(?:^|[T ])\d{1,2}:\d{2}/.test(texto),hora=temHora?(horaLocal(valor)||'00:00'):'';return{chave:`${dia} ${hora||'00:00'}`,label:`${dia.split('-').reverse().join('/')}${hora?' '+hora:' (sem horário)'}`}}
 async function carregaUsuarios(){
   const body=$('#umRows');body.innerHTML='<tr><td colspan="5">Carregando usuários…</td></tr>';erroLogsUsuarios='';acessosUsuarios=new Map();
@@ -2773,25 +2778,41 @@ function renderUsuarios(){const q=semAcento($('#umBusca').value),l=usuariosAbs.f
 async function abreUserManager(){if(AUTH.user!==ADMIN_USER)return;resetUserForm();$('#umBusca').value='';$('#um').hidden=false;await carregaUsuarios()}
 $('#usrBtn').onclick=abreUserManager;const fechaUm=()=>{$('#um').hidden=true};$('#umFecha').onclick=fechaUm;$('#umCancel').onclick=fechaUm;$('#umNovo').onclick=resetUserForm;$('#umBusca').oninput=renderUsuarios;
 $('#umRows').addEventListener('click',async e=>{
-  const edit=e.target.closest('[data-user-edit]');if(edit){const u=usuariosAbs.find(x=>normMat(x.USER)===normMat(edit.dataset.userEdit));if(!u)return;usuarioEditando=normMat(u.USER);$('#umMat').value=u.USER;$('#umMat').disabled=true;$('#umName').value=u.NAME||'';$('#umLevel').value=String(u.LEVEL??2);$('#umPass').value='';$('#umPassHint').textContent='(opcional; em branco mantém a senha atual)';$('#umSalva').textContent='Salvar alterações';$('#umMsg').hidden=true;return}
+  const edit=e.target.closest('[data-user-edit]');if(edit){const u=usuariosAbs.find(x=>normMat(x.USER)===normMat(edit.dataset.userEdit));if(!u)return;usuarioEditando=normMat(u.USER);$('#umMat').value=u.USER;$('#umMat').disabled=true;$('#umName').value=u.NAME||'';$('#umLevel').value=String(u.LEVEL??2);$('#umSalva').textContent='Salvar perfil';$('#umMsg').hidden=true;return}
   const del=e.target.closest('[data-user-del]');if(del){if(AUTH.user!==ADMIN_USER)return;const mat=normMat(del.dataset.userDel);if(!confirm(`Apagar o usuário ${mat}? Esta ação não pode ser desfeita.`))return;try{const r=await fetch(`${URL_SB}/rest/v1/ABS_USER?USER=eq.${encodeURIComponent(mat)}`,{method:'DELETE',headers:{...headers(),Prefer:'return=minimal'},cache:'no-store'});if(!r.ok)throw Error(await detalhe(r));usuariosAbs=usuariosAbs.filter(u=>normMat(u.USER)!==mat);renderUsuarios();umMsg(`Usuário ${mat} apagado.`, 'ok')}catch(x){umMsg('Falha ao apagar: '+(x.message||x),'err')}}
 });
 $('#umSalva').onclick=async()=>{
   const btn=$('#umSalva');if(btn.disabled)return;if(AUTH.user!==ADMIN_USER){umMsg('Apenas o usuário '+ADMIN_USER+' pode gerenciar usuários.','err');return}
-  const mat=normMat($('#umMat').value),nome=norm($('#umName').value),pass=$('#umPass').value,nivel=Number($('#umLevel').value);
+  const mat=normMat($('#umMat').value),nome=norm($('#umName').value),nivel=Number($('#umLevel').value);
   if(!/^\d+$/.test(mat)){umMsg('Informe uma matrícula somente com números.','err');return}if(!nome){umMsg('Informe o nome.','err');return}if(![1,2,3].includes(nivel)){umMsg('Nível inválido.','err');return}
-  if(!usuarioEditando&&pass.length<4){umMsg('A senha deve ter ao menos 4 caracteres.','err');return}if(pass&&pass.length<4){umMsg('A senha deve ter ao menos 4 caracteres.','err');return}
   btn.disabled=true;btn.innerHTML='<span class="jm-loading"></span>Salvando…';
-  try{let r;if(usuarioEditando){const data={NAME:nome,LEVEL:nivel};if(pass)data.PASS=pass;r=await fetch(`${URL_SB}/rest/v1/ABS_USER?USER=eq.${encodeURIComponent(usuarioEditando)}`,{method:'PATCH',headers:{...headers(),Prefer:'return=representation','Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store'});if(!r.ok)throw Error(await detalhe(r));const j=await r.json();if(!Array.isArray(j)||!j.length)throw Error('Nenhuma linha atualizada; verifique as permissões.');umMsg(`Usuário ${mat} atualizado.`, 'ok')}
-  else{if(usuariosAbs.some(u=>normMat(u.USER)===mat)){umMsg(`A matrícula ${mat} já está cadastrada.`, 'err');return}r=await fetch(`${URL_SB}/rest/v1/ABS_USER`,{method:'POST',headers:{...headers(),Prefer:'return=minimal','Content-Type':'application/json'},body:JSON.stringify([{USER:mat,PASS:pass,NAME:nome,LEVEL:nivel}]),cache:'no-store'});if(!r.ok)throw Error(await detalhe(r));umMsg(`Usuário ${mat} cadastrado.`, 'ok')}
-    const sucesso=usuarioEditando?`Usuário ${mat} atualizado.`:`Usuário ${mat} cadastrado.`;await carregaUsuarios();resetUserForm();umMsg(sucesso,'ok');
-  }catch(e){umMsg('Falha ao salvar: '+(e.message||e),'err')}finally{btn.disabled=false;btn.textContent=usuarioEditando?'Salvar alterações':'Cadastrar usuário'}
+  try{let r;if(usuarioEditando){const data={NAME:nome,LEVEL:nivel};r=await fetch(`${URL_SB}/rest/v1/ABS_USER?USER=eq.${encodeURIComponent(usuarioEditando)}`,{method:'PATCH',headers:{...headers(),Prefer:'return=representation','Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store'});if(!r.ok)throw Error(await detalhe(r));const j=await r.json();if(!Array.isArray(j)||!j.length)throw Error('Nenhuma linha atualizada; verifique as permissões.');umMsg(`Perfil ${mat} atualizado.`, 'ok')}
+  else{if(usuariosAbs.some(u=>normMat(u.USER)===mat)){umMsg(`A matrícula ${mat} já está cadastrada.`, 'err');return}r=await fetch(`${URL_SB}/rest/v1/ABS_USER`,{method:'POST',headers:{...headers(),Prefer:'return=minimal','Content-Type':'application/json'},body:JSON.stringify([{USER:mat,PASS:'',NAME:nome,LEVEL:nivel}]),cache:'no-store'});if(!r.ok)throw Error(await detalhe(r));umMsg(`Perfil ${mat} cadastrado. Agora crie a credencial em Supabase Auth com ${emailDaMatricula(mat)}.`, 'ok')}
+    const sucesso=usuarioEditando?`Perfil ${mat} atualizado.`:`Perfil ${mat} cadastrado. Crie também a conta em Supabase Auth.`;await carregaUsuarios();resetUserForm();umMsg(sucesso,'ok');
+  }catch(e){umMsg('Falha ao salvar: '+(e.message||e),'err')}finally{btn.disabled=false;btn.textContent=usuarioEditando?'Salvar perfil':'Salvar perfil'}
 };
-/* Alteração de senha pelo próprio usuário autenticado */
+/* Alteração de senha: usa o usuário autenticado do Supabase, nunca ABS_USER.PASS. */
 const pwMsg=(t,c)=>{const m=$('#pwMsg');m.className='jm-msg '+c;m.textContent=t;m.hidden=false};
 $('#passBtn').onclick=()=>{$('#pwAtual').value='';$('#pwNova').value='';$('#pwConfirma').value='';$('#pwMsg').hidden=true;$('#pw').hidden=false};
 const fechaPw=()=>{$('#pw').hidden=true};$('#pwFecha').onclick=fechaPw;$('#pwCancel').onclick=fechaPw;
-$('#pwSalva').onclick=async()=>{const b=$('#pwSalva');if(b.disabled)return;const atual=$('#pwAtual').value,nova=$('#pwNova').value,conf=$('#pwConfirma').value;if(!AUTH.ok||!AUTH.user){pwMsg('Sessão não identificada; entre novamente.','err');return}if(nova.length<4){pwMsg('A nova senha deve ter ao menos 4 caracteres.','err');return}if(nova!==conf){pwMsg('A confirmação não confere.','err');return}if(nova===atual){pwMsg('A nova senha deve ser diferente da atual.','err');return}b.disabled=true;b.innerHTML='<span class="jm-loading"></span>Salvando…';try{if(!await checaLogin(AUTH.user,atual)){pwMsg('A senha atual está incorreta.','err');return}const r=await fetch(`${URL_SB}/rest/v1/ABS_USER?USER=eq.${encodeURIComponent(AUTH.user)}`,{method:'PATCH',headers:{...headers(),Prefer:'return=representation','Content-Type':'application/json'},body:JSON.stringify({PASS:nova}),cache:'no-store'});if(!r.ok)throw Error(await detalhe(r));const j=await r.json();if(!Array.isArray(j)||!j.length)throw Error('Nenhuma linha foi atualizada.');pwMsg('Senha alterada com sucesso.','ok');$('#pwAtual').value='';$('#pwNova').value='';$('#pwConfirma').value=''}catch(e){pwMsg('Falha ao alterar senha: '+(e.message||e),'err')}finally{b.disabled=false;b.textContent='Salvar nova senha'}};
+$('#pwSalva').onclick=async()=>{
+  const b=$('#pwSalva');if(b.disabled)return;
+  const atual=$('#pwAtual').value,nova=$('#pwNova').value,conf=$('#pwConfirma').value;
+  if(!AUTH.ok||!AUTH.user){pwMsg('Sessão não identificada; entre novamente.','err');return}
+  if(nova.length<8){pwMsg('A nova senha deve ter ao menos 8 caracteres.','err');return}
+  if(nova!==conf){pwMsg('A confirmação não confere.','err');return}
+  if(nova===atual){pwMsg('A nova senha deve ser diferente da atual.','err');return}
+  b.disabled=true;b.innerHTML='<span class="jm-loading"></span>Salvando…';
+  try{
+    const {error:reauthError}=await sbClient.auth.signInWithPassword({email:emailDaMatricula(AUTH.user),password:atual});
+    if(reauthError)throw Error('A senha atual está incorreta.');
+    const {error}=await sbClient.auth.updateUser({password:nova});
+    if(error)throw error;
+    pwMsg('Senha alterada com sucesso no Supabase Auth.','ok');
+    $('#pwAtual').value='';$('#pwNova').value='';$('#pwConfirma').value='';
+  }catch(e){pwMsg('Falha ao alterar senha: '+(e.message||e),'err')}
+  finally{b.disabled=false;b.textContent='Salvar nova senha'}
+};
 /* meu quadro: visão de ABS e acompanhamento */
 function mqCelulaAbs(p){
   const hi=p.pct!=null&&p.pct>8?' mq-hi':'',pct=p.pct==null?'—':pc.format(p.pct)+'%';
@@ -3117,6 +3138,7 @@ async function atualizarUltimaCargaSuricato(){
 
 /* ---------- carga ---------- */
 async function carga(){
+  if(!AUTH.ok)return;
   if(state.carregando)return;
   atualizarUltimaCargaSuricato();
   ocupado(true);status('busy','Consultando Supabase…');
@@ -3397,20 +3419,132 @@ document.getElementById('seasonMode')?.addEventListener('change',e=>{
   try{localStorage.setItem(SEASON_KEY,v)}catch{}
   aplicaDecoracaoSazonal();
 });
-const AUTH={ok:false,user:'',level:null};
-try{
-  AUTH.ok=sessionStorage.getItem('abs-auth')==='1';
-  AUTH.user=sessionStorage.getItem('abs-user')||'';
-  const nivelSalvo=Number(sessionStorage.getItem('abs-level'));
-  AUTH.level=Number.isFinite(nivelSalvo)&&nivelSalvo>0?nivelSalvo:null;
-}catch{}
-iniciaParticulasSazonais();
-aplicaDecoracaoSazonal();
-setInterval(aplicaDecoracaoSazonal,60*60*1000);
+const AUTH={ok:false,user:'',name:'',level:null};
+const INACTIVITY_LIMIT_MS=5*60*1000;
+const SESSION_REVALIDATION_MS=60*1000;
+let inactivityTimer=null,sessionCountdown=null,lastActivityAt=0,sessionValidationTimer=null,sessionValidationBusy=false;
+const AUTH_EMAIL_DOMAIN='abs-login.local';
+const sbClient=window.supabase.createClient(URL_SB,KEY_SB,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
+function emailDaMatricula(mat){return `${normMat(mat)}@${AUTH_EMAIL_DOMAIN}`;}
+function matriculaDaSessao(user){
+  const email=String(user?.email||'').toLowerCase();
+  const sufixo='@'+AUTH_EMAIL_DOMAIN;
+  if(!email.endsWith(sufixo))return '';
+  const mat=email.slice(0,-sufixo.length);
+  return /^\d+$/.test(mat)?normMat(mat):'';
+}
+function pararTimerInatividade(){
+  if(inactivityTimer)clearTimeout(inactivityTimer);if(sessionCountdown)clearInterval(sessionCountdown);
+  inactivityTimer=null;sessionCountdown=null;lastActivityAt=0;
+  const pill=$('#sessionTimerPill');if(pill)pill.hidden=true;
+}
+function atualizarContadorSessao(){
+  const el=$('#sessionTimer');if(!el||!lastActivityAt)return;
+  const restante=Math.max(0,INACTIVITY_LIMIT_MS-(Date.now()-lastActivityAt));
+  const seg=Math.ceil(restante/1000);el.textContent=String(Math.floor(seg/60)).padStart(2,'0')+':'+String(seg%60).padStart(2,'0');
+}
+function reiniciarTimerInatividade(){
+  if(!AUTH.ok)return;
+  if(inactivityTimer)clearTimeout(inactivityTimer);
+  lastActivityAt=Date.now();
+  const pill=$('#sessionTimerPill');if(pill)pill.hidden=false;
+  atualizarContadorSessao();
+  if(!sessionCountdown)sessionCountdown=setInterval(atualizarContadorSessao,1000);
+  inactivityTimer=setTimeout(async()=>{
+    pararTimerInatividade();
+    try{await sbClient.auth.signOut()}catch(e){console.warn('Falha ao encerrar sessão por inatividade:',e)}
+    limparAuthLocal();aplicaAuth();
+    const er=$('#lgErr');if(er)er.textContent='Sua sessão foi encerrada após 5 minutos de inatividade. Entre novamente.';
+  },INACTIVITY_LIMIT_MS);
+}
+function limparAuthLocal(){
+  pararTimerInatividade();
+  if(sessionValidationTimer)clearInterval(sessionValidationTimer);sessionValidationTimer=null;
+  AUTH.ok=false;AUTH.user='';AUTH.name='';AUTH.level=null;sbAccessToken='';
+  state.gestor='';
+}
+async function validarTokenNoServidor(session){
+  if(!session?.access_token)throw Error('Sessão sem token de acesso.');
+  // getUser(jwt) consulta o Auth no servidor; não confia apenas na sessão armazenada no navegador.
+  const {data,error}=await sbClient.auth.getUser(session.access_token);
+  if(error||!data?.user)throw Error(error?.message||'O Supabase não reconheceu esta sessão.');
+  if(session.user?.id&&data.user.id!==session.user.id)throw Error('A identidade da sessão não confere.');
+  return data.user;
+}
+async function encerrarSessaoPorFalha(mensagem){
+  try{await sbClient.auth.signOut()}catch(e){console.warn('Falha ao encerrar sessão inválida:',e)}
+  limparAuthLocal();aplicaAuth();
+  const er=$('#lgErr');if(er)er.textContent=mensagem||'Sua sessão não é mais válida. Entre novamente.';
+}
+async function validarSessaoPeriodicamente(){
+  if(!AUTH.ok||sessionValidationBusy)return;
+  sessionValidationBusy=true;
+  try{
+    const {data,error}=await sbClient.auth.getSession();
+    if(error||!data?.session)throw Error(error?.message||'Sessão não encontrada.');
+    const user=await validarTokenNoServidor(data.session);
+    const mat=matriculaDaSessao(user);
+    if(!mat||mat!==AUTH.user)throw Error('A identidade autenticada não corresponde ao usuário do painel.');
+    sbAccessToken=data.session.access_token||'';
+  }catch(e){
+    console.warn('Sessão rejeitada pelo Supabase:',e);
+    await encerrarSessaoPorFalha('Sua sessão expirou ou foi invalidada pelo Supabase. Entre novamente.');
+  }finally{sessionValidationBusy=false}
+}
+function iniciarValidacaoPeriodica(){
+  if(sessionValidationTimer)clearInterval(sessionValidationTimer);
+  sessionValidationTimer=setInterval(()=>{
+    if(document.visibilityState!=='hidden')validarSessaoPeriodicamente();
+  },SESSION_REVALIDATION_MS);
+}
+async function aplicarSessaoSupabase(session){
+  sbAccessToken=session?.access_token||'';
+  if(!session){limparAuthLocal();aplicaAuth();return}
+  try{
+    // Confirma a identidade diretamente no Supabase Auth antes de liberar o painel.
+    const usuarioValidado=await validarTokenNoServidor(session);
+    const mat=matriculaDaSessao(usuarioValidado);
+    if(!mat)throw Error('A conta autenticada não possui uma matrícula válida.');
+    if(AUTH.ok&&AUTH.user===mat){sbAccessToken=session.access_token||sbAccessToken;return}
+    AUTH.ok=false;AUTH.user=mat;
+    const nivel=await carregaNivelUsuario();
+    if(nivel==null)throw Error('Esta matrícula não possui perfil ativo em ABS_USER.');
+    AUTH.ok=true;
+    reiniciarTimerInatividade();
+    iniciarValidacaoPeriodica();
+    aplicaAuth();
+    if(!state.carregando)carga();
+    let falhaLog=null;
+    try{await gravaLogUsuario(AUTH.user)}catch(x){falhaLog=x;console.warn('Não foi possível gravar o acesso em ABS_LOGS_USER:',x)}
+    if(falhaLog)status('error','Login válido, mas não foi possível registrar o acesso em ABS_LOGS_USER.');
+  }catch(e){
+    console.error('Falha ao validar sessão/carregar perfil do usuário:',e);
+    try{await sbClient.auth.signOut()}catch{}
+    limparAuthLocal();
+    aplicaAuth();
+    $('#lgErr').textContent=e.message||'Usuário sem perfil autorizado.';
+  }
+}
+sbClient.auth.onAuthStateChange((event,session)=>{
+  // O login explícito é processado pelo formulário; aqui tratamos restauração, renovação e saída.
+  sbAccessToken=session?.access_token||'';
+  if(event==='SIGNED_OUT'){
+    if(sessionValidationTimer)clearInterval(sessionValidationTimer);sessionValidationTimer=null;
+    limparAuthLocal();aplicaAuth();
+  }else if(event==='INITIAL_SESSION'){
+    // A validação de rede fica fora do callback do SDK para evitar bloqueio/reentrância.
+    queueMicrotask(()=>aplicarSessaoSupabase(session));
+  }else if(event==='TOKEN_REFRESHED'&&session&&AUTH.ok){
+    // Atualiza o token local; a identidade será confirmada pelo servidor na próxima revalidação.
+    sbAccessToken=session.access_token||'';
+  }
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&AUTH.ok)validarSessaoPeriodicamente();
+});
 function detectarUsuarioPC(){
-  /* O navegador não consegue ler C:\Users\<matricula> diretamente quando o HTML está hospedado.
-     Primeiro tenta a identificação fornecida pelo SSO/servidor; se não existir, usa a matrícula
-     padrão configurada para este acesso. Sem SSO, a matrícula fica em branco e é digitada pelo usuário. */
   if(AUTH.ok)return;
   const meta=document.querySelector('meta[name="abs-pc-username"]')?.content||'';
   const bruto=String(window.__ABS_PC_USERNAME__??meta??'').trim();
@@ -3419,26 +3553,41 @@ function detectarUsuarioPC(){
   const campo=$('#lgUser');
   if(campo&&!campo.value&&somenteNumeros)campo.value=somenteNumeros;
 }
-function aplicaAuth(){$('#usrBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#setorBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');$('#passBtn').hidden=!AUTH.ok;state.gestor=AUTH.ok?normMat(AUTH.user):'';const vd=$('#lgVideo');if(!AUTH.ok)iniciaVideoLogin();if(vd&&vd.src){AUTH.ok?vd.pause():vd.play().catch(()=>{})}$('#lg').hidden=AUTH.ok;ldToggle(state.carregando);atualizaPermissaoSazonal();atualizaPermissaoEscala();if(!AUTH.ok)setTimeout(()=>$('#lgUser').focus(),30)}
-/* Recupera o nível diretamente do ABS_USER para decidir o comportamento do Meu quadro. */
+function aplicaAuth(){
+  $('#usrBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');
+  $('#setorBtn').hidden=!(AUTH.ok&&AUTH.user==='5520967');
+  $('#passBtn').hidden=!AUTH.ok;
+  const nomeEl=$('#loggedUserName'),nomePill=$('#loggedUserPill');
+  if(nomeEl)nomeEl.textContent=AUTH.ok?(AUTH.name||AUTH.user):'—';
+  if(nomePill)nomePill.hidden=!AUTH.ok;
+  state.gestor=AUTH.ok?normMat(AUTH.user):'';
+  const vd=$('#lgVideo');
+  if(!AUTH.ok)iniciaVideoLogin();
+  if(vd&&vd.src){AUTH.ok?vd.pause():vd.play().catch(()=>{})}
+  $('#lg').hidden=AUTH.ok;
+  ldToggle(state.carregando);
+  atualizaPermissaoSazonal();atualizaPermissaoEscala();
+  if(!AUTH.ok)setTimeout(()=>$('#lgUser').focus(),30);
+}
+/* Perfil e nível continuam em ABS_USER; a senha deixa de ser consultada nessa tabela. */
 async function carregaNivelUsuario(){
-  if(!AUTH.ok||!AUTH.user)return null;
+  if(!AUTH.user)return null;
   const u=new URL(`${URL_SB}/rest/v1/ABS_USER`);
-  u.searchParams.set('select','USER,LEVEL,MODO');
+  u.searchParams.set('select','USER,NAME,LEVEL,MODO');
   u.searchParams.set('USER','eq.'+normMat(AUTH.user));
   u.searchParams.set('limit','1');
   const r=await fetch(u,{headers:headers(),cache:'no-store'});
   if(!r.ok)throw Error(await detalhe(r));
   const rows=await r.json();
-  const nivel=Number(rows?.[0]?.LEVEL);
+  if(!Array.isArray(rows)||!rows.length)return null;
+  AUTH.name=String(rows[0].NAME||'').trim()||normMat(AUTH.user);
+  const nivel=Number(rows[0].LEVEL);
   AUTH.level=Number.isFinite(nivel)&&nivel>0?nivel:null;
-  const modo=Number(rows?.[0]?.MODO);
+  const modo=Number(rows[0].MODO);
   const modoVal=modo===2?2:1;
   if(aplicarTemaUsuario)aplicarTemaUsuario(modoVal);
-  if(rows?.length&&rows[0]?.MODO==null)salvaModoUsuario(1).catch(e=>console.warn('Não foi possível definir MODO padrão:',e));
-  try{if(AUTH.level)sessionStorage.setItem('abs-level',String(AUTH.level));else sessionStorage.removeItem('abs-level')}catch{}
-  atualizaPermissaoSazonal();
-  atualizaPermissaoEscala();
+  if(rows[0].MODO==null)salvaModoUsuario(1).catch(e=>console.warn('Não foi possível definir MODO padrão:',e));
+  atualizaPermissaoSazonal();atualizaPermissaoEscala();
   return AUTH.level;
 }
 async function salvaModoUsuario(modo){
@@ -3449,38 +3598,43 @@ async function salvaModoUsuario(modo){
   const r=await fetch(u,{method:'PATCH',headers:{...headers(),Prefer:'return=minimal','Content-Type':'application/json'},body:JSON.stringify({MODO:valor}),cache:'no-store'});
   if(!r.ok)throw Error(await detalhe(r));
 }
-async function checaLogin(mat,senha){
-  for(const m of new Set([mat,normMat(mat)])){
-    const u=new URL(`${URL_SB}/rest/v1/ABS_USER`);
-    u.searchParams.set('select','USER');u.searchParams.set('USER','eq.'+m);u.searchParams.set('PASS','eq.'+senha);u.searchParams.set('limit','1');
-    const r=await fetch(u,{headers:headers(),cache:'no-store'});
-    if(!r.ok)throw Error(await detalhe(r));
-    const j=await r.json();if(Array.isArray(j)&&j.length)return true;
-  }
-  return false;
-}
 async function gravaLogUsuario(mat){
   const agora=partes(FMT_DIAHORA,new Date()),payload=[{DTA:`${agora.day}/${agora.month}/${agora.year} ${agora.hour}:${agora.minute}`,USER:normMat(mat)}];
   const r=await fetch(`${URL_SB}/rest/v1/ABS_LOGS_USER`,{method:'POST',headers:{...headers(),Prefer:'return=minimal','Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
   if(!r.ok)throw Error(await detalhe(r));
 }
 $('#lgForm').onsubmit=async e=>{
-  e.preventDefault();const btn=$('#lgBtn'),er=$('#lgErr');er.textContent='';btn.disabled=true;btn.textContent='VALIDANDO…';
+  e.preventDefault();
+  const btn=$('#lgBtn'),er=$('#lgErr'),mat=normMat($('#lgUser').value),senha=$('#lgPass').value;
+  er.textContent='';
+  if(!/^\d+$/.test(mat)){er.textContent='Informe uma matrícula numérica válida.';return}
+  if(!senha){er.textContent='Informe sua senha.';return}
+  btn.disabled=true;btn.textContent='VALIDANDO…';
   try{
-    if(await checaLogin(norm($('#lgUser').value),$('#lgPass').value)){
-      AUTH.ok=true;AUTH.user=normMat($('#lgUser').value);
-      try{sessionStorage.setItem('abs-auth','1');sessionStorage.setItem('abs-user',AUTH.user)}catch{}
-      let falhaLog=null;try{await gravaLogUsuario(AUTH.user)}catch(x){falhaLog=x;console.warn('Não foi possível gravar o acesso em ABS_LOGS_USER:',x)}
-      try{await carregaNivelUsuario()}catch(e){console.warn('Não foi possível carregar o nível do usuário:',e)}
-      $('#lgPass').value='';aplicaAuth();if(falhaLog)status('error','Login válido, mas não foi possível registrar o acesso em ABS_LOGS_USER.');
-    }else er.textContent='Matrícula ou senha inválida.';
-  }catch(x){er.textContent='Falha ao validar: '+(x.message||x)}
-  finally{btn.disabled=false;btn.textContent='ENTRAR'}
+    const {data,error}=await sbClient.auth.signInWithPassword({
+      email:emailDaMatricula(mat),password:senha
+    });
+    if(error)throw error;
+    sbAccessToken=data.session?.access_token||'';
+    await aplicarSessaoSupabase(data.session);
+    if(!AUTH.ok)throw Error('Não foi possível validar o perfil desta matrícula.');
+    $('#lgPass').value='';
+  }catch(x){
+    er.textContent=/Invalid login credentials/i.test(x.message||'')
+      ?'Matrícula ou senha inválida.'
+      :(x.message||'Falha ao autenticar no Supabase.');
+  }finally{btn.disabled=false;btn.textContent='ENTRAR'}
 };
-$('#logoutBtn').onclick=()=>{AUTH.ok=false;AUTH.user='';AUTH.level=null;try{sessionStorage.removeItem('abs-auth');sessionStorage.removeItem('abs-user');sessionStorage.removeItem('abs-level')}catch{}aplicaAuth()};
+$('#logoutBtn').onclick=async()=>{
+  try{await sbClient.auth.signOut()}catch(e){console.warn('Falha ao encerrar sessão:',e)}
+  limparAuthLocal();aplicaAuth();
+};
+// Qualquer interação real renova a janela de 5 minutos. Eventos passivos não alteram dados do painel.
+['pointerdown','keydown','scroll','touchstart','click'].forEach(ev=>document.addEventListener(ev,reiniciarTimerInatividade,{passive:true}));
+document.addEventListener('mousemove',()=>{if(AUTH.ok&&Date.now()-lastActivityAt>15000)reiniciarTimerInatividade();},{passive:true});
+$('#passBtn').hidden=true; // Alteração de senha será feita pela conta Supabase, não pela antiga tabela de senhas.
 aplicaAuth();
 detectarUsuarioPC();
-if(AUTH.ok&&AUTH.user)carregaNivelUsuario().catch(e=>console.warn('Não foi possível atualizar o nível do usuário:',e));
 /* Assinatura visual do desenvolvedor: selo discreto, tipografia forte e brilho sutil. */
 function mostrarCreditoDesenvolvedor(){
   const box=$('#developerCredit');if(!box||box.dataset.started)return;box.dataset.started='1';
@@ -3498,9 +3652,9 @@ if(mvIni){state.ano=+mvIni[1];state.mes=+mvIni[2];state.dias=diasDoMes(state.ano
 const qv=QS.get('view');
 if(qv&&['macro','setores','turnos','pessoas','gestores','motivos','beta'].includes(qv)){state.vista=qv;$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.view===qv))}
 if(window.__ABS_TEST__){window.__ABS_TEST__({parseDTA,cicloOperacional,diaPresenca,validarPresenca,configurarEscala,configurarEscalaDias,estadoEscalaTerceiroTurno,diaLocal,horaLocal,normMat,classificar,aplicarBemCareRows,padroesSuricatoDia,diasCivisSuricato,turnoConsiderado,pega,pegaKeyset,PAG,pegaSuricatoMes,modeloDia,statusDe,state,aplicarGestorRows,recalcGestor,filtroFixo});}
-else{ligar();carga();
-  /* Atualização automática a cada 60 min, sem sobrepor uma carga em andamento. */
-  setInterval(()=>{if(!state.carregando)carga()},60*60*1000);}
+else{ligar();
+  /* Dados só são consultados depois de uma sessão Supabase válida. */
+  setInterval(()=>{if(AUTH.ok&&!state.carregando)carga()},60*60*1000);}
 })();
 </script>
 </body>
