@@ -33,7 +33,7 @@
 <main class="app">
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4 41 14v20L24 44 7 34V14L24 4Z" stroke="#f9a6a0" stroke-width="2.2"/><path d="M15 30 23 15l8 15m-13-5h11" stroke="#f5f3ff" stroke-width="2.2" stroke-linecap="round"/><path d="M34 31c3 3 8 1 8-2 0-4-7-3-7-7 0-3 4-4 7-2" stroke="#67e8f9" stroke-width="2.1" stroke-linecap="round"/></svg></span><span class="brand-copy"><strong>ASSAÍ <span>·</span> CD 910</strong><small>SISTEMA DE ABSENTEÍSMO</small></span></div>
-    <div class="top-meta"><button class="btn btn-small" id="logsButton" type="button" hidden>LOGS DE ATUALIZAÇÃO</button><button class="btn btn-small" id="absLogout" type="button" hidden>Sair</button><span class="pill"><i></i> API REST · SUPABASE</span><span class="pill">ACESSO SUJEITO A RLS</span></div>
+    <div class="top-meta"><button class="btn btn-small" id="logsButton" type="button" hidden>LOGS DE ATUALIZAÇÃO</button><span class="pill" id="absUserName" hidden>USUÁRIO: —</span><span class="pill" id="absSessionTimer" hidden>SESSÃO 05:00</span><button class="btn btn-small" id="absLogout" type="button" hidden>Sair</button><span class="pill"><i></i> API REST · SUPABASE</span><span class="pill">ACESSO SUJEITO A RLS</span></div>
   </header>
   <section class="hero"><div><div class="eyebrow">GESTÃO DE BASES DE DADOS</div><h1>Importação de <span>absenteísmo</span></h1><p>Atualize as bases QUADRO, SURICATO, FÉRIAS, BEM CARE, MEDIDAS e TURNOVER com prévia e confirmação antes de gravar.</p></div><button class="btn btn-primary" id="openUpdate" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 6V2m0 4h-4M4 14v4m0-4h4M5 6a6 6 0 0 1 10-1l1 1M15 14a6 6 0 0 1-10 1l-1-1"/></svg>ATUALIZAR</button></section>
   <section aria-labelledby="basesTitle"><h2 class="section-title" id="basesTitle">BASES CONECTADAS AO SISTEMA</h2><div class="bases">
@@ -111,6 +111,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
 (() => {
@@ -569,85 +570,107 @@
     ui.progressPercent.textContent = `${percent}%`;
     ui.progressBar.style.width = `${percent}%`;
   }
-  const AUTH_STORAGE_PREFIX = `sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
-  function readAuthContext() {
-    // O indicador e este importador devem compartilhar a sessão Supabase pelo mesmo origin.
-    const candidates = [];
-    try {
-      for (let i = 0; i < localStorage.length; i += 1) {
-        const key = localStorage.key(i);
-        if (key && (key === AUTH_STORAGE_PREFIX || key.endsWith('-auth-token'))) candidates.push(key);
-      }
-    } catch (_) { /* armazenamento indisponível */ }
-    for (const key of candidates) {
-      try {
-        const raw = JSON.parse(localStorage.getItem(key) || 'null');
-        const session = raw?.currentSession || raw?.session || raw;
-        const accessToken = session?.access_token;
-        const user = session?.user || raw?.user || null;
-        if (!accessToken) continue;
-        let jwtPayload = {};
-        try { jwtPayload = JSON.parse(decodeURIComponent(escape(atob(accessToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))); } catch (_) {}
-        const id = user?.id || jwtPayload.sub || null;
-        const meta = user?.user_metadata || {};
-        const appMeta = user?.app_metadata || {};
-        const label = meta.usuario || meta.login || meta.username || meta.matricula || meta.codigo || appMeta.usuario || appMeta.login || id;
-        return { accessToken, user, id, label: label ? String(label) : null,
-          identifiers: [id, label, meta.matricula, meta.codigo, meta.usuario, meta.login, meta.username].filter(Boolean).map(String) };
-      } catch (_) { /* tenta a próxima chave */ }
-    }
-    return null;
-  }
-  function readAbsUserSession() {
-    try {
-      if (sessionStorage.getItem('abs-auth') !== '1') return null;
-      const user = sessionStorage.getItem('abs-user') || '';
-      if (!user) return null;
-      return { accessToken: null, user: { id: user }, id: user, label: user, identifiers: [user], absUser: true };
-    } catch (_) { return null; }
-  }
-  function currentAuth() { return readAbsUserSession() || readAuthContext(); }
+  if (!window.supabase?.createClient) throw new Error('Biblioteca Supabase Auth não carregada.');
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:true }
+  });
+  let authContext = null;
+  let inactivityTimer = null;
+  let countdownTimer = null;
+  let revalidationTimer = null;
+  let lastActivity = Date.now();
+  const INACTIVITY_MS = 5 * 60 * 1000;
+  function currentAuth() { return authContext; }
   function apiHeaders(includeJson = false) {
-    const auth = currentAuth();
     const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: 'application/json' };
-    headers.Authorization = `Bearer ${auth?.accessToken || SUPABASE_ANON_JWT}`;
-    if (includeJson) {
-      headers['Content-Type'] = 'application/json';
-      headers.Prefer = 'return=minimal';
-    }
+    headers.Authorization = `Bearer ${authContext?.accessToken || SUPABASE_PUBLISHABLE_KEY}`;
+    if (includeJson) { headers['Content-Type'] = 'application/json'; headers.Prefer = 'return=minimal'; }
     return headers;
   }
   function requireAuthenticatedUser() {
-    const auth = currentAuth();
-    if (!auth?.id || !auth?.label) throw new Error('Faça login com sua matrícula e senha cadastradas no ABS_USER para continuar.');
-    return auth;
+    if (!authContext?.id || !authContext?.accessToken) throw new Error('Sua sessão não está autenticada. Entre novamente.');
+    return authContext;
   }
   function normalizeLoginMatricula(value) {
     let s = String(value ?? '').trim().replace(/\s+/g, '');
     if (/^\d+(?:\.0+)?$/.test(s)) s = s.replace(/\.0+$/, '').replace(/^0+(?=\d)/, '');
     return s;
   }
+  async function loadAbsProfile(user) {
+    const sessionNow = (await supabase.auth.getSession()).data.session;
+    authContext = { accessToken:sessionNow?.access_token || null, id:user?.id || null };
+    const matricula = normalizeLoginMatricula(user?.email?.split('@')[0] || user?.user_metadata?.matricula || '');
+    if (!matricula) throw new Error('Não foi possível identificar a matrícula vinculada à conta Auth.');
+    const url = new URL(`${SUPABASE_URL}/rest/v1/ABS_USER`);
+    url.searchParams.set('select','USER,NAME,LEVEL,MODO');
+    url.searchParams.set('USER',`eq.${matricula}`);
+    url.searchParams.set('limit','1');
+    const response = await fetch(url.toString(),{headers:apiHeaders(),cache:'no-store',mode:'cors'});
+    if (!response.ok) throw new Error(`Falha ao consultar perfil ABS_USER (HTTP ${response.status}): ${await responseMessage(response)}`);
+    const rows = await response.json();
+    if (!Array.isArray(rows) || !rows.length) throw new Error('Conta autenticada, mas não existe perfil correspondente em ABS_USER.');
+    const profile = rows[0];
+    return { accessToken:(await supabase.auth.getSession()).data.session?.access_token, user, id:user.id,
+      label:String(profile.NAME || matricula), matricula, level:profile.LEVEL, modo:profile.MODO,
+      identifiers:[user.id,matricula,String(profile.NAME || '')].filter(Boolean).map(String), profile };
+  }
+  function stopSessionTimers() {
+    clearTimeout(inactivityTimer); clearInterval(countdownTimer); clearInterval(revalidationTimer);
+    inactivityTimer = countdownTimer = revalidationTimer = null;
+  }
+  function updateSessionTimer() {
+    const remaining = Math.max(0, INACTIVITY_MS - (Date.now() - lastActivity));
+    const minutes = String(Math.floor(remaining/60000)).padStart(2,'0');
+    const seconds = String(Math.floor((remaining%60000)/1000)).padStart(2,'0');
+    $('#absSessionTimer').textContent = `SESSÃO ${minutes}:${seconds}`;
+    if (remaining <= 0) expireSession('Sessão encerrada após 5 minutos de inatividade.');
+  }
+  function resetInactivity() {
+    if (!authContext) return;
+    lastActivity = Date.now();
+    clearTimeout(inactivityTimer);
+    inactivityTimer = setTimeout(() => expireSession('Sessão encerrada após 5 minutos de inatividade.'), INACTIVITY_MS);
+    updateSessionTimer();
+  }
+  async function expireSession(message) {
+    if (!authContext) return;
+    stopSessionTimers(); authContext = null;
+    try { await supabase.auth.signOut(); } catch (_) {}
+    applyAbsUserLogin();
+    $('#absLoginError').textContent = message || 'Sua sessão expirou. Entre novamente.';
+  }
+  async function validateServerSession() {
+    if (!authContext) return false;
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data?.user || data.user.id !== authContext.id) {
+      await expireSession('Sua sessão não é mais válida no Supabase. Faça login novamente.');
+      return false;
+    }
+    const sessionResult = await supabase.auth.getSession();
+    if (!sessionResult.data.session?.access_token) {
+      await expireSession('Sessão do Supabase expirada. Entre novamente.'); return false;
+    }
+    authContext.accessToken = sessionResult.data.session.access_token;
+    return true;
+  }
+  function startSessionControls() {
+    stopSessionTimers(); lastActivity = Date.now(); resetInactivity();
+    countdownTimer = setInterval(updateSessionTimer,1000);
+    revalidationTimer = setInterval(validateServerSession,60000);
+  }
+  async function setAuthenticatedSession(user) {
+    authContext = await loadAbsProfile(user);
+    $('#absUserName').textContent = `OLÁ, ${authContext.label}`;
+    startSessionControls(); applyAbsUserLogin();
+  }
   function applyAbsUserLogin() {
-    const logged = Boolean(readAbsUserSession());
+    const logged = Boolean(authContext?.accessToken);
     $('#absLogin').hidden = logged;
     $('#absLogout').hidden = !logged;
+    $('#absUserName').hidden = !logged;
+    $('#absSessionTimer').hidden = !logged;
     if (!logged) setTimeout(() => $('#absLoginUser').focus(), 20);
     initializeLogsAccess();
-  }
-  async function validateAbsUserLogin(matricula, senha) {
-    const variants = [...new Set([String(matricula || '').trim(), normalizeLoginMatricula(matricula)].filter(Boolean))];
-    for (const user of variants) {
-      const url = new URL(`${SUPABASE_URL}/rest/v1/ABS_USER`);
-      url.searchParams.set('select', 'USER');
-      url.searchParams.set('USER', `eq.${user}`);
-      url.searchParams.set('PASS', `eq.${senha}`);
-      url.searchParams.set('limit', '1');
-      const response = await fetch(url.toString(), { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_ANON_JWT}`, Accept: 'application/json' }, cache: 'no-store', mode: 'cors' });
-      if (!response.ok) throw new Error(`Falha ao validar ABS_USER (HTTP ${response.status}): ${await responseMessage(response)}`);
-      const rows = await response.json();
-      if (Array.isArray(rows) && rows.length) return true;
-    }
-    return false;
   }
   $('#absLoginForm').addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -656,16 +679,29 @@
     try {
       const matricula = normalizeLoginMatricula($('#absLoginUser').value);
       const senha = $('#absLoginPass').value;
-      if (await validateAbsUserLogin(matricula, senha)) {
-        sessionStorage.setItem('abs-auth', '1'); sessionStorage.setItem('abs-user', matricula);
-        $('#absLoginPass').value = ''; applyAbsUserLogin();
-      } else errorBox.textContent = 'Matrícula ou senha inválida.';
-    } catch (error) { errorBox.textContent = error?.message || String(error); }
+      const { data, error } = await supabase.auth.signInWithPassword({ email:`${matricula}@abs-login.local`, password:senha });
+      if (error || !data?.user) throw new Error('Matrícula ou senha inválida.');
+      await setAuthenticatedSession(data.user);
+      $('#absLoginPass').value = '';
+    } catch (error) { await supabase.auth.signOut().catch(()=>{}); authContext=null; applyAbsUserLogin(); errorBox.textContent = error?.message || String(error); }
     finally { button.disabled = false; button.textContent = 'ENTRAR'; }
   });
-  $('#absLogout').addEventListener('click', () => {
-    sessionStorage.removeItem('abs-auth'); sessionStorage.removeItem('abs-user'); applyAbsUserLogin();
+  $('#absLogout').addEventListener('click', () => expireSession('Você saiu do sistema.'));
+  ['pointerdown','keydown','mousemove','touchstart','scroll'].forEach(type => document.addEventListener(type,resetInactivity,{passive:true}));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && authContext) { validateServerSession(); resetInactivity(); } });
+  supabase.auth.onAuthStateChange(async (event, session) => {
+    if (event === 'SIGNED_OUT') { authContext=null; stopSessionTimers(); applyAbsUserLogin(); }
+    else if (session?.user && !authContext) {
+      try { await setAuthenticatedSession(session.user); }
+      catch (error) { await supabase.auth.signOut(); $('#absLoginError').textContent=error.message || String(error); }
+    }
   });
+  (async function restoreAuthSession(){
+    const {data,error}=await supabase.auth.getSession();
+    if(error || !data?.session?.user){authContext=null;applyAbsUserLogin();return;}
+    try { await supabase.auth.getUser(); await setAuthenticatedSession(data.session.user); }
+    catch(error){await supabase.auth.signOut();authContext=null;applyAbsUserLogin();$('#absLoginError').textContent=error.message || String(error);}
+  })();
   function formatBrazilDateTime(date = new Date()) {
     const parts = new Intl.DateTimeFormat('pt-BR', { timeZone:'America/Sao_Paulo', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(date);
     const get = type => parts.find(part => part.type === type)?.value || '00';
@@ -699,7 +735,7 @@
     const button = $('#searchLogs'); button.disabled = true; $('#logsStatus').textContent = 'Consultando ABS_LOGS_BASES...';
     try {
       const auth = requireAuthenticatedUser();
-      if (!auth.identifiers.includes('5520967')) throw new Error('A consulta de logs está restrita ao usuário 5520967.');
+      if (!auth.matricula === '5520967') throw new Error('A consulta de logs está restrita ao usuário 5520967.');
       const all = []; const pageSize = 1000;
       for (let offset = 0; ; offset += pageSize) {
         const url = new URL(`${SUPABASE_URL}/rest/v1/ABS_LOGS_BASES`);
@@ -724,7 +760,7 @@
   }
   function initializeLogsAccess() {
     const auth = currentAuth();
-    const allowed = Boolean(auth?.identifiers.includes('5520967'));
+    const allowed = Boolean(auth?.matricula === '5520967');
     $('#logsButton').hidden = !allowed;
   }
   initializeLogsAccess();
@@ -1207,5 +1243,4 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
-
 
