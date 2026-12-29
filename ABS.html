@@ -513,6 +513,57 @@ h3:has(.clip-copy){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body.beta-mode #kpis,body.beta-mode .defs{display:none!important}
 @media(max-width:700px){.beta-sources{grid-template-columns:1fr}.beta-range{grid-template-columns:1fr}}
 
+
+
+/* ===== REVISÃO DE EXPERIÊNCIA · leitura rápida, filtros sob demanda, acessibilidade ===== */
+:root{
+  --bg:#f3f6fb;--bg2:#eaf0f8;--panel:#fff;--panel2:#f8faff;--panel3:#edf2f8;
+  --line:rgba(21,39,68,.12);--line2:rgba(21,39,68,.075);--text:#17243b;--muted:#53647e;--quiet:#73839b;
+  --accent:#3459d1;--accent2:#6547ca;--cyan:#087e9a;--green:#11835b;--red:#c43b4b;--amber:#a76b0a;--blue:#2c65c8;--pink:#c13e83;
+  --chip:rgba(52,89,209,.09);--chip-line:rgba(52,89,209,.28);--shadow:0 12px 34px -26px rgba(22,39,66,.4);--track:rgba(35,53,82,.11);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif
+}
+html[data-theme="light"]{color-scheme:light;--bg:#f3f6fb;--bg2:#eaf0f8;--panel:#fff;--panel2:#f8faff;--panel3:#edf2f8;--line:rgba(21,39,68,.12);--line2:rgba(21,39,68,.075);--text:#17243b;--muted:#53647e;--quiet:#73839b;--accent:#3459d1;--accent2:#6547ca;--cyan:#087e9a;--green:#11835b;--red:#c43b4b;--amber:#a76b0a;--blue:#2c65c8;--pink:#c13e83;--chip:rgba(52,89,209,.09);--chip-line:rgba(52,89,209,.28);--shadow:0 12px 34px -26px rgba(22,39,66,.4);--track:rgba(35,53,82,.11)}
+html[data-theme="dark"]{--bg:#0c1220;--bg2:#101a2b;--panel:#121c2c;--panel2:#172337;--panel3:#1c2a40;--line:rgba(219,231,255,.12);--line2:rgba(219,231,255,.075);--text:#edf3ff;--muted:#a4b3cb;--quiet:#8293ad;--accent:#8198ff;--accent2:#a88bff;--cyan:#55d5e7;--green:#45d6a1;--red:#ff7e89;--amber:#ffc45e;--blue:#7db1ff;--pink:#fa8dc8;--chip:rgba(129,152,255,.13);--chip-line:rgba(129,152,255,.34);--shadow:0 18px 46px -28px rgba(0,0,0,.8);--track:rgba(255,255,255,.1)}
+html,body{scroll-behavior:smooth}body{font-size:14px;line-height:1.5;background:var(--bg)}
+.bg{background:radial-gradient(ellipse at 10% -8%,rgba(52,89,209,.11),transparent 42%),radial-gradient(ellipse at 94% 8%,rgba(8,126,154,.08),transparent 40%),linear-gradient(160deg,var(--bg2),var(--bg) 62%)}
+html[data-theme="dark"] .bg{background:radial-gradient(ellipse at 10% -8%,rgba(91,109,240,.16),transparent 42%),radial-gradient(ellipse at 94% 8%,rgba(34,211,238,.08),transparent 40%),linear-gradient(160deg,var(--bg2),var(--bg) 62%)}
+.app{max-width:1760px;padding:12px clamp(12px,2vw,32px) 32px}
+.topbar{position:sticky;top:8px;z-index:45;border-radius:16px;padding:10px 16px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(16px);box-shadow:0 8px 28px -24px rgba(15,23,42,.55)}
+.brand{gap:12px}.mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#3459d1,#6547ca);color:white;border:0;box-shadow:0 7px 18px rgba(52,89,209,.22)}
+.brand b{font-size:12px;letter-spacing:1.05px}.brand small{font-size:9px;letter-spacing:1.2px;margin-top:2px}
+.top-actions{gap:7px}.pill{padding:6px 10px;background:var(--panel2);font-size:10px}.btn{padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700;min-height:36px}.btn-primary{box-shadow:0 5px 13px rgba(52,89,209,.18)}
+.hero{align-items:flex-start;gap:20px;padding:24px 2px 16px}.hero>div:first-child{flex:1 1 420px}.hero h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.2px;margin:8px 0 7px}.hero p{font-size:14px;max-width:68ch}.eyebrow{font-size:10px;letter-spacing:1.8px}.hero-note{max-width:780px;background:var(--panel);padding:8px 11px;margin-top:12px}.hero-note summary{font-size:11px}
+.hero form{flex:1 1 660px;display:grid;grid-template-columns:1fr;gap:10px;padding:12px;border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
+.hero-controls-main,.hero-controls-tools{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}.hero-controls-main{padding-bottom:10px;border-bottom:1px solid var(--line2)}.hero-controls-main .field{flex:1 1 180px}.hero-controls-main .field input{width:100%;min-width:150px}.hero-controls-main #reloadBtn{min-width:170px}.hero-controls-tools .btn{background:transparent;padding:7px 10px;min-height:32px;font-size:10.5px;border-color:var(--line)}.hero-controls-tools .btn:hover{background:var(--panel2)}
+.field label{font-size:9.5px;letter-spacing:1px;color:var(--muted)}.field input,.field select{min-height:38px;border-radius:9px}.panel{padding:clamp(14px,1.6vw,22px);border-radius:20px}.panel-head{align-items:center;padding-bottom:14px}.panel-head h2{font-size:18px}.panel-head p{font-size:12.5px}.month-label{font-size:10px;letter-spacing:1.2px;padding:7px 12px}
+.filter-disclosure{margin:12px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:visible}.filter-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}.filter-summary::-webkit-details-marker{display:none}.filter-summary::after{content:"＋";display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:17px;transition:transform .2s,background .2s}.filter-disclosure[open] .filter-summary::after{content:"−";background:var(--chip);color:var(--accent)}.filter-summary-title{display:flex;align-items:center;gap:11px}.filter-summary-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--chip);color:var(--accent);font-size:20px}.filter-summary-title b{display:block;color:var(--text);font-size:12px}.filter-summary-title small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}.filter-summary-state{margin-left:auto;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel);font-size:10px;font-weight:700;white-space:nowrap}.filter-summary-state.has-filters{border-color:var(--chip-line);color:var(--accent);background:var(--chip)}.filter-disclosure-note{padding:0 14px 9px;color:var(--quiet);font-size:10.5px}.filter-disclosure:not([open]) .filter-disclosure-note{display:none}.filter-disclosure .toolbar{border:0;border-top:1px solid var(--line2);border-radius:0 0 14px 14px;background:transparent;padding:13px;margin:0;gap:10px}.filter-disclosure .toolbar .field{flex:1 1 145px}.filter-disclosure .toolbar .field select{width:100%;min-width:0}.filter-disclosure .toolbar .multi{flex:1 1 180px}.filter-disclosure .toolbar .multi>button{width:100%;min-height:38px}.filter-disclosure .toolbar .seg{min-height:38px}.filter-disclosure .toolbar .clear-filters{margin-left:auto}
+.filters-on{min-height:28px;padding:8px 2px 2px}.filters-on:has(.chip){padding-bottom:8px}.filters-on .chip{font-size:11px;padding:5px 10px;background:var(--chip);border-color:var(--chip-line)}
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0 8px}.kpi{position:relative;overflow:hidden;border-radius:15px;padding:14px 16px;min-height:105px;background:var(--panel);box-shadow:var(--shadow);transition:transform .18s,border-color .18s}.kpi:hover{transform:translateY(-2px);border-color:var(--chip-line)}.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent)}.kpi.bad::before{background:var(--red)}.kpi.ok::before{background:var(--green)}.kpi.warn::before{background:var(--amber)}.kpi.info::before{background:var(--cyan)}.kpi>span{font-size:10px;letter-spacing:.9px;color:var(--muted)}.kpi>b{font-size:clamp(20px,2vw,28px);margin:7px 0 3px}.kpi>small{font-size:11px;max-width:55ch}
+.tabs{gap:6px;padding:12px 0 2px;border-bottom:1px solid var(--line2);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tab{flex:0 0 auto;border-radius:10px 10px 0 0;padding:10px 14px;font-size:10.5px;letter-spacing:.45px;border-bottom:2px solid transparent}.tab.on{background:var(--chip);color:var(--accent);border:1px solid var(--line);border-bottom:2px solid var(--accent);box-shadow:none}.tab:hover{background:var(--panel2)}
+.view{padding-top:15px}.grid{gap:12px}.card{padding:15px;border-radius:15px;background:var(--panel2);transition:border-color .18s}.card:hover{border-color:color-mix(in srgb,var(--accent) 24%,var(--line))}.card h3{font-size:10px;letter-spacing:1.15px;margin-bottom:12px;color:var(--muted)}.card h3 em{font-size:10.5px}.hint{font-size:11px}.ins>div{padding:12px 13px;border-radius:13px;background:var(--panel)}.ins span{font-size:9px}.ins b{font-size:14px}.ins small{font-size:11px}
+.rank{padding:7px;border-radius:9px}.rank-n{font-size:12px}.rank-v{font-size:12px}.rank-t{height:8px}.ebar-v{font-size:10.5px}.ebar-l{font-size:9.5px}.evol-bars{height:280px;gap:4px}
+.tools{align-items:flex-start;padding:13px 0 8px}.search{max-width:680px}.sbox{padding:10px 12px;border-radius:12px}.sbox input{font-size:14px}.shint{font-size:11px}#peopleTools>div:last-child .lgd{display:none}#copyBtn{min-width:130px}
+.tw{border-radius:12px;box-shadow:0 5px 18px -18px rgba(20,35,60,.35)}table.mx{font-size:12px}table.mx th,table.mx td{padding:8px 9px}table.mx thead th{font-size:9.5px}table.mx thead th b{font-size:11px}.cv{font-size:12px}.cs{font-size:9px}.st{font-size:10.5px}.foot{font-size:9px}
+.defs{border-radius:13px;padding:12px 14px}.defs summary{font-size:11.5px}.defs p{font-size:11px}
+.btn:focus-visible,.tab:focus-visible,.filter-summary:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 42%,transparent);outline-offset:2px}
+.btn-operation{min-height:38px}.last-update{font-variant-numeric:tabular-nums}#consist{max-width:300px}
+body.beta-mode .filter-disclosure{display:none!important}
+@media(max-width:1100px){.topbar{position:relative;top:auto}.hero form{flex-basis:100%}.panel-head{align-items:flex-start}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.c9,.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}}
+@media(max-width:760px){.app{padding:9px 9px 24px}.topbar{padding:10px;border-radius:14px}.brand{flex:1 1 100%}.developer-credit{margin-left:auto}.top-actions{width:100%;justify-content:flex-start}.top-actions .pill{font-size:9px}.hero{padding:18px 1px 12px;gap:12px}.hero h1{font-size:30px}.hero p{font-size:13px}.hero form{padding:10px}.hero-controls-main{display:grid;grid-template-columns:1fr 1fr;align-items:end}.hero-controls-main .field{grid-column:1/-1}.hero-controls-main #reloadBtn{min-width:0}.hero-controls-main .btn{width:100%}.hero-controls-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero-controls-tools .btn{white-space:normal;min-height:38px}.panel{padding:13px 11px;border-radius:16px}.panel-head h2{font-size:16px}.panel-head p{font-size:11.5px}.filter-summary{padding:10px}.filter-summary-title small{max-width:38ch}.filter-summary-state{font-size:9px;padding:5px 7px}.filter-disclosure .toolbar{padding:10px}.filter-disclosure .toolbar .field{flex-basis:calc(50% - 8px)}.filter-disclosure .toolbar .seg{max-width:100%;overflow-x:auto}.filter-disclosure .toolbar .seg button{padding:7px 8px}.filter-disclosure .toolbar .clear-filters{width:100%;margin:0}.kpis{gap:8px;padding-top:10px}.kpi{padding:11px 12px;min-height:97px}.kpi>span{font-size:8.5px;white-space:normal}.kpi>b{font-size:20px}.kpi>small{font-size:10px}.tabs{margin-inline:-2px}.tab{padding:9px 11px;font-size:9.5px}.card{padding:12px}.evol-bars{height:225px}.tools>div:last-child{display:block!important;width:100%;align-items:flex-start!important}.tools #copyBtn{width:100%}.foot{letter-spacing:.7px}table.mx th:first-child,table.mx td:first-child{min-width:128px}}
+@media(max-width:480px){.hero-controls-tools{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.kpi{min-height:92px}.kpi>b{font-size:18px}.filter-summary-title small{display:none}.filter-summary-icon{width:32px;height:32px}.filter-disclosure .toolbar .field{flex:1 1 100%}.filter-disclosure .toolbar .multi{flex:1 1 100%}.panel-head{gap:8px}.month-label{font-size:8px}.top-actions .pill#consist{display:none}}
+@media(prefers-reduced-motion:reduce){html,body{scroll-behavior:auto}.kpi,.card,.btn{transition:none}}
+
+/* Indicadores secundários recolhidos para priorizar a leitura executiva. */
+.kpi-motives{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden}
+.kpi-motives>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}
+.kpi-motives>summary::-webkit-details-marker{display:none}.kpi-motives>summary b{display:block;font-size:10px;letter-spacing:1px;color:var(--text)}
+.kpi-motives>summary small{display:block;margin-top:2px;font-size:10px;color:var(--muted)}.kpi-motives>summary em{font-style:normal;font-size:10px;font-weight:800;color:var(--accent)}
+.kpi-motives[open]>summary{border-bottom:1px solid var(--line2);background:var(--panel)}.kpi-motive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px}
+#seasonChrome{z-index:1!important}
+@media(max-width:760px){.kpi-motive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.kpi-motive-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -554,8 +605,14 @@ body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body
       <details class="hero-note"><summary>Regras essenciais da apuração</summary><p>ABS = ausência apurada (falta sem registro de presença no Suricato ou justificativa contabilizada). Presentes = registro de presença no Suricato. Até 13/12/2026, domingos e feriados não geram falta; a partir de 14/12/2026, domingos seguem a escala semanal A/B/C quando houver trabalho programado. Feriados continuam sem gerar falta. A ausência de registro de presença é contabilizada como falta, mesmo sem carga no período, exceto domingos, feriados, férias, justificativas e as regras do 3º e 4º turnos aos sábados. Toda a tela (cards, gráficos, TOTAL CD, CD SETORES e tabela) lê a mesma agregação.</p></details>
     </div>
     <form id="monthForm">
-      <div class="field"><label for="monthInput">MÊS DE REFERÊNCIA</label><input id="monthInput" type="month" required></div><button class="btn" id="expBtn" type="button">⬇ OBTER DADOS</button>
-      <button class="btn btn-primary" id="reloadBtn" type="submit">↻ ATUALIZAR DADOS</button><button class="btn" id="mqBtn" type="button">👥 MEU QUADRO</button><button class="btn" id="consultaBtn" type="button">⌕ CONSULTA</button><button class="btn" id="absentistaBtn" type="button">🏆 ABSENTEÍSTA</button><button class="btn" id="quadroBtn" type="button">📋 QUADRO</button><button class="btn" id="orcadoBtn" type="button">📊 QUADRO ORÇADO</button><button class="btn" id="usrBtn" type="button" hidden>USER</button><button class="btn" id="setorBtn" type="button" hidden>＋ CADASTRAR SETOR</button><button class="btn btn-primary" id="escalaConfigBtn" type="button" hidden>⚙ CONFIGURAR ESCALA</button>
+      <div class="hero-controls-main">
+        <div class="field"><label for="monthInput">MÊS DE REFERÊNCIA</label><input id="monthInput" type="month" required></div>
+        <button class="btn" id="expBtn" type="button">⬇ OBTER DADOS</button>
+        <button class="btn btn-primary" id="reloadBtn" type="submit">↻ ATUALIZAR DADOS</button>
+      </div>
+      <div class="hero-controls-tools" aria-label="Ferramentas do painel">
+        <button class="btn" id="mqBtn" type="button">👥 MEU QUADRO</button><button class="btn" id="consultaBtn" type="button">⌕ CONSULTA</button><button class="btn" id="absentistaBtn" type="button">🏆 ABSENTEÍSTA</button><button class="btn" id="quadroBtn" type="button">📋 QUADRO</button><button class="btn" id="orcadoBtn" type="button">📊 QUADRO ORÇADO</button><button class="btn" id="usrBtn" type="button" hidden>USER</button><button class="btn" id="setorBtn" type="button" hidden>＋ CADASTRAR SETOR</button><button class="btn" id="escalaConfigBtn" type="button" hidden>⚙ CONFIGURAR ESCALA</button>
+      </div>
     </form>
   </section>
 
@@ -565,7 +622,10 @@ body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body
       <div class="month-label" id="monthLabel">—</div>
     </header>
 
-    <div class="toolbar">
+    <details class="filter-disclosure" id="filterDisclosure">
+      <summary class="filter-summary"><span class="filter-summary-title"><span class="filter-summary-icon" aria-hidden="true">☷</span><span><b>Filtros e critérios</b><small>Refine a análise por equipe, função, motivo ou métrica</small></span></span><span class="filter-summary-state" id="filterCount" aria-live="polite">Nenhum filtro ativo</span></summary>
+      <div class="filter-disclosure-note">Os filtros afetam os indicadores, gráficos e tabelas desta visão. Clique em um gráfico ou nome para aplicar filtros diretamente.</div>
+      <div class="toolbar">
       <div class="field"><label for="turnoFilter">TURNO</label><select id="turnoFilter"><option value="">Todos os turnos</option></select></div>
       <div class="field"><label for="cdFilter">CD</label><select id="cdFilter"><option value="">Todos os CDs</option></select></div>
       <div class="field"><label for="cargoFilter">CARGO</label><select id="cargoFilter"><option value="">Todos os cargos</option></select></div>
@@ -592,8 +652,9 @@ body.beta-mode #monthForm,body.beta-mode .toolbar,body.beta-mode #filtersOn,body
         </div>
       </div>
       <div class="multi" id="motivosField" style="position:relative"><button class="btn" id="motivosBtn" type="button" aria-expanded="false">Todos os motivos</button><div class="multi-menu" id="motivosMenu" hidden></div></div>
-      <button class="btn" id="clearBtn" type="button">Limpar seleções</button>
-    </div>
+      <button class="btn clear-filters" id="clearBtn" type="button">Limpar seleções</button>
+      </div>
+    </details>
     <div class="filters-on" id="filtersOn" aria-live="polite"></div>
 
     <div class="kpis" id="kpis"></div>
@@ -1647,7 +1708,7 @@ function cardsMotivos(a){
   const cod=state.dia?(dia(state.dia).porCodigo||{}):(a.codigos||{});
   const un=state.dia?'pessoa-dia no dia':'pessoa-dia no período';
   const h=MOTIVOS.filter(c=>c!=='P'&&state.motivoFiltro.has(c)).map(c=>kpi(state.ativos.has(c)?'bad':'warn',esc(c)+' · '+esc(MOTIVO_NOME[c]||c),nf.format(cod[c]||0),un+' · '+(state.ativos.has(c)?'conta como ABS':'não entra no ABS'))).join('');
-  $('#kpis').insertAdjacentHTML('beforeend',h);
+  if(h)$('#kpis').insertAdjacentHTML('beforeend',`<details class="kpi-motives"><summary><span><b>MOTIVOS INDIVIDUAIS</b><small>Detalhar a distribuição por ocorrência</small></span><em>Ver detalhes ↓</em></summary><div class="kpi-motive-grid">${h}</div></details>`);
 }
 function renderKpis(a){renderKpis0(a);cardsMotivos(a)}
 function renderKpis0(a){
@@ -1689,6 +1750,7 @@ function renderFiltrosOn(){
   for(const d of PAR_DIMS)for(const v of PAR[d])it.push(['par|'+d+'|'+v,'Pareto · '+({gestor:'Gestor',setor:'Setor',turno:'Turno',cargo:'Cargo'})[d]+': '+v]);
   const gsel=$('#gestorFilter');if(gsel&&gsel.value!==state.gestorF)gsel.value=state.gestorF;
   if(state.pessoa){const p=pessoasBase().find(x=>x.matricula===state.pessoa);it.push(['pessoa','Colaborador: '+(p?p.nome+' · '+p.matricula:state.pessoa)])}
+  const filterCount=$('#filterCount');if(filterCount){const n=it.length;filterCount.textContent=n?`${n} filtro(s) ativo(s)`:'Nenhum filtro ativo';filterCount.classList.toggle('has-filters',n>0)}
   $('#filtersOn').innerHTML=it.length?it.map(([k,v])=>`<span class="chip">${esc(v)}<button type="button" data-act="unf" data-k="${esc(k)}" aria-label="Remover">✕</button></span>`).join(''):'<span style="font-size:10.5px;color:var(--quiet)">Nenhuma seleção ativa — clique em barras, colunas, setores ou nomes para filtrar; duplo clique em um dia abre a justificativa de ausência.</span>';
 }
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
