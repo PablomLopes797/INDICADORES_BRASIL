@@ -564,6 +564,21 @@ body.beta-mode .filter-disclosure{display:none!important}
 @media(max-width:760px){.kpi-motive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.kpi-motive-grid{grid-template-columns:1fr}}
 
+
+
+/* Subtotal unificado para qualquer tabela sem contagem própria. */
+.table-subtotal{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 6px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--muted);font-size:10.5px;line-height:1.35}
+.table-subtotal-label{font-size:9px;font-weight:850;letter-spacing:.9px;color:var(--quiet)}
+.table-subtotal b{color:var(--accent);font-size:12px;font-variant-numeric:tabular-nums}
+.table-subtotal small{color:var(--quiet);font-size:9px}
+.abs-range{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px;padding:9px 10px;border:1px solid var(--chip-line);border-radius:11px;background:var(--chip)}
+.abs-range-title{flex:1 0 100%;font-size:9px;font-weight:850;letter-spacing:1px;color:var(--cyan)}
+.abs-range label{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.5px}
+.abs-range select{min-width:104px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:11px}
+.abs-range-note{flex:1 1 100%;color:var(--quiet);font-size:9.5px;line-height:1.35}
+#mxTable td.period-outside,#mxTable th.period-outside{opacity:.28;filter:grayscale(.75)}
+@media(max-width:560px){.abs-range label{flex:1 1 calc(50% - 8px)}.abs-range select{flex:1;min-width:0}.abs-range .btn{flex:1}}
+
 </style>
 </head>
 <body>
@@ -682,6 +697,13 @@ body.beta-mode .filter-disclosure{display:none!important}
         </div>
         <div class="sg" id="suggest" hidden></div>
         <div class="lgd" id="legendaPess" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:9.5px;color:var(--muted);padding:2px 0 8px"><b style="color:var(--text);font-size:10px;letter-spacing:.6px">LEGENDA</b><span><i style="background:rgba(248,113,113,.7);width:8px;height:8px;display:inline-block;border-radius:2px;margin-right:4px;vertical-align:middle"></i>F/AT/AF · ABS · BEM CARE: até 14 dias AT, acima de 14 dias AF</span><span><i style="background:rgba(52,211,153,.7);width:8px;height:8px;display:inline-block;border-radius:2px;margin-right:4px;vertical-align:middle"></i>P · presença</span><span><i style="background:rgba(96,165,250,.7);width:8px;height:8px;display:inline-block;border-radius:2px;margin-right:4px;vertical-align:middle"></i>FE · férias</span><span><i style="background:rgba(251,191,36,.7);width:8px;height:8px;display:inline-block;border-radius:2px;margin-right:4px;vertical-align:middle"></i>FO/TR · não ABS</span><span style="color:var(--quiet)">DOM/FER · sem falta · ausência sem validação = F · duplo clique justifica</span></div><div class="shint" id="searchHint">Digite para ver sugestões (nome ou matrícula). Enter filtra só o colaborador escolhido; ↑ ↓ navegam.</div>
+        <div class="abs-range" id="absPeriodTools" aria-label="Filtro de período de absenteísmo">
+          <div class="abs-range-title">FILTRAR ABS POR DIAS DO MÊS</div>
+          <label for="absFrom">DO DIA <select id="absFrom"><option value="">Início do mês</option></select></label>
+          <label for="absTo">ATÉ DIA <select id="absTo"><option value="">Fim do mês</option></select></label>
+          <button class="btn sm" id="absPeriodClear" type="button">Limpar período</button>
+          <small class="abs-range-note" id="absPeriodNote">Sem período aplicado: mês completo.</small>
+        </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
         <button class="btn" id="copyBtn" type="button">Copiar tabela</button>
@@ -2100,6 +2122,22 @@ function valorCelula(people,m){
 }
 const ROT_METRIC={abs:'AUSENTES (ABS)',pre:'PRESENTES',tot:'TOTAL',taxa:'TAXA DE ABSENTEÍSMO'};
 const ROT_METRIC_PESSOA={abs:'COLABORADOR · DIA A DIA',pre:'presenças',tot:'total',taxa:'taxa'};
+let absPeriodoIni='',absPeriodoFim='';
+function sincronizaPeriodoAbs(){
+  const from=$('#absFrom'),to=$('#absTo'),monthKey=`${state.ano}-${String(state.mes).padStart(2,'0')}`;
+  if(from.dataset.month!==monthKey){
+    const valid=d=>state.dias.some(x=>x.slice(8)===String(d).padStart(2,'0'));
+    if(absPeriodoIni&&!valid(absPeriodoIni))absPeriodoIni='';if(absPeriodoFim&&!valid(absPeriodoFim))absPeriodoFim='';
+    from.innerHTML='<option value="">Início do mês</option>'+state.dias.map(d=>`<option value="${d.slice(8)}">${d.slice(8)}</option>`).join('');
+    to.innerHTML='<option value="">Fim do mês</option>'+state.dias.map(d=>`<option value="${d.slice(8)}">${d.slice(8)}</option>`).join('');
+    from.dataset.month=to.dataset.month=monthKey;
+  }
+  from.value=absPeriodoIni;to.value=absPeriodoFim;
+  const max=state.dias.length||31,active=!!(absPeriodoIni||absPeriodoFim);let start=absPeriodoIni?Number(absPeriodoIni):1,end=absPeriodoFim?Number(absPeriodoFim):max;
+  if(start>end){[start,end]=[end,start];absPeriodoIni=String(start).padStart(2,'0');absPeriodoFim=String(end).padStart(2,'0');from.value=absPeriodoIni;to.value=absPeriodoFim}
+  $('#absPeriodNote').textContent=active?`Mostrando colaboradores com ≥1 ABS entre os dias ${String(start).padStart(2,'0')} e ${String(end).padStart(2,'0')} (inclusive). Dias externos ao período ficam atenuados.`:'Sem período aplicado: mês completo.';
+  return{active,start,end};
+}
 function renderTabela(a){
   const head=$('#thead'),body=$('#tbody');
   if(state.vista==='pessoas'){renderTabelaPessoas(body,head);return}
@@ -2121,24 +2159,22 @@ function renderTabela(a){
       return `<td class="${cls}"><span class="cv">${v.c}</span><span class="cs">${v.s}</span></td>`}).join('')+'</tr>').join('');
 }
 function renderTabelaPessoas(body,head){
-  head.innerHTML=`<tr><th>COLABORADOR · DIA A DIA · ${ROT_METRIC_PESSOA.abs}</th>`+state.dias.map(d=>{const m=dia(d);const cls=[((m.domingo&&!m.domingoTrabalhado)||m.feriado)?'off':'',d===state.dia?'hl':''].filter(Boolean).join(' ');
+  const periodo=sincronizaPeriodoAbs(),mods=state.dias.map(d=>dia(d));
+  const apurIdx=mods.map((m,i)=>({m,i})).filter(({m})=>!m.futuro&&(!m.domingo||m.domingoTrabalhado)&&!m.feriado&&m.quadroOk).map(x=>x.i);
+  const base=listaPessoas(),idxPeriodo=apurIdx.filter(i=>{const n=Number(mods[i].day.slice(8));return n>=periodo.start&&n<=periodo.end});let todos=base;
+  if(periodo.active)todos=base.filter(p=>idxPeriodo.some(i=>statusDe(p,mods[i]).cls==='abs'));
+  const l=todos.slice(0,state.pagina*PAGE),rotulo=periodo.active?` · ABS ${String(periodo.start).padStart(2,'0')}–${String(periodo.end).padStart(2,'0')}`:' · ABS DO MÊS';
+  head.innerHTML=`<tr><th>COLABORADOR · DIA A DIA${rotulo}</th>`+state.dias.map((d,i)=>{const m=mods[i],fora=periodo.active&&(Number(d.slice(8))<periodo.start||Number(d.slice(8))>periodo.end);const cls=[((m.domingo&&!m.domingoTrabalhado)||m.feriado)?'off':'',d===state.dia?'hl':'',fora?'period-outside':''].filter(Boolean).join(' ');
     return `<th class="${cls}" data-act="day" data-day="${d}" title="${esc(brData(d)+' · '+dowNome(d)+' · clique para destacar a coluna · duplo clique justifica o dia')}"><b>${d.slice(8)}</b><small>${dowNome(d)}</small></th>`}).join('')+'</tr>';
-  const todos=listaPessoas(),l=todos.slice(0,state.pagina*PAGE);
-  const mods=state.dias.map(d=>dia(d));
-  const apur=mods.filter(d=>!d.futuro&&(!d.domingo||d.domingoTrabalhado)&&!d.feriado&&d.quadroOk);
-  body.innerHTML=l.map(p=>{
-    /* status calculado UMA vez por pessoa/dia (antes: 3 chamadas por célula) */
-    const sts=mods.map(m=>statusDe(p,m));
-    let aus=0,pre=0;for(const m of apur){const st=sts[mods.indexOf(m)];if(st.cls==='abs')aus++;if(st.c==='P')pre++}
-    return `<tr data-mat="${esc(p.matricula)}" class="${state.pessoa===p.matricula?'sel':''}"><td>
-      <button class="pbtn" type="button" data-act="pes" data-m="${esc(p.matricula)}">${esc(p.nome)}</button>
+  body.innerHTML=l.map(p=>{const sts=mods.map(m=>statusDe(p,m));let aus=0,pre=0;
+    for(const i of apurIdx){const n=Number(mods[i].day.slice(8));if(sts[i].cls==='abs'&&(!periodo.active||(n>=periodo.start&&n<=periodo.end)))aus++;if(sts[i].c==='P')pre++}
+    return `<tr data-mat="${esc(p.matricula)}" class="${state.pessoa===p.matricula?'sel':''}"><td><button class="pbtn" type="button" data-act="pes" data-m="${esc(p.matricula)}">${esc(p.nome)}</button>
       <small style="display:block;color:var(--quiet);font-size:9.5px;margin-top:2px">${esc(p.matricula)} · ${esc(p.setor)} · turno ${esc(p.turno)} · ${esc(p.cargo)}</small>
-      <small style="display:block;color:var(--muted);font-size:9.5px">${nf.format(aus)} ausência(s) · ${nf.format(pre)} presença(s)</small></td>`+
-      state.dias.map((d,i)=>{const m=mods[i],st=sts[i];const tj=state.just.has(kk(p.matricula,d));const cls=[st.cls,((m.domingo&&!m.domingoTrabalhado)||m.feriado)?'off':'',d===state.dia?'hl':'',tj?'jc':''].filter(Boolean).join(' ');
-        const horas=state.present.has(kk(p.matricula,d))?presentTooltip(p.matricula,d):'';const obs=norm(state.justObs.get(kk(p.matricula,d)));
-        return `<td class="st ${cls} mc-${st.c}" title="${esc(brData(d)+' · '+dowNome(d)+' · '+st.txt+(obs?'\nOBS: '+obs:'')+(horas?'\n'+horas:'')+(tj?'\nDuplo clique: editar justificativa':''))}" data-dbl="just" data-jday="${d}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>'}).join('')||'<tr><td class="empty" colspan="40">Nenhum colaborador encontrado.</td></tr>';
-  $('#moreInfo').textContent=`${nf.format(l.length)} de ${nf.format(todos.length)} colaborador(es)`;
-  $('#moreBtn').hidden=l.length>=todos.length;
+      <small style="display:block;color:var(--muted);font-size:9.5px">${nf.format(aus)} ausência(s) ${periodo.active?'no período':'no mês'} · ${nf.format(pre)} presença(s) no mês</small></td>`+
+      state.dias.map((d,i)=>{const m=mods[i],st=sts[i],tj=state.just.has(kk(p.matricula,d)),fora=periodo.active&&(Number(d.slice(8))<periodo.start||Number(d.slice(8))>periodo.end);const cls=[st.cls,((m.domingo&&!m.domingoTrabalhado)||m.feriado)?'off':'',d===state.dia?'hl':'',tj?'jc':'',fora?'period-outside':''].filter(Boolean).join(' ');
+        const horas=state.present.has(kk(p.matricula,d))?presentTooltip(p.matricula,d):'',obs=norm(state.justObs.get(kk(p.matricula,d)));
+        return `<td class="st ${cls} mc-${st.c}" title="${esc(brData(d)+' · '+dowNome(d)+' · '+st.txt+(obs?'\nOBS: '+obs:'')+(horas?'\n'+horas:'')+(tj?'\nDuplo clique: editar justificativa':''))}" data-dbl="just" data-jday="${d}" data-jmat="${esc(p.matricula)}">${st.c}</td>`}).join('')+'</tr>'}).join('')||'<tr><td class="empty" colspan="40">Nenhum colaborador com ABS no período ou para os filtros atuais.</td></tr>';
+  $('#moreInfo').textContent=`${nf.format(l.length)} de ${nf.format(todos.length)} colaborador(es)`+(periodo.active?` · ABS ${String(periodo.start).padStart(2,'0')}–${String(periodo.end).padStart(2,'0')}`:'');$('#moreBtn').hidden=l.length>=todos.length;
 }
 async function copiar(){const t=$('#mxTable');const linhas=[...t.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>c.innerText.replace(/\n/g,' · ').trim()).join('\t')).join('\n');
   const fim=()=>{$('#copyBtn').textContent='Copiado';setTimeout(()=>$('#copyBtn').textContent='Copiar tabela',1400)};
@@ -2482,7 +2518,7 @@ function mqTabela(){
   mq.vis=l;$('#mqHead').innerHTML='<tr>'+MQ_COLS.map(([k,t])=>`<th data-k="${k}">${t}${mq.sort===k?(mq.dir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
   $('#mqRows').innerHTML=l.map(p=>`<tr data-mq-mat="${esc(p.matricula)}"><td>${esc(p.matricula)}</td><td>${esc(p.nome)}</td><td>${p.idade==null?'—':p.idade}</td><td>${p.admIso?p.admIso.split('-').reverse().join('/'):'—'}</td><td>${casaTxt(p.casa)}</td><td>${esc(p.cargo)}</td><td>${mq.editSector?`<select class="mq-sector" data-mat="${esc(p.matricula)}"><option value="">Selecione…</option>${SETORES_FIXOS.map(x=>`<option value="${esc(x)}" ${x===((state.gestorMap.get(p.matricula)||{}).s)?'selected':''}>${esc(x)}</option>`).join('')}</select>`:esc((state.gestorMap.get(p.matricula)||{}).s||'—')}</td><td>${mqCelulaAbs(p)}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">Nenhum colaborador para os filtros.</td></tr>';
   const A=l.reduce((s,p)=>s+p.aus,0),D=l.reduce((s,p)=>s+p.den,0);
-  $('#mqSum').textContent=`${nf.format(l.length)} de ${nf.format(mq.rows.length)} colaborador(es) · média de ABS da equipe: ${D?pc.format(A/D*100)+'%':'—'} (${nf.format(A)} ausência(s) em ${nf.format(D)} pessoa-dia)`+(state.cols.nasc&&state.cols.adm?'':' · colunas de nascimento/admissão não encontradas no ABS_QUADRO');
+  $('#mqSum').textContent=`Subtotal filtrado: ${nf.format(l.length)} de ${nf.format(mq.rows.length)} colaborador(es) · média de ABS da equipe: ${D?pc.format(A/D*100)+'%':'—'} (${nf.format(A)} ausência(s) em ${nf.format(D)} pessoa-dia)`+(state.cols.nasc&&state.cols.adm?'':' · colunas de nascimento/admissão não encontradas no ABS_QUADRO');
 }
 function mqRefresh(){
   const nomes=[...state.gestoresPorNome.keys()].sort((a,b)=>a.localeCompare(b,'pt-BR'));
@@ -3121,6 +3157,9 @@ function ligar(){
   aplicarTemaUsuario(claro?1:2);$('#themeBtn').onclick=()=>aplicarTemaUsuario(claro?2:1,{salvar:true});
   /* Trocar a referência dispara o mesmo fluxo do botão Atualizar, limpando filtros/cache. */
   $('#monthInput').addEventListener('change',()=>{if(/^\d{4}-\d{2}$/.test($('#monthInput').value))$('#monthForm').requestSubmit()});
+  $('#absFrom').onchange=e=>{absPeriodoIni=e.target.value;state.pagina=1;render()};
+  $('#absTo').onchange=e=>{absPeriodoFim=e.target.value;state.pagina=1;render()};
+  $('#absPeriodClear').onclick=()=>{absPeriodoIni='';absPeriodoFim='';$('#absFrom').value='';$('#absTo').value='';state.pagina=1;render()};
   $('#monthForm').onsubmit=e=>{e.preventDefault();PAR_LIMPA();state.gestorF='';state.gestorSet=null;state.operacao=false;state.turno='';state.cd='';state.dia='';state.setor='';state.turnoF='';state.cargoF='';state.pessoa='';state.busca='';state.expand=new Set();state.pagina=1;
     $('#peopleSearch').value='';$('#searchClear').hidden=true;
     CACHE_PRES.clear();   /* "Atualizar dados" sempre busca de novo */
@@ -3734,6 +3773,65 @@ if(window.__ABS_TEST__){window.__ABS_TEST__({parseDTA,cicloOperacional,diaPresen
 else{ligar();
   /* Dados só são consultados depois de uma sessão Supabase válida. */
   setInterval(()=>{if(AUTH.ok&&!state.carregando)carga()},60*60*1000);}
+})();
+</script>
+<script>
+/* Contadores de linhas visíveis: observa rerenderizações causadas por busca e filtros. */
+(()=>{
+  const wrappers='.tw,.scale-table-wrap,.beta-pivot-wrap,.beta-flat-wrap';
+  const isMessageRow=tr=>{
+    if(tr.classList.contains('tot')||tr.classList.contains('beta-total')||tr.matches('[data-count-exclude="true"]'))return true;
+    const cells=[...tr.cells],text=(tr.innerText||tr.textContent||'').replace(/\s+/g,' ').trim();
+    if(!text||tr.querySelector('.empty'))return true;
+    if(cells.length===1&&(cells[0].colSpan>1||/^(nenhum|nenhuma|sem registros|sem colaboradores|selecione|clique para|carregando|consultando|falha ao)/i.test(text)))return true;
+    return false;
+  };
+  const personTable=table=>{
+    const id=table.id||'';
+    if(['mqTable','acTable','motivoPeopleTable','heatPeopleTable','ngTable','absentistaTable'].includes(id))return true;
+    if(id==='consultaTable'||id==='umTable')return false;
+    const h=(table.tHead?.innerText||'').toLocaleUpperCase('pt-BR');
+    return /\bCOLABORADOR(?:ES)?\b/.test(h)&&!/NOME COLABORADOR/.test(h);
+  };
+  const hasNativeSubtotal=(table,host)=>{
+    const scope=host.parentElement;
+    if(!scope)return false;
+    if(scope.querySelector(':scope > .mq-sum'))return true;
+    return false;
+  };
+  function refresh(){
+    document.querySelectorAll('table').forEach(table=>{
+      const host=table.closest(wrappers)||table;
+      const key=table.id||('table-'+[...document.querySelectorAll('table')].indexOf(table));
+      if(hasNativeSubtotal(table,host)){
+        host.parentElement?.querySelector(':scope > .table-subtotal[data-for="'+CSS.escape(key)+'"]')?.remove();
+        return;
+      }
+      let bar=host.parentElement?.querySelector(':scope > .table-subtotal[data-for="'+CSS.escape(key)+'"]');
+      if(!bar){
+        bar=document.createElement('div');bar.className='table-subtotal';bar.dataset.for=key;bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
+        const title=table.caption?.textContent?.trim()||table.getAttribute('aria-label')||'';
+        if(title)bar.setAttribute('aria-label','Subtotal da tabela '+title);
+        host.parentElement?.insertBefore(bar,host);
+      }
+      const rows=[...table.tBodies].flatMap(body=>[...body.rows]).filter(tr=>{
+        if(tr.hidden||isMessageRow(tr))return false;
+        const cs=getComputedStyle(tr);return cs.display!=='none'&&cs.visibility!=='hidden';
+      });
+      const count=rows.length,unit=personTable(table)?(count===1?'colaborador':'colaboradores'):(count===1?'linha visível':'linhas visíveis');
+      const text=`SUBTOTAL VISÍVEL · ${new Intl.NumberFormat('pt-BR').format(count)} ${unit}`;
+      if(bar.dataset.value!==text){bar.innerHTML=`<span class="table-subtotal-label">${text.split(' · ')[0]}</span><span><b>${new Intl.NumberFormat('pt-BR').format(count)}</b> ${unit}</span><small>Atualiza com os filtros</small>`;bar.dataset.value=text;}
+      bar.hidden=table.getClientRects().length===0;
+    });
+  }
+  let queued=false;
+  const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})};
+  const start=()=>{
+    refresh();
+    new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','style','class']});
+    document.addEventListener('input',schedule,true);document.addEventListener('change',schedule,true);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
 </body>
